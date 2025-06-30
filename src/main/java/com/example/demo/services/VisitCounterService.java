@@ -16,7 +16,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 public class VisitCounterService {
 
 	private final ObjectMapper objectMapper = new ObjectMapper();
-	private final Path storagePath = Paths.get("uploads/home-count.json");
+	private final Path storagePath = Paths.get("uploads/visit-count.json");
 	private long visitCount = 0L;
 
 	public VisitCounterService() {
