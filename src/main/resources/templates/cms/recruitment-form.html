@@ -52,21 +52,47 @@
             const row = button.closest("tr");
             row.remove();
         }
+		
+		
+		function addRow() {
+		    const tbody = document.querySelector("tbody");
+		    const index = tbody.children.length;
 
-        function addRow() {
-            const tbody = document.querySelector("tbody");
-            const index = tbody.children.length;
+		    const row = document.createElement("tr");
+		    row.innerHTML = `
+		        <td>
+		            <input type="checkbox" 
+		                   name="recruitments[${index}].active" 
+		                   checked 
+		                   onchange="toggleNoteKey(this, ${index})" />
+		        </td>
+		        <td>
+		            <input type="text" name="recruitments[${index}].titleKey" value="recruitment.title"/>
+		        </td>
+		        <td>
+		            <input type="text" name="recruitments[${index}].descriptionKey" value="recruitment.description"/>
+		        </td>
+		        <td>
+		            <input type="text" name="recruitments[${index}].noteKey" 
+		                   value="recruitment.note" 
+		                   id="noteKey-${index}" />
+		        </td>
+		        <td>
+		            <button type="button" onclick="removeRow(this)">Xóa</button>
+		        </td>
+		    `;
+		    tbody.appendChild(row);
+		}
 
-            const row = document.createElement("tr");
-            row.innerHTML = `
-                <td><input type="checkbox" name="recruitments[${index}].active" /></td>
-                <td><input type="text" name="recruitments[${index}].titleKey" /></td>
-                <td><input type="text" name="recruitments[${index}].descriptionKey" /></td>
-                <td><input type="text" name="recruitments[${index}].noteKey" /></td>
-                <td><button type="button" onclick="removeRow(this)">Xóa</button></td>
-            `;
-            tbody.appendChild(row);
-        }
+		function toggleNoteKey(checkbox, index) {
+		    const noteInput = document.getElementById(`noteKey-${index}`);
+		    if (checkbox.checked) {
+		        noteInput.value = "recruitment.note";
+		    } else {
+		        noteInput.value = "recruitment.noteNoRecruit";
+		    }
+		}
+
     </script>
 
 </body>

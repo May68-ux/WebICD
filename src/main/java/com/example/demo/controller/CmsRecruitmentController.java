@@ -36,17 +36,16 @@ public class CmsRecruitmentController {
 
     // Xử lý lưu danh sách tuyển dụng gửi từ form
     @PostMapping("/save")
-    public String saveRecruitment(@ModelAttribute("recruitments") RecruitmentFormWrapper wrapper, Model model) {
+    public String saveRecruitment(@ModelAttribute("recruitmentFormWrapper") RecruitmentFormWrapper wrapper, Model model) {
         List<RecruitmentInfo> recruitments = wrapper.getRecruitments();
 
         boolean success = recruitmentService.saveRecruitments(recruitments);
-        if (success) {
-            model.addAttribute("message", "Lưu thành công!");
-        } else {
-            model.addAttribute("message", "Lỗi khi lưu dữ liệu!");
-        }
-        model.addAttribute("recruitments", recruitments);
+
+        model.addAttribute("recruitmentFormWrapper", wrapper);  // Đây là quan trọng
+
+        model.addAttribute("message", success ? "Lưu thành công!" : "Lỗi khi lưu dữ liệu!");
         return "cms/recruitment-form";
     }
+
 }
 

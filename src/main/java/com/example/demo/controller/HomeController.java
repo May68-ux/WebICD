@@ -3,15 +3,20 @@ package com.example.demo.controller;
 import java.util.List;
 import java.util.Locale;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.example.demo.model.Award;
 import com.example.demo.model.LegalDocument;
+import com.example.demo.services.VisitCounterService;
 
 @Controller
 public class HomeController {
+	@Autowired
+	private VisitCounterService visitCounterService;
+
 	@RequestMapping("Home")
 	public String getHome(Model model) {
 		model.addAttribute("pageTitleKey", "page.title.home");
@@ -21,6 +26,9 @@ public class HomeController {
 				new Award("award.2.title", "Tháng 12, 2023", "award.2.description"),
 				new Award("award.3.title", "Tháng 5, 2021", "award.3.description"));
 		model.addAttribute("awards", awards);
+
+		long totalVisits = visitCounterService.getTotalVisitCount();
+		model.addAttribute("totalVisits", totalVisits);
 
 		return "index";
 	}

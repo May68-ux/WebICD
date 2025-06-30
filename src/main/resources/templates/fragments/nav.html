@@ -1,20 +1,52 @@
 <!-- fragments/nav.html -->
 <th:block th:fragment="nav(currentPage)">
-  <nav id="navmenu" class="navmenu sticky-top" style="background-color: #013a63;">
-    <ul class="nav-center">
-      <li><a th:href="@{/Home}" th:classappend="${currentPage == 'home'} ? 'active'" th:text="#{menu.home}">Home</a></li>
-      <li><a th:href="@{/About}" th:classappend="${currentPage == 'about'} ? 'active'" th:text="#{menu.about}">About</a></li>
-      <li><a th:href="@{/Service}" th:classappend="${currentPage == 'service'} ? 'active'" th:text="#{menu.services}">Services</a></li>
-      <li><a th:href="@{/awards}" th:classappend="${currentPage == 'awards'} ? 'active'" th:text="#{menu.awards}">Achievements & Awards</a></li>
-	  <li><a th:href="@{/recruitment}" th:classappend="${currentPage == 'recruitment'} ? 'active'" th:text="#{menu.recruitment}">Recruitment</a></li>
+	<nav id="navmenu" class="navmenu sticky-top" style="background-color: #013a63;">
+		<ul class="nav-center">
+			<li><a th:href="@{/Home}" th:classappend="${currentPage == 'home'} ? 'active'"
+					th:text="#{menu.home}">Home</a></li>
 
-      <li class="dropdown">
-        <a href="#"><span th:text="#{menu.dropdown}">Support</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-        <ul>
 
-          <li><a th:href="@{/files}" th:classappend="${currentPage == 'downloadFile'} ? 'active'" th:text="#{menu.dropdown1}">Download File</a></li>
+			<li class="dropdown">
 
-           <!--<li class="dropdown">
+				<a th:href="@{/About}" th:classappend="${currentPage == 'about'} ? 'active'"><span
+						th:text="#{menu.about}">About</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+				<ul>
+
+
+
+					<li><a th:href="@{/about/detail-company}" th:text="#{menu.about.company}">Giới thiệu chi tiết</a>
+					</li>
+					<li><a th:href="@{/about/vision}" th:text="#{menu.about.vision-mission}">Tầm nhin - sứ mệnh...</a>
+					</li>
+					<li><a th:href="@{/about/orgStruct}" th:text="#{menu.about.OrgStruct}">Cơ cấu tổ chức</a></li>
+					<li><a th:href="@{/about/equipment}" th:text="#{menu.about.equipment}">Cơ sở hạ tầng</a></li>
+					<li><a href="#" th:text="#{menu.about.dropdown4}">Dropdown 4</a></li>
+					<li><a href="#" th:text="#{menu.about.dropdown5}">Dropdown 5</a></li>
+					<li><a href="#" th:text="#{menu.about.dropdown6}">Dropdown 6</a></li>
+
+
+
+				</ul>
+			</li>
+
+
+
+			<li><a th:href="@{/Service}" th:classappend="${currentPage == 'service'} ? 'active'"
+					th:text="#{menu.services}">Services</a></li>
+			<li><a th:href="@{/awards}" th:classappend="${currentPage == 'awards'} ? 'active'"
+					th:text="#{menu.awards}">Achievements & Awards</a></li>
+			<li><a th:href="@{/recruitment}" th:classappend="${currentPage == 'recruitment'} ? 'active'"
+					th:text="#{menu.recruitment}">Recruitment</a></li>
+
+			<li class="dropdown">
+				<a href="#"><span th:text="#{menu.dropdown}">Support</span> <i
+						class="bi bi-chevron-down toggle-dropdown"></i></a>
+				<ul>
+
+					<li><a th:href="@{/files}" th:classappend="${currentPage == 'downloadFile'} ? 'active'"
+							th:text="#{menu.dropdown1}">Download File</a></li>
+
+					<!--<li class="dropdown">
             <a href="#"><span th:text="#{menu.deepdropdown}">Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
               <li><a href="#" th:text="#{menu.deep1}">Deep Dropdown 1</a></li>
@@ -24,24 +56,40 @@
               <li><a href="#" th:text="#{menu.deep5}">Deep Dropdown 5</a></li>
             </ul>
           </li>-->
-		  
-          <li>
-            <a th:href="@{/legal-documents}" th:classappend="${currentPage == 'legal-documents'} ? 'active'" th:text="#{menu.dropdown2}">
-              Legal documents
-            </a>
-          </li>
-		  
-          <!-- <li><a href="#" th:text="#{menu.dropdown3}">Dropdown 3</a></li>
+
+					<li>
+						<a th:href="@{/legal-documents}" th:classappend="${currentPage == 'legal-documents'} ? 'active'"
+							th:text="#{menu.dropdown2}">
+							Legal documents
+						</a>
+					</li>
+
+					<!-- <li><a href="#" th:text="#{menu.dropdown3}">Dropdown 3</a></li>
           <li><a href="#" th:text="#{menu.dropdown4}">Dropdown 4</a></li> -->
-		  
-        </ul>
-      </li>
-      <li><a th:href="@{/contact}" th:classappend="${currentPage == 'contact'} ? 'active'" th:text="#{menu.contact}">Contact</a></li>
-      <li><a th:href="@{?lang=en}">EN</a></li>
-      <li><a th:href="@{?lang=vi}">VI</a></li>
 
-    </ul>
+				</ul>
+			</li>
+			<li><a th:href="@{/contact}" th:classappend="${currentPage == 'contact'} ? 'active'"
+					th:text="#{menu.contact}">Contact</a></li>
 
-    <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-  </nav>
+			<li>
+				<a th:href="@{?lang=en}">
+					<img th:src="@{/assets/img/flags/en.png}" alt="English" width="20" height="14"
+						style="margin-right: 5px;">
+					EN
+				</a>
+			</li>
+			<li>
+				<a th:href="@{?lang=vi}">
+					<img th:src="@{/assets/img/flags/vi.png}" alt="Tiếng Việt" width="20" height="14"
+						style="margin-right: 5px;">
+					VI
+				</a>
+			</li>
+
+
+		</ul>
+
+		<i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+	</nav>
 </th:block>

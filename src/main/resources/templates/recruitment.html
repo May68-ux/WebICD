@@ -58,12 +58,12 @@
 
 	<main class="container py-4">
 		<div th:each="info : ${recruitments}" class="recruitment-item">
-			<h4 th:text="${#messages.msg(info.titleKey)}">Title</h4>
+		      <h4 th:text="${info.titleKey}">Title</h4>
 
-			<p th:if="${info.active}" th:text="${#messages.msg(info.descriptionKey)}">Description</p>
+		      <p th:if="${info.active}" th:text="${info.descriptionKey}">Description</p>
 
-			<p th:unless="${info.active}" class="note" th:text="${#messages.msg(info.noteKey)}">Note</p>
-		</div>
+		      <p th:unless="${info.active}" class="note" th:text="${info.noteKey}">Note</p>
+		  </div>
 
 		<!-- Clients Section -->
 		<section id="clients" class="clients section">

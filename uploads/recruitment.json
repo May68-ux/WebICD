@@ -1,14 +1,16 @@
-[
-  {
-    "active": true,
-    "titleKey": "recruitment.title",
-    "descriptionKey": "recruitment.description",
-    "noteKey": "recruitment.note"
-  },
-  {
-    "active": false,
-    "titleKey": "recruitment.title",
-    "descriptionKey": "recruitment.description",
-    "noteKey": "recruitment.noteNoRecruit"
-  }
-]
+[ {
+  "active" : true,
+  "titleKey" : "Developer",
+  "descriptionKey" : "Description for Developer",
+  "noteKey" : "Note for Developer"
+}, {
+  "active" : true,
+  "titleKey" : "Tester",
+  "descriptionKey" : "Description for Tester",
+  "noteKey" : "Note for Tester"
+}, {
+  "active" : true,
+  "titleKey" : "BA",
+  "descriptionKey" : "Description for BA",
+  "noteKey" : "Note for BA"
+} ]

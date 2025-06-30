@@ -19,7 +19,7 @@
 	<div th:replace="fragments/nav :: nav(currentPage='home')"></div>
 
 	<main class="main">
-
+		<p>Tổng số lượt truy cập của website: <span th:text="${totalVisits}">0</span></p>
 		<!-- Hero Section -->
 		<section id="hero" class="hero section" style="background-color: #f5f9fc;">
 			<div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -388,17 +388,7 @@
 		<!-- /About Section -->
 
 
-		<!-- Alt Services Section -->
-		<section id="org-chart-img" class="section">
-			<div class="container text-center section-title" data-aos="fade-up">
-				<h2 th:text="#{org.structure.title}">Cơ cấu tổ chức</h2>
-				<img th:src="@{assets/img/sdtc.jpg}" th:alt="#{org.structure.alt}" alt="Sơ đồ tổ chức"
-					class="img-fluid">
-			</div>
-		</section>
 
-
-		<!-- /Alt Services Section -->
 
 		<!-- Services Section -->
 		<section id="services" class="services section">
