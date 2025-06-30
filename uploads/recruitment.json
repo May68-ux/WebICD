@@ -13,4 +13,9 @@
   "titleKey" : "BA",
   "descriptionKey" : "Description for BA",
   "noteKey" : "Note for BA"
+}, {
+  "active" : true,
+  "titleKey" : "QA",
+  "descriptionKey" : "Description for QA",
+  "noteKey" : "Note for QA"
 } ]

@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
-	<title th:text="#{${pageTitleKey}}">Trang mặc định</title>
+	<title th:text="#{contact.title}">Trang mặc định</title>
 	<div th:replace="fragments/head :: head"></div>
 </head>
 
@@ -62,34 +62,32 @@
 							<h3 th:text="#{contact.getintouch.title}">Get In Touch</h3>
 							<p th:text="#{contact.getintouch.description}">Description</p>
 
-							<form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up"
-								data-aos-delay="200">
-								<div class="row gy-3">
-									<div class="col-12">
-										<input type="text" name="name" class="form-control"
-											th:placeholder="#{contact.form.name}" required="">
-									</div>
-									<div class="col-12">
-										<input type="email" name="email" class="form-control"
-											th:placeholder="#{contact.form.email}" required="">
-									</div>
-									<div class="col-12">
-										<input type="text" name="subject" class="form-control"
-											th:placeholder="#{contact.form.subject}" required="">
-									</div>
-									<div class="col-12">
-										<textarea name="message" rows="4" class="form-control"
-											th:placeholder="#{contact.form.message}" required=""></textarea>
-									</div>
-									<div class="col-12 text-center">
-										<div class="loading" th:text="#{contact.form.loading}">Loading</div>
-										<div class="error-message" th:text="#{contact.form.error}"></div>
-										<div class="sent-message" th:text="#{contact.form.sent}"></div>
-										<button type="submit" class="btn" th:text="#{contact.form.send}">Send
-											Message</button>
-									</div>
-								</div>
+							<form th:action="@{/contact}" method="post" th:object="${contactForm}" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+							    <div class="row gy-3">
+							        <div class="col-12">
+							            <input type="text" th:field="*{name}" class="form-control" th:placeholder="#{contact.form.name}" />
+							            <div class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+							        </div>
+							        <div class="col-12">
+							            <input type="email" th:field="*{email}" class="form-control" th:placeholder="#{contact.form.email}" />
+							            <div class="text-danger" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+							        </div>
+							        <div class="col-12">
+							            <input type="text" th:field="*{subject}" class="form-control" th:placeholder="#{contact.form.subject}" />
+							            <div class="text-danger" th:if="${#fields.hasErrors('subject')}" th:errors="*{subject}"></div>
+							        </div>
+							        <div class="col-12">
+							            <textarea rows="4" th:field="*{message}" class="form-control" th:placeholder="#{contact.form.message}"></textarea>
+							            <div class="text-danger" th:if="${#fields.hasErrors('message')}" th:errors="*{message}"></div>
+							        </div>
+							        <div class="col-12 text-center">
+							            <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+							            <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+							            <button type="submit" class="btn" th:text="#{contact.form.send}">Send Message</button>
+							        </div>
+							    </div>
 							</form>
+
 						</div>
 					</div>
 
