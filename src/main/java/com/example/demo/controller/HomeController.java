@@ -27,8 +27,8 @@ public class HomeController {
 				new Award("award.3.title", "Tháng 5, 2021", "award.3.description"));
 		model.addAttribute("awards", awards);
 
-		long totalVisits = visitCounterService.getTotalVisitCount();
-		model.addAttribute("totalVisits", totalVisits);
+		long count = visitCounterService.getVisitCount();
+        model.addAttribute("visitCount", count);
 
 		return "index";
 	}

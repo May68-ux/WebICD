@@ -22,9 +22,8 @@ public class PageVisitInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         String path = request.getRequestURI();
 
-        // Chỉ đếm khi truy cập trang chủ "/"
         if ("/Home".equals(path)) {
-            visitCounterService.incrementAndGet(path);
+            visitCounterService.incrementAndGet();
         }
 
         return true;
