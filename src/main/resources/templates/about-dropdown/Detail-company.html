@@ -15,73 +15,69 @@
 	<main class="main">
 
 		<section class="py-5">
-			<div class="container bg-white bg-opacity-90 rounded-3 shadow-lg p-5">
-				<div class="row align-items-center gy-5">
+		            <div class="container bg-white bg-opacity-90 rounded-3 shadow-lg p-5">
+		                <div class="row align-items-center gy-5">
 
-					<!-- Nội dung text -->
-					<div class="col-lg-7">
-						<h2 class="fw-bold mb-4">Tổng Quan</h2>
+		                    <!-- Nội dung text -->
+		                    <div class="col-lg-7">
+		                        <h2 class="fw-bold mb-4" th:text="#{section.overview.title}">Tổng Quan</h2>
 
-						<div class="mb-4">
-							<h5 class="text-primary mb-3"><i class="bi bi-building"></i> Cơ sở khai thác</h5>
-							<p>ICD Tanamexco có 2 cơ sở khai thác gồm: Trụ sở chính Cảng ICD Tanamexco và chi nhánh trực
-								thuộc Depot Tây Nam Bình Dương.</p>
-						</div>
+		                        <div class="mb-4">
+		                            <h5 class="text-primary mb-3"><i class="bi bi-building"></i>
+		                                <span th:text="#{overview.facilities.title}">Cơ sở khai thác</span>
+		                            </h5>
+		                            <p th:text="#{overview.facilities.content}">
+		                                ICD Tanamexco có 2 cơ sở khai thác...
+		                            </p>
+		                        </div>
 
-						<div class="mb-4">
-							<h5 class="text-primary mb-3"><i class="bi bi-geo-alt"></i> Vị trí địa lý</h5>
-							<p>Cảng ICD Tanamexco tọa lạc trên tổng diện tích hơn 13,2 ha nằm trên cung đường cửa ngõ
-								vào thành phố, tại Phường Trường Thọ, Quận Thủ Đức, TP.HCM, ICD Tanamexco có vị trí vô
-								cùng thuận lợi trong hoạt động khai thác cảng ICD cả đường sông lẫn đường bộ, cung cấp
-								các dịch vụ hậu cần container tốt nhất cho khách hàng của TPHCM và các tỉnh thành lân
-								cận.</p>
-						</div>
+		                        <div class="mb-4">
+		                            <h5 class="text-primary mb-3"><i class="bi bi-geo-alt"></i>
+		                                <span th:text="#{overview.location.title}">Vị trí địa lý</span>
+		                            </h5>
+		                            <p th:text="#{overview.location.content}">...</p>
+		                        </div>
 
-						<div class="mb-4">
-							<h5 class="text-primary mb-3"><i class="bi bi-gear"></i> Cơ sở hạ tầng và trang thiết bị
-							</h5>
-							<p>Cơ sở hạ tầng của ICD đầy đủ và đồng bộ với hệ thống cầu cảng có thể tiếp nhận cùng lúc 6
-								xà lan, tàu thuyền trọng tải từ 1.000 tấn trở lên.</p>
-							<ul>
-								<li>Phương tiện xế dỡ xe máy chuyên dụng như cẩu bờ, cẩu di động, xe nâng chụp cont, xe
-									trung chuyển, trạm cân…đáp ứng đầy đủ các nhu cầu của Hãng tàu, Khách hàng.
-								</li>
-								<li>Toàn bộ diện tích bãi chứa được thảm bê tông nhựa đủ khả năng tiếp nhận, luân chuyển
-									container hàng/rỗng, cont lạnh khoảng 11.000 TEU tại bất kỳ thời điểm nào.</li>
-								<li>Khu vực bãi lạnh có thể thực hiện PTI cùng lúc cho 1.200 container.</li>
-								<li>Dịch vụ bảo trì sửa chữa vệ sinh Container khô/lạnh được thực hiện bởi đội ngũ kỹ
-									thuật có năng lực và giàu kinh nghiệm.</li>
-							</ul>
-						</div>
+		                        <div class="mb-4">
+		                            <h5 class="text-primary mb-3"><i class="bi bi-gear"></i>
+		                                <span th:text="#{overview.infrastructure.title}">Cơ sở hạ tầng và trang thiết bị</span>
+		                            </h5>
+		                            <ul>
+		                                <li th:text="#{overview.infrastructure.item1}">Phương tiện xếp dỡ...</li>
+		                                <li th:text="#{overview.infrastructure.item2}">Diện tích bãi chứa...</li>
+		                                <li th:text="#{overview.infrastructure.item3}">PTI cùng lúc...</li>
+		                                <li th:text="#{overview.infrastructure.item4}">Bảo trì sửa chữa...</li>
+										<li th:text="#{overview.infrastructure.item5}">Dịch vụ...</li>
 
-						<div class="mb-4">
-							<h5 class="text-primary mb-3"><i class="bi bi-box-seam"></i> Hệ thống kho bãi</h5>
-							<p>Hệ thống kho kín với tổng diện tích hữu dụng hơn 9.000 m<sup>2</sup> bao gồm Kho Ngoại
-								quan, Kho CFS, kho hàng nội địa mang đến cho Khách hàng những lựa chọn đa dạng trong
-								việc tập kết lưu trữ, bảo quản gia công hàng hóa, đóng ghép hàng lẻ CFS ...</p>
-						</div>
+		                            </ul>
+		                        </div>
 
-						<div>
-							<h5 class="text-primary mb-3"> <i class="fa-solid fa-handshake"></i> Cam kết dịch vụ</h5>
-							<p>Cảng ICD Tanamexco rất hân hạnh phục vụ quý khách những dịch vụ liên quan đến hàng hóa
-								container, hàng lẻ hàng lưu kho và các loại hàng hóa khác cùng với dịch vụ giao nhận sửa
-								chữa container.... Với những năng lực như trên, chúng tôi hoàn toàn đủ khả năng cung cấp
-								cho quý khách hàng những dịch vụ không chỉ chất lượng cao, uy tín, giá cả rất hợp lý và
-								cạnh tranh cao bảo đảm đáp ứng các theo yêu cầu của quý khách hàng.</p>
-						</div>
-					</div>
+		                        <div class="mb-4">
+		                            <h5 class="text-primary mb-3"><i class="bi bi-box-seam"></i>
+		                                <span th:text="#{overview.warehouse.title}">Hệ thống kho bãi</span>
+		                            </h5>
+		                            <p th:text="#{overview.warehouse.content}">...</p>
+		                        </div>
 
-					<!-- Hình ảnh -->
-					<div class="col-lg-5 text-center">
-						<a href="/XemHinh?filename=sodobai.png" title="Click để xem hình lớn hơn">
-							<img th:src="@{/assets/img/about/sodobai.png}" alt="Sơ đồ bãi ICD Tanamexco"
-								class="img-fluid rounded border shadow-sm">
-						</a>
-					</div>
+		                        <div>
+		                            <h5 class="text-primary mb-3"><i class="fa-solid fa-handshake"></i>
+		                                <span th:text="#{overview.commitment.title}">Cam kết dịch vụ</span>
+		                            </h5>
+		                            <p th:text="#{overview.commitment.content}">...</p>
+		                        </div>
+		                    </div>
 
-				</div>
-			</div>
-		</section>
+		                    <!-- Hình ảnh -->
+		                    <div class="col-lg-5 text-center">
+		                        <a href="/XemHinh?filename=sodobai.png" title="Click để xem hình lớn hơn">
+		                            <img th:src="@{/assets/img/about/sodobai.png}" alt="Sơ đồ bãi ICD Tanamexco"
+		                                 class="img-fluid rounded border shadow-sm">
+		                        </a>
+		                    </div>
+
+		                </div>
+		            </div>
+		        </section>
 
 
 
