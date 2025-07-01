@@ -1,0 +1,89 @@
+ BƯỚC 0: CHUẨN BỊ TRƯỚC
+Trên máy bạn:
+
+Bạn đã có dự án Spring Boot (dùng Maven/Gradle)
+
+Có file Dockerfile đã chạy thành công local
+
+Tài khoản GitHub
+
+App đã đẩy lên GitHub (nếu chưa, mình sẽ chỉ luôn)
+
+✅ BƯỚC 1: TẠO TÀI KHOẢN RAILWAY
+Truy cập: 👉 https://railway.app
+
+Nhấn Sign in with GitHub
+
+Authorize Railway
+
+Railway sẽ kết nối với GitHub của bạn.
+
+✅ BƯỚC 2: ĐẨY MÃ NGUỒN LÊN GITHUB (NẾU CHƯA CÓ)
+Nếu bạn đã có rồi, bỏ qua bước này
+
+bash
+Copy
+Edit
+cd WebCangICD
+git init
+git remote add origin https://github.com/yourusername/webcangicd.git
+git add .
+git commit -m "first commit"
+git push -u origin main
+Replace yourusername/webcangicd bằng repo thật của bạn.
+
+✅ BƯỚC 3: CẤU HÌNH Dockerfile (nếu chưa có)
+Ví dụ Dockerfile tối giản:
+
+dockerfile
+Copy
+Edit
+FROM openjdk:21
+WORKDIR /app
+COPY target/WebCangICD-0.0.1-SNAPSHOT.jar app.jar
+ENTRYPOINT ["java", "-jar", "app.jar"]
+Đảm bảo JAR của bạn nằm trong thư mục target/.
+
+✅ BƯỚC 4: DEPLOY LÊN RAILWAY
+Quay lại https://railway.app
+
+Nhấn New Project → Deploy from GitHub Repo
+
+Chọn repo Spring Boot của bạn
+
+Railway sẽ detect Dockerfile và bắt đầu build
+
+Sau khi build xong, Railway sẽ tự chạy app
+
+✅ BƯỚC 5: CẤU HÌNH BIẾN MÔI TRƯỜNG .env
+Vào tab "Variables" trong project Railway:
+
+Thêm biến giống file .env của bạn, ví dụ:
+
+Key	Value
+MAIL_USERNAME	abc@example.com
+MAIL_PASSWORD	password
+UPLOAD_FOLDER	/app/upload
+file.metadata-json-path	/app/upload/files.json
+
+Railway sẽ tự restart lại app với các biến môi trường mới.
+
+✅ BƯỚC 6: TRUY CẬP ỨNG DỤNG
+Railway sẽ cấp cho bạn 1 domain như:
+
+arduino
+Copy
+Edit
+https://webcangicd-production.up.railway.app
+Bạn có thể truy cập public, chia sẻ link cho người khác.
+
+✅ BƯỚC 7 (TÙY CHỌN): GẮN DOMAIN RIÊNG
+Railway hỗ trợ gắn domain riêng (miễn phí SSL luôn), nếu bạn có domain bạn có thể trỏ CNAME hoặc A record.
+
+✅ GIỚI HẠN PLAN FREE Railway
+Giới hạn	Miễn phí
+CPU / RAM	Tốt cho app vừa – nhỏ
+Số giờ mỗi tháng	~500 giờ (20–21 ngày liên tục)
+Lưu trữ	Không hỗ trợ volume
+App ngủ sau 30p	Có, nhưng tự bật lại
+

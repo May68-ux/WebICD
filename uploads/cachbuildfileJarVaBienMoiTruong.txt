@@ -1,0 +1,45 @@
+
+MAIL_PASSWORD=ralu zycb situ lvsj
+MAIL_USERNAME=letranthaonguyen2004.2021@gmail.com
+env MAIL_USERNAME=letranthaonguyen2004.2021@gmail.com MAIL_PASSWORD=ralu zycb situ lvsj java -jar target/WebCangICD-0.0.1-SNAPSHOT.jar
+===================================================================
+./mvnw clean package -DskipTests
+export MAIL_USERNAME=letranthaonguyen2004.2021@gmail.com
+export MAIL_PASSWORD=ralu zycb situ lvsj
+
+
+java -jar target/WebCangICD-0.0.1-SNAPSHOT.jar
+
+
+tạo docker file
+FROM openjdk:21-jdk
+
+WORKDIR /app
+
+COPY target/WebCangICD-0.0.1-SNAPSHOT.jar app.jar
+
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "app.jar"]
+
+
+=> docker build -t webcang-icd-app .
+tạo  .env trong project chứa keyvalue email và password
+
+
+=>
+chạy lệnh này trong PowerShell
+docker run -p 8080:8080 -v "D:/FTPsite/web/icd/wwwroot/download:/app/upload" -e UPLOAD_FOLDER=/app/upload --env-file .env webcang-icd-app 
+
+về lại sts chạy trên terminal:
+=>docker ps -a
+để xem ContainerID
+=>docker logs <ContainerID>
+để xem thay đổi file
+
+=>docker exec -it <ContainerID> sh
+docker start <ContainerID> (nếu container đã bị tắt)
+Ctrl + D — gửi EOF, cũng sẽ thoát shell.
+
+=>ls /app/upload
+
