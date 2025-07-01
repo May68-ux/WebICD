@@ -34,17 +34,20 @@ public class FileController {
         return "download";
     }
 
-    @GetMapping("/files/{id}/download")
-    public void download(@PathVariable Long id, HttpServletResponse response) throws IOException {
+    @GetMapping("/files/{fileName}/download")
+    public void download(@PathVariable String fileName, HttpServletResponse response) throws IOException {
         List<UploadedFile> files = fileScannerService.scanFiles();
 
-        if (id <= 0 || id > files.size()) {
+        UploadedFile file = files.stream()
+                .filter(f -> f.getFileName().equalsIgnoreCase(fileName))
+                .findFirst()
+                .orElse(null);
+
+        if (file == null) {
             response.setStatus(HttpServletResponse.SC_NOT_FOUND);
             response.getWriter().write("File không tồn tại!");
             return;
         }
-
-        UploadedFile file = files.get((int) (id - 1));
         Path filePath = Path.of(file.getUploadPath());
 
         if (!Files.exists(filePath)) {

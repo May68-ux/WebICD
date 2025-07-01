@@ -47,6 +47,7 @@ public class FileScannerService {
     // Scan thư mục và cập nhật metadata file json
     public synchronized void refreshMetadata() throws IOException {
         File folder = new File(folderPath);
+        
         if (!folder.exists() || !folder.isDirectory()) {
             throw new IOException("Upload folder không tồn tại hoặc không phải thư mục: " + folderPath);
         }
@@ -64,6 +65,8 @@ public class FileScannerService {
                     uploadedFile.setFileType(getMimeType(file));
                     uploadedFile.setUploadPath(file.getAbsolutePath());
                     uploadedFile.setUploadDate(new Date(file.lastModified()));
+                    uploadedFile.setFileCategory(getFileCategory(file));
+
                     fileList.add(uploadedFile);
                 }
             }
@@ -96,5 +99,22 @@ public class FileScannerService {
             return "application/octet-stream";
         }
     }
+    
+    private String getFileCategory(File file) {
+        String name = file.getName().toLowerCase();
+
+        if (name.endsWith(".pdf")) return "PDF";
+        if (name.endsWith(".doc") || name.endsWith(".docx")) return "Word";
+        if (name.endsWith(".xls") || name.endsWith(".xlsx")) return "Excel";
+        if (name.endsWith(".ppt") || name.endsWith(".pptx")) return "PowerPoint";
+        if (name.endsWith(".jpg") || name.endsWith(".jpeg") || name.endsWith(".png") || name.endsWith(".gif")) return "Picture";
+        if (name.endsWith(".zip") || name.endsWith(".rar")) return "WinRAR archive";
+        if (name.endsWith(".txt")) return "Text Document";
+        if (name.endsWith(".mp4")) return "MP4 Video";
+        if (name.endsWith(".json")) return "JSON File";
+
+        return "Other";
+    }
+
 }
 

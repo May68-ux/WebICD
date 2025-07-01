@@ -25,9 +25,10 @@
 				<tbody>
 					<tr th:each="file : ${files}">
 						<td th:text="${file.fileName}"></td>
-						<td th:text="${file.fileType}"></td>
+						<td th:text="${file.fileCategory}"></td>
 						<td>
-							<a class="btn btn-sm btn-primary" th:href="@{/files/{id}/download(id=${file.id})}"
+							<a class="btn btn-sm btn-primary"
+								th:href="@{/files/{fileName}/download(fileName=${file.fileName})}"
 								th:text="#{download.button}">
 								Tải xuống
 							</a>

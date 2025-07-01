@@ -19,6 +19,7 @@ public class UploadedFile {
     private String fileType;
     private String uploadPath;// Đường dẫn cố định trên máy server
     private Date uploadDate;
+    private String fileCategory;
 
 
 }
