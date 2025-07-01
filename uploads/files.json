@@ -7,25 +7,25 @@
   "fileCategory" : "PDF"
 }, {
   "id" : 2,
+  "fileName" : "cachbuildfileJarVaBienMoiTruong.txt",
+  "fileType" : "text/plain",
+  "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\cachbuildfileJarVaBienMoiTruong.txt",
+  "uploadDate" : 1751357433780,
+  "fileCategory" : "Text Document"
+}, {
+  "id" : 3,
   "fileName" : "DanhMuc.xlsx",
   "fileType" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\DanhMuc.xlsx",
   "uploadDate" : 1750819868852,
   "fileCategory" : "Excel"
 }, {
-  "id" : 3,
+  "id" : 4,
   "fileName" : "Introduction.pdf",
   "fileType" : "application/pdf",
   "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\Introduction.pdf",
   "uploadDate" : 1750819868904,
   "fileCategory" : "PDF"
-}, {
-  "id" : 4,
-  "fileName" : "menu.json",
-  "fileType" : "application/json",
-  "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\menu.json",
-  "uploadDate" : 1750819865238,
-  "fileCategory" : "JSON File"
 }, {
   "id" : 5,
   "fileName" : "Presentation.pdf",
@@ -35,23 +35,9 @@
   "fileCategory" : "PDF"
 }, {
   "id" : 6,
-  "fileName" : "SampleVideo_1280x720_5mb.mp4",
-  "fileType" : "video/mp4",
-  "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\SampleVideo_1280x720_5mb.mp4",
-  "uploadDate" : 1750926230068,
-  "fileCategory" : "MP4 Video"
-}, {
-  "id" : 7,
   "fileName" : "TemplateGetin.xlsx",
   "fileType" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\TemplateGetin.xlsx",
   "uploadDate" : 1750819869052,
   "fileCategory" : "Excel"
-}, {
-  "id" : 8,
-  "fileName" : "visit-count.rar",
-  "fileType" : "application/x-compressed",
-  "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\visit-count.rar",
-  "uploadDate" : 1751340073367,
-  "fileCategory" : "WinRAR archive"
 } ]
