@@ -28,27 +28,13 @@
   "fileCategory" : "PDF"
 }, {
   "id" : 5,
-  "fileName" : "messages.properties",
-  "fileType" : "application/octet-stream",
-  "uploadPath" : "/app/upload/messages.properties",
-  "uploadDate" : 1751333086754,
-  "fileCategory" : "Other"
-}, {
-  "id" : 6,
-  "fileName" : "messages_vi.properties",
-  "fileType" : "application/octet-stream",
-  "uploadPath" : "/app/upload/messages_vi.properties",
-  "uploadDate" : 1751334006612,
-  "fileCategory" : "Other"
-}, {
-  "id" : 7,
   "fileName" : "Presentation.pdf",
   "fileType" : "application/pdf",
   "uploadPath" : "/app/upload/Presentation.pdf",
   "uploadDate" : 1750819869018,
   "fileCategory" : "PDF"
 }, {
-  "id" : 8,
+  "id" : 6,
   "fileName" : "TemplateGetin.xlsx",
   "fileType" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   "uploadPath" : "/app/upload/TemplateGetin.xlsx",
