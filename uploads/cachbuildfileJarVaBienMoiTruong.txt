@@ -35,7 +35,7 @@ tạo  .env trong project chứa keyvalue email và password
 
 =>
 chạy lệnh này trong PowerShell
-docker run -p 8080:8080 -v "D:/FTPsite/web/icd/wwwroot/download:/app/upload" -e "UPLOAD_FOLDER=/app/upload" -v "E:/sts/ProjectJava/WebCangICD/uploads:/app/uploads" -e "UPLOADS_FOLDER=/app/uploads" --env-file .env webcang-icd-app 
+docker run -p 8080:8080 -v "D:/FTPsite/web/icd/wwwroot/download:/app/upload" -v "E:/sts/ProjectJava/WebCangICD/uploads:/app/uploads" --env-file E:/sts/.env webcang-icd-app 
 
 
 về lại sts chạy trên terminal:
@@ -85,3 +85,51 @@ powershell
 =>netstat -an | findstr ":8080"
 
 setup xong rồi truy cập http://ipv4address:8080/Home
+
+
+
+=======================
+
+public local lên hosting
+có thể sử dung Cloudflare Tunnel hoặc ngrok
+✅ Bước 1: Tải và cài đặt ngrok
+📥 Tải ngrok:
+Truy cập: https://ngrok.com/download
+
+Tải bản tương ứng với hệ điều hành (Windows/Linux/Mac)
+
+🗂️ Giải nén và đặt vào nơi dễ chạy
+Ví dụ: đặt ngrok.exe trong C:\ngrok hoặc thư mục chứa Docker project.
+
+✅ Bước 2: Đăng ký tài khoản và lấy Auth Token
+Vào ngrok.com
+
+Đăng ký hoặc đăng nhập
+
+Vào menu "Your Authtoken": https://dashboard.ngrok.com/get-started/setup
+
+Copy đoạn token có dạng như:
+
+bash
+Copy
+Edit
+ngrok config add-authtoken 2N7bQxxxxxxxxxxxxxxxxxxxxxxxx
+Dán và chạy lệnh đó trong terminal (PowerShell/CMD) để cấu hình lần đầu
+
+✅ Bước 3: Chạy ngrok để chia sẻ app Spring Boot đang chạy
+Giả sử container Spring Boot của bạn đang listen ở port 8080, bạn chạy:
+
+bash
+Copy
+Edit
+ngrok http 8080
+📌 Sau khi chạy, bạn sẽ thấy kết quả:
+
+txt
+Copy
+Edit
+Forwarding                    https://abcd-1234.ngrok.io -> http://localhost:8080
+👉 URL https://abcd-1234.ngrok.io chính là đường dẫn public để chia sẻ
+
+✅ Bước 4: Gửi link public
+Gửi URL đó cho người khác truy cập — họ sẽ thấy website Spring Boot đang chạy trong Docker của bạn.
