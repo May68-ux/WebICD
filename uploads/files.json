@@ -2,42 +2,56 @@
   "id" : 1,
   "fileName" : "Brochure.pdf",
   "fileType" : "application/pdf",
-  "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\Brochure.pdf",
+  "uploadPath" : "/app/upload/Brochure.pdf",
   "uploadDate" : 1750819868807,
   "fileCategory" : "PDF"
 }, {
   "id" : 2,
   "fileName" : "cachbuildfileJarVaBienMoiTruong.txt",
   "fileType" : "text/plain",
-  "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\cachbuildfileJarVaBienMoiTruong.txt",
+  "uploadPath" : "/app/upload/cachbuildfileJarVaBienMoiTruong.txt",
   "uploadDate" : 1751357433780,
   "fileCategory" : "Text Document"
 }, {
   "id" : 3,
   "fileName" : "DanhMuc.xlsx",
   "fileType" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-  "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\DanhMuc.xlsx",
+  "uploadPath" : "/app/upload/DanhMuc.xlsx",
   "uploadDate" : 1750819868852,
   "fileCategory" : "Excel"
 }, {
   "id" : 4,
   "fileName" : "Introduction.pdf",
   "fileType" : "application/pdf",
-  "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\Introduction.pdf",
+  "uploadPath" : "/app/upload/Introduction.pdf",
   "uploadDate" : 1750819868904,
   "fileCategory" : "PDF"
 }, {
   "id" : 5,
+  "fileName" : "messages.properties",
+  "fileType" : "application/octet-stream",
+  "uploadPath" : "/app/upload/messages.properties",
+  "uploadDate" : 1751333086754,
+  "fileCategory" : "Other"
+}, {
+  "id" : 6,
+  "fileName" : "messages_vi.properties",
+  "fileType" : "application/octet-stream",
+  "uploadPath" : "/app/upload/messages_vi.properties",
+  "uploadDate" : 1751334006612,
+  "fileCategory" : "Other"
+}, {
+  "id" : 7,
   "fileName" : "Presentation.pdf",
   "fileType" : "application/pdf",
-  "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\Presentation.pdf",
+  "uploadPath" : "/app/upload/Presentation.pdf",
   "uploadDate" : 1750819869018,
   "fileCategory" : "PDF"
 }, {
-  "id" : 6,
+  "id" : 8,
   "fileName" : "TemplateGetin.xlsx",
   "fileType" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-  "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\TemplateGetin.xlsx",
+  "uploadPath" : "/app/upload/TemplateGetin.xlsx",
   "uploadDate" : 1750819869052,
   "fileCategory" : "Excel"
 } ]

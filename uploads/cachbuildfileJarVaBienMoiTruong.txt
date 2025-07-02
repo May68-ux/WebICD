@@ -1,0 +1,87 @@
+docker stop ce60ed900d13
+MAIL_PASSWORD=ralu zycb situ lvsj
+MAIL_USERNAME=letranthaonguyen2004.2021@gmail.com
+env MAIL_USERNAME=letranthaonguyen2004.2021@gmail.com MAIL_PASSWORD=ralu zycb situ lvsj java -jar target/WebCangICD-0.0.1-SNAPSHOT.jar
+===================================================================
+./mvnw clean package -DskipTests
+
+Lệnh Git-Bash setup cho jar:
+export MAIL_USERNAME=letranthaonguyen2004.2021@gmail.com
+export MAIL_PASSWORD=ralu zycb situ lvsj
+export UPLOAD_FOLDER=/app/upload
+PowerShell Window setup cho jar:
+$env:MAIL_USERNAME = "letranthaonguyen2004.2021@gmail.com"
+$env:MAIL_PASSWORD = "ralu zycb situ lvsj"
+$env:UPLOAD_FOLDER = "/app/upload"
+
+java -jar target/WebCangICD-0.0.1-SNAPSHOT.jar
+
+
+tạo docker file
+FROM openjdk:21-jdk
+
+WORKDIR /app
+
+COPY target/WebCangICD-0.0.1-SNAPSHOT.jar app.jar
+
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "app.jar"]
+
+
+=> docker build -t webcang-icd-app .
+tạo  .env trong project chứa keyvalue email và password
+
+
+=>
+chạy lệnh này trong PowerShell
+docker run -p 8080:8080 -v "D:/FTPsite/web/icd/wwwroot/download:/app/upload" -e "UPLOAD_FOLDER=/app/upload" -v "E:/sts/ProjectJava/WebCangICD/uploads:/app/uploads" -e "UPLOADS_FOLDER=/app/uploads" --env-file .env webcang-icd-app 
+
+
+về lại sts chạy trên terminal:
+=>docker ps -a
+để xem ContainerID
+=>docker logs <ContainerID>
+để xem thay đổi file
+
+=>docker exec -it <ContainerID> sh
+docker start <ContainerID> (nếu container đã bị tắt)
+Ctrl + D — gửi EOF, cũng sẽ thoát shell.
+
+=>ls /app/upload
+
+
+xem ipconfig 
+=>ipconfig
+Ethernet adapter Ethernet:
+ IPv4 Address. . . . . . . . . . . :
+	
+kiểm tra port
+Nhấn Win, gõ Windows Defender Firewall, mở chương trình này.
+
+Ở cột bên trái, chọn Advanced settings (Cài đặt nâng cao).
+
+Trong cửa sổ Windows Defender Firewall with Advanced Security, chọn Inbound Rules (Quy tắc đến) ở cột bên trái.
+
+Ở cột bên phải, chọn New Rule... (Quy tắc mới).
+
+Trong wizard hiện ra:
+
+Chọn Port, nhấn Next.
+
+Chọn TCP, nhập số port là 8080, nhấn Next.
+
+Chọn Allow the connection, nhấn Next.
+
+Chọn các profile phù hợp (Domain, Private, Public) — thường chọn hết hoặc ít nhất là Private nếu mạng nhà bạn là mạng riêng.
+
+Đặt tên quy tắc, ví dụ: Allow Port 8080, nhấn Finish.
+ 
+=>Get-NetFirewallRule -DisplayName "Allow Port 8080" 
+
+Tiếp theo kiểm tra port 8080 trên máy có thực sự lắng nghe chưa bằng lệnh:
+powershell
+
+=>netstat -an | findstr ":8080"
+
+setup xong rồi truy cập http://ipv4address:8080/Home

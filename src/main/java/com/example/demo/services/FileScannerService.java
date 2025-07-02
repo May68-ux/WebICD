@@ -23,7 +23,6 @@ public class FileScannerService {
 		refreshMetadata();
 	}
 
-//    private final String folderPath = "D:/FTPsite/web/icd/wwwroot/download";
 	@Value("${file.upload-folder:/app/upload}")
 	private String folderPath;
 
@@ -36,10 +35,10 @@ public class FileScannerService {
 
 	@PostConstruct
 	public void init() throws IOException {
-		System.out.println("=== Upload folder being used: " + folderPath);
+		
 		// Khi khởi động: scan folder và ghi metadata vào json
 		refreshMetadata();
-		
+		System.out.println("=== Upload folder being used: " + folderPath);
 
 	}
 

@@ -9,6 +9,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.example.demo.model.Award;
+import com.example.demo.model.ContactForm;
 import com.example.demo.model.LegalDocument;
 import com.example.demo.services.VisitCounterService;
 
@@ -19,6 +20,7 @@ public class HomeController {
 
 	@RequestMapping("Home")
 	public String getHome(Model model) {
+		model.addAttribute("contactForm", new ContactForm());
 		model.addAttribute("pageTitleKey", "page.title.home");
 		model.addAttribute("currentPage", "home");
 
@@ -71,8 +73,8 @@ public class HomeController {
 
 	@RequestMapping("contact")
 	public String getContact(Locale locale, Model model) {
-		model.addAttribute("currentPage", "contact");
-		model.addAttribute("pageTitleKey", "page.title.contact");
+		
+
 
 		String currentLang = locale.getLanguage();
 
