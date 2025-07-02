@@ -15,265 +15,71 @@
 	<main class="main">
 
 		<section class="py-5">
-		            <div class="container bg-white bg-opacity-90 rounded-3 shadow-lg p-5">
-		                <div class="row align-items-center gy-5">
+			<div class="container bg-white bg-opacity-90 rounded-3 shadow-lg p-5">
+				<div class="row align-items-center gy-5">
 
-		                    <!-- Nội dung text -->
-		                    <div class="col-lg-7">
-		                        <h2 class="fw-bold mb-4" th:text="#{section.overview.title}">Tổng Quan</h2>
+					<!-- Nội dung text -->
+					<div class="col-lg-7">
+						<h2 class="fw-bold mb-4" th:text="#{section.overview.title}">Tổng Quan</h2>
 
-		                        <div class="mb-4">
-		                            <h5 class="text-primary mb-3"><i class="bi bi-building"></i>
-		                                <span th:text="#{overview.facilities.title}">Cơ sở khai thác</span>
-		                            </h5>
-		                            <p th:text="#{overview.facilities.content}">
-		                                ICD Tanamexco có 2 cơ sở khai thác...
-		                            </p>
-		                        </div>
+						<div class="mb-4">
+							<h5 class="text-primary mb-3"><i class="bi bi-building"></i>
+								<span th:text="#{overview.facilities.title}">Cơ sở khai thác</span>
+							</h5>
+							<p th:text="#{overview.facilities.content}">
+								ICD Tanamexco có 2 cơ sở khai thác...
+							</p>
+						</div>
 
-		                        <div class="mb-4">
-		                            <h5 class="text-primary mb-3"><i class="bi bi-geo-alt"></i>
-		                                <span th:text="#{overview.location.title}">Vị trí địa lý</span>
-		                            </h5>
-		                            <p th:text="#{overview.location.content}">...</p>
-		                        </div>
+						<div class="mb-4">
+							<h5 class="text-primary mb-3"><i class="bi bi-geo-alt"></i>
+								<span th:text="#{overview.location.title}">Vị trí địa lý</span>
+							</h5>
+							<p th:text="#{overview.location.content}">...</p>
+						</div>
 
-		                        <div class="mb-4">
-		                            <h5 class="text-primary mb-3"><i class="bi bi-gear"></i>
-		                                <span th:text="#{overview.infrastructure.title}">Cơ sở hạ tầng và trang thiết bị</span>
-		                            </h5>
-		                            <ul>
-		                                <li th:text="#{overview.infrastructure.item1}">Phương tiện xếp dỡ...</li>
-		                                <li th:text="#{overview.infrastructure.item2}">Diện tích bãi chứa...</li>
-		                                <li th:text="#{overview.infrastructure.item3}">PTI cùng lúc...</li>
-		                                <li th:text="#{overview.infrastructure.item4}">Bảo trì sửa chữa...</li>
-										<li th:text="#{overview.infrastructure.item5}">Dịch vụ...</li>
+						<div class="mb-4">
+							<h5 class="text-primary mb-3"><i class="bi bi-gear"></i>
+								<span th:text="#{overview.infrastructure.title}">Cơ sở hạ tầng và trang thiết bị</span>
+							</h5>
+							<ul>
+								<li th:text="#{overview.infrastructure.item1}">Phương tiện xếp dỡ...</li>
+								<li th:text="#{overview.infrastructure.item2}">Diện tích bãi chứa...</li>
+								<li th:text="#{overview.infrastructure.item3}">PTI cùng lúc...</li>
+								<li th:text="#{overview.infrastructure.item4}">Bảo trì sửa chữa...</li>
+								<li th:text="#{overview.infrastructure.item5}">Dịch vụ...</li>
 
-		                            </ul>
-		                        </div>
+							</ul>
+						</div>
 
-		                        <div class="mb-4">
-		                            <h5 class="text-primary mb-3"><i class="bi bi-box-seam"></i>
-		                                <span th:text="#{overview.warehouse.title}">Hệ thống kho bãi</span>
-		                            </h5>
-		                            <p th:text="#{overview.warehouse.content}">...</p>
-		                        </div>
+						<div class="mb-4">
+							<h5 class="text-primary mb-3"><i class="bi bi-box-seam"></i>
+								<span th:text="#{overview.warehouse.title}">Hệ thống kho bãi</span>
+							</h5>
+							<p th:text="#{overview.warehouse.content}">...</p>
+						</div>
 
-		                        <div>
-		                            <h5 class="text-primary mb-3"><i class="fa-solid fa-handshake"></i>
-		                                <span th:text="#{overview.commitment.title}">Cam kết dịch vụ</span>
-		                            </h5>
-		                            <p th:text="#{overview.commitment.content}">...</p>
-		                        </div>
-		                    </div>
+						<div>
+							<h5 class="text-primary mb-3"><i class="fa-solid fa-handshake"></i>
+								<span th:text="#{overview.commitment.title}">Cam kết dịch vụ</span>
+							</h5>
+							<p th:text="#{overview.commitment.content}">...</p>
+						</div>
+					</div>
 
-		                    <!-- Hình ảnh -->
-		                    <div class="col-lg-5 text-center">
-		                        <a href="/XemHinh?filename=sodobai.png" title="Click để xem hình lớn hơn">
-		                            <img th:src="@{/assets/img/about/sodobai.png}" alt="Sơ đồ bãi ICD Tanamexco"
-		                                 class="img-fluid rounded border shadow-sm">
-		                        </a>
-		                    </div>
-
-		                </div>
-		            </div>
-		        </section>
-
-
-
-
-
-		<!-- Clients Section -->
-		<section id="clients" class="clients section">
-
-			<div data-aos="fade-up" data-aos-delay="100">
-
-				<div class="clients-slider swiper init-swiper">
-					<script type="application/json" class="swiper-config">
-						        {
-						          "loop": true,
-						          "speed": 6000,
-						          "autoplay": {
-						            "delay": 1,
-						            "disableOnInteraction": false
-						          },
-						          "centeredSlides": true,
-						          "slideToClickedSlide": true,
-						          "slidesPerView": "auto",
-						          "spaceBetween": 40,
-						          "breakpoints": {
-						            "320": {
-						              "slidesPerView": 2,
-						              "spaceBetween": 20
-						            },
-						            "640": {
-						              "slidesPerView": 3,
-						              "spaceBetween": 20
-						            },
-						            "992": {
-						              "slidesPerView": 4,
-						              "spaceBetween": 30
-						            },
-						            "1200": {
-						              "slidesPerView": 6,
-						              "spaceBetween": 40
-						            }
-						          }
-						        }
-						      </script>
-
-					<div class="swiper-wrapper">
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/cma.png}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/cmit.jpg}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/cos.png}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/ha.jpg}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/hlag.png}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/hmm.jpg}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/ial.png}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/mae.gif}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/msc.jpg}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/one.png}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/oocl.png}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/pil.jpg}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/rcl.jpg}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/sitc.jpg}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/snp.jpg}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/spitc.png}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/tcl.jpg}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/tsl.png}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/tsn.png}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/vict.jpg}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/wh.jpg}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/yml.png}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/yml1.jpg}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
-						<div class="swiper-slide">
-							<div class="client-logo">
-								<img th:src="@{/assets/img/clients/zim.jpg}" class="img-fluid" alt="">
-							</div>
-						</div><!-- End Client Item -->
-
+					<!-- Hình ảnh -->
+					<div class="col-lg-5 text-center">
+						<a href="/XemHinh?filename=sodobai.png" title="Click để xem hình lớn hơn">
+							<img th:src="@{/assets/img/about/sodobai.png}" alt="Sơ đồ bãi ICD Tanamexco"
+								class="img-fluid rounded border shadow-sm">
+						</a>
 					</div>
 
 				</div>
-
 			</div>
+		</section>
 
-		</section><!-- /Clients Section -->
+		<th:block th:replace="~{fragments/client-section :: client-section}"></th:block>
 
 	</main>
 	<div th:replace="fragments/footer :: footer"></div>
