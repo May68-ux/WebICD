@@ -13,7 +13,7 @@
 
 	<div th:replace="~{chatbot/chatbot :: chatbot}"></div>
 	<main class="main">
-		
+
 		<!-- About Section -->
 		<section id="about" class="about section light-background">
 			<div class="container section-title" data-aos="fade-up">
@@ -23,7 +23,7 @@
 			</div>
 
 			<div class="container" data-aos="fade-up" data-aos-delay="100">
-				<div class="row gy-4 align-items-center justify-content-between">
+				<div class="row gx-5 align-items-start  justify-content-between">
 					<div class="col-xl-5" data-aos="fade-up" data-aos-delay="200">
 						<span class="about-meta" th:text="#{about.meta}">TỔNG QUAN</span>
 						<h2 class="about-title" th:text="#{about.title}">ICD Tanamexco - Giải pháp logistics toàn diện
@@ -55,18 +55,23 @@
 
 						<div class="info-wrapper">
 							<div class="row gy-4">
-								<div class="col-lg-5">
-								<!--	<div class="profile d-flex align-items-center gap-3">
-										<img th:src="@{assets/img/person/person-m-2.webp}" alt="CEO Profile"
-											class="profile-image">
+								<div class="col-lg-6">
+									<div class="contact-info d-flex align-items-center gap-2">
+										<i class="bi bi-telephone-fill"></i>
 										<div>
-											<h4 class="profile-name" th:text="#{about.contact.ceo}">Nguyễn Văn A</h4>
-											<p class="profile-position" th:text="#{about.contact.position}">Tổng Giám
-												đốc</p>
+											<p class="contact-label" th:text="#{about.contact.label}">Liên hệ tư vấn</p>
+											<p class="contact-number">028-3728-1781</p>
 										</div>
-									</div>-->
+										<!--<img th:src="@{/assets/img/person/person-m-2.webp}" alt="CEO Profile"
+																	class="profile-image">
+																<div>
+																	<h4 class="profile-name" th:text="#{about.contact.ceo}">Nguyễn Văn A</h4>
+																	<p class="profile-position" th:text="#{about.contact.position}">Tổng Giám
+																		đốc</p>
+																</div>-->
+									</div>
 								</div>
-								<div class="col-lg-7">
+								<div class="col-lg-6">
 									<div class="contact-info d-flex align-items-center gap-2">
 										<i class="bi bi-telephone-fill"></i>
 										<div>
@@ -77,7 +82,6 @@
 								</div>
 							</div>
 						</div>
-
 					</div>
 
 					<div class="col-xl-6" data-aos="fade-up" data-aos-delay="300">

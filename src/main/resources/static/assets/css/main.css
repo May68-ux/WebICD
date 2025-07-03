@@ -1022,7 +1022,7 @@ section,
 }
 
 .clients .swiper-slide {
-	height: 140px;
+	height: 80px;
 	/* đảm bảo tất cả khung có cùng chiều cao */
 	display: flex;
 	align-items: center;
@@ -1266,6 +1266,13 @@ section,
 		transform: translateY(0);
 	}
 }
+
+
+
+
+
+
+
 
 /*--------------------------------------------------------------
 # Stats Section

@@ -18,4 +18,9 @@
   "titleKey" : "QA",
   "descriptionKey" : "Description for QA",
   "noteKey" : "Note for QA"
+}, {
+  "active" : false,
+  "titleKey" : "QC",
+  "descriptionKey" : "Description for QC",
+  "noteKey" : "Note for QC"
 } ]
