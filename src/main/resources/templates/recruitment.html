@@ -54,7 +54,7 @@
 <body>
 	<div th:replace="fragments/header :: header"></div>
 	<div th:replace="fragments/nav :: nav(currentPage='recruitment')"></div>
-
+	<div th:replace="~{chatbot/chatbot :: chatbot}"></div>
 	<main class="container py-4">
 		<div th:each="info : ${recruitments}" class="recruitment-item">
 			<h4 th:text="${info.titleKey}">Title</h4>

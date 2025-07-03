@@ -25,6 +25,8 @@
 	</div>
 	<main class="main">
 		<p>Số lượt truy cập page: <span th:text="${visitCount}">0</span></p>
+		<div th:replace="~{chatbot/chatbot :: chatbot}"></div>
+
 		<!-- Hero Section -->
 		<section id="hero" class="hero section" style="background-color: #f5f9fc;">
 			<div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -152,7 +154,7 @@
 						<div class="info-wrapper">
 							<div class="row gy-4">
 								<div class="col-lg-5">
-									<div class="profile d-flex align-items-center gap-3">
+							<!--		<div class="profile d-flex align-items-center gap-3">
 
 										<img th:src="@{/assets/img/person/person-m-2.webp}" alt="CEO Profile"
 											class="profile-image">
@@ -161,7 +163,7 @@
 											<p class="profile-position" th:text="#{about.contact.position}">Tổng Giám
 												đốc</p>
 										</div>
-									</div>
+									</div>-->
 								</div>
 								<div class="col-lg-7">
 									<div class="contact-info d-flex align-items-center gap-2">
