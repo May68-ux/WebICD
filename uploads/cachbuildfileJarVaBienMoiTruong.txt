@@ -133,3 +133,6 @@ Forwarding                    https://abcd-1234.ngrok.io -> http://localhost:808
 
 ✅ Bước 4: Gửi link public
 Gửi URL đó cho người khác truy cập — họ sẽ thấy website Spring Boot đang chạy trong Docker của bạn.
+
+===================================
+GEMINI_KEY=AIzaSyD5UsWdYExk21stbzD9FmZsSOVJcMYS5xk
