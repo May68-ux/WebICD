@@ -13,7 +13,7 @@ public interface CrudService<T, ID>{
 	default T create(T entity) {
 		return entity;
 	}
-	default void Update(T entity) {}
+	default void update(T entity) {}
 	default void delete(T entity) {}
 	default boolean existsById(ID id) {
 		return false;

@@ -3,6 +3,8 @@ package com.example.demo.controller.admin;
 import com.example.demo.dto.RecruitmentFormWrapper;
 import com.example.demo.model.RecruitmentInfo;
 import com.example.demo.services.RecruitmentService;
+
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -22,6 +24,7 @@ public class RecruitmentCMSController {
 
     // Hiển thị form quản trị
     @GetMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public String showRecruitmentCMS(Model model) {
         if (!model.containsAttribute("recruitmentFormWrapper")) {
             List<RecruitmentInfo> list = recruitmentService.getRecruitments();
@@ -32,6 +35,7 @@ public class RecruitmentCMSController {
 
     // Xử lý khi lưu
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public String updateRecruitments(@ModelAttribute("recruitmentFormWrapper") RecruitmentFormWrapper wrapper,
                                      RedirectAttributes redirectAttributes) {
         try {
