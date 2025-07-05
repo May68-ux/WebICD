@@ -14,27 +14,20 @@
   "fileCategory" : "Excel"
 }, {
   "id" : 3,
-  "fileName" : "f.txt",
-  "fileType" : "text/plain",
-  "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\f.txt",
-  "uploadDate" : 1748844451369,
-  "fileCategory" : "Text Document"
-}, {
-  "id" : 4,
   "fileName" : "Introduction.pdf",
   "fileType" : "application/pdf",
   "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\Introduction.pdf",
   "uploadDate" : 1750819868904,
   "fileCategory" : "PDF"
 }, {
-  "id" : 5,
+  "id" : 4,
   "fileName" : "Presentation.pdf",
   "fileType" : "application/pdf",
   "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\Presentation.pdf",
   "uploadDate" : 1750819869018,
   "fileCategory" : "PDF"
 }, {
-  "id" : 6,
+  "id" : 5,
   "fileName" : "TemplateGetin.xlsx",
   "fileType" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\TemplateGetin.xlsx",
