@@ -310,22 +310,6 @@
 		});
 	});
 
-	window.addEventListener("scroll", function() {
-		const header = document.querySelector(".transparent-header");
-		const nav = document.querySelector(".transparent-nav");
-
-		// Lấy phần section nền trắng đầu tiên (bạn có thể gắn class riêng như .white-section)
-		const whiteSection = document.querySelector(".white-section");
-		const rect = whiteSection.getBoundingClientRect();
-
-		if (rect.top < 120) {
-			header.classList.add("header-dark-text");
-			nav.classList.add("nav-dark-text");
-		} else {
-			header.classList.remove("header-dark-text");
-			nav.classList.remove("nav-dark-text");
-		}
-	});
 
 })();
 
