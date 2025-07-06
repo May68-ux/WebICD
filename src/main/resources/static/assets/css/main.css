@@ -13,7 +13,7 @@
 	/* chữ trên nền vàng: nên là đen đậm */
 	--default-color: #2e2e2e;
 	/* chữ thông thường */
-	--background-color: rgb(226, 224, 222);
+	--background-color: rgb(255, 255, 255);
 	/* nền tổng thể nhẹ */
 	--surface-color: #ffffff;
 	/* khối nội dung trắng */
@@ -1832,7 +1832,7 @@ iframe {
 
 /* Card tin tức trong section #news */
 #news .icon-box {
-	background-color: #ffffff;
+	background-color: var(--background-color);
 	/* nền trắng */
 	border-radius: 12px;
 	/* bo góc nhẹ */
@@ -1876,7 +1876,7 @@ iframe {
 
 /* Card tin tức có nền trắng, bo góc và bóng nhẹ */
 #news .icon-box {
-	background-color: #ffffff;
+	background-color: rgb(252, 252, 252);
 	border-radius: 12px;
 	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 	transition: transform 0.3s ease, box-shadow 0.3s ease;
