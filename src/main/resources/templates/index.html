@@ -12,11 +12,12 @@
 
 
 </head>
+<th:block th:replace="fragments/header :: header"></th:block>
+<th:block th:replace="fragments/nav :: nav(currentPage='home')"></th:block>
 
 <body class="index-page">
 
-	<div th:replace="fragments/header :: header"></div>
-	<div th:replace="fragments/nav :: nav(currentPage='home')"></div>
+
 	<!-- Toast container -->
 	<div aria-live="polite" aria-atomic="true" class="position-relative">
 		<div id="toast-container" class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1080;">
@@ -24,20 +25,20 @@
 		</div>
 	</div>
 	<main class="main">
-		<p >Số lượt truy cập page: <span th:text="${visitCount}">0</span></p>
+
 		<div th:replace="~{chatbot/chatbot :: chatbot}"></div>
 
 		<!-- Hero Section -->
 		<section id="hero" class="hero section">
 			<div class="hero-bg"></div>
-			
+
 			<div class="container" data-aos="fade-up" data-aos-delay="100">
 				<div class="row gx5 align-items-start">
 
 					<!-- Nội dung bên trái -->
 					<div class="col-lg-6">
 						<div class="hero-content" data-aos="fade-up" data-aos-delay="200">
-							<h2  th:text="#{hero.title}">Giải pháp Logistics & Quản lý Cảng hiện
+							<h2 th:text="#{hero.title}">Giải pháp Logistics & Quản lý Cảng hiện
 								đại</h2>
 							<p th:text="#{hero.description}">
 								Chúng tôi cung cấp các dịch vụ quản lý container, kho bãi và vận tải tối ưu tại ICD Tây

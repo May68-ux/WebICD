@@ -233,7 +233,7 @@
 	/*chatbot*/
 
 	$(document).ready(function() {
-		
+
 
 
 		const $icon = $('#chatbot-icon');
@@ -242,12 +242,12 @@
 		const $messages = $('#chatbot-messages');
 		const $input = $('#chatbot-input');
 		const $send = $('#chatbot-send');
-		
+
 		const saved = sessionStorage.getItem('chatHistory');
-				if (saved) {
-					$messages.html(saved);
-					$messages.scrollTop($messages[0].scrollHeight);
-				}
+		if (saved) {
+			$messages.html(saved);
+			$messages.scrollTop($messages[0].scrollHeight);
+		}
 
 		function cleanAIReply(reply) {
 			if (!reply) return '';
@@ -310,7 +310,22 @@
 		});
 	});
 
+	window.addEventListener("scroll", function() {
+		const header = document.querySelector(".transparent-header");
+		const nav = document.querySelector(".transparent-nav");
 
+		// Lấy phần section nền trắng đầu tiên (bạn có thể gắn class riêng như .white-section)
+		const whiteSection = document.querySelector(".white-section");
+		const rect = whiteSection.getBoundingClientRect();
+
+		if (rect.top < 120) {
+			header.classList.add("header-dark-text");
+			nav.classList.add("nav-dark-text");
+		} else {
+			header.classList.remove("header-dark-text");
+			nav.classList.remove("nav-dark-text");
+		}
+	});
 
 })();
 

@@ -1,10 +1,3 @@
-/* Fonts
-:root {
-	--default-font: "Roboto", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-	--heading-font: "Raleway", sans-serif;
-	--nav-font: "Poppins", sans-serif;
-}
-*/
 :root {
 	--default-font: "Inter", "Helvetica Neue", Arial, sans-serif;
 	--heading-font: "Playfair Display", serif;
@@ -14,13 +7,13 @@
 
 /* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
 :root {
-	--accent-color: #d4b550;
+	--accent-color: #ffd54f;
 	/* màu chủ đạo từ logo */
 	--contrast-color: #1a1a1a;
 	/* chữ trên nền vàng: nên là đen đậm */
 	--default-color: #2e2e2e;
 	/* chữ thông thường */
-	--background-color: #fcfcf9;
+	--background-color: rgb(226, 224, 222);
 	/* nền tổng thể nhẹ */
 	--surface-color: #ffffff;
 	/* khối nội dung trắng */
@@ -36,21 +29,22 @@
 
 }
 
-/* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
+
 :root {
-	--nav-color: rgba(255, 255, 255, 0.8);
+	--nav-color: rgba(255, 255, 255, 1);
 	/* The default color of the main navmenu links */
 	--nav-hover-color: #ffffff;
 	/* Applied to main navmenu links when they are hovered over or active */
-	--nav-mobile-background-color: #ffffff;
+	--nav-mobile-background-color: rgba(255, 255, 255, 0.06);
 	/* Used as the background color for mobile navigation menu */
-	--nav-dropdown-background-color: #ffffff;
+	--nav-dropdown-background-color: rgba(0, 0, 0, 0.15);
 	/* Used as the background color for dropdown items that appear when hovering over primary navigation items */
-	--nav-dropdown-color: #555555;
+	--nav-dropdown-color: rgba(255, 255, 255, 1);
 	/* Used for navigation links of the dropdown items in the navigation menu. */
-	--nav-dropdown-hover-color: #d4b550;
+	--nav-dropdown-hover-color: #ffd54f;
 	/* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
 }
+
 
 
 
@@ -103,16 +97,29 @@
 /* Toàn bộ body sử dụng font mặc định */
 body {
 	font-family: var(--default-font);
+	padding-top: 190px;
 }
 
+
+
+
 /* Các heading lớn sử dụng font sang trọng */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
 	font-family: var(--heading-font);
 	font-weight: 700;
 }
 
 /* Navigation và các nút, link điều hướng */
-nav, .navbar, .btn, .nav-link, .hero-btns a {
+nav,
+.navbar,
+.btn,
+.nav-link,
+.hero-btns a {
 	font-family: var(--nav-font);
 }
 
@@ -172,14 +179,82 @@ nav, .navbar, .btn, .nav-link, .hero-btns a {
 /*--------------------------------------------------------------
 # Global Header
 --------------------------------------------------------------*/
+/* Reset chung */
+*,
+::after,
+::before {
+	box-sizing: border-box;
+}
+
+/* Header trong suốt với hiệu ứng mờ */
+.transparent-header,
+.transparent-nav {
+	position: fixed;
+	/* thay vì absolute */
+	top: 0;
+	width: 100%;
+	z-index: 9999;
+	/* lớn hơn hero */
+	backdrop-filter: blur(6px);
+	background-color: rgba(0, 0, 0, 0.15);
+	color: rgba(0, 0, 0, 0.87);
+	/* chữ đen mềm dễ đọc trên nền sáng */
+	text-shadow: 0 1px 1px rgba(255, 255, 255, 0.3);
+	transition: color 0.3s ease;
+}
+
+
+
+/* Header chính nằm trên cùng */
+.transparent-header {
+	top: 0;
+}
+
+/* Nav có thể được điều chỉnh nếu cần cố định */
+.transparent-nav {
+	top: 100px;
+	/* Hoặc tuỳ chỉnh */
+	position: fixed;
+	/* Có thể dùng fixed nếu muốn dính màn hình */
+	z-index: 9;
+}
+
+.transparent-header a {
+	color: white;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Khi gặp nền trắng: đổi sang chữ đen */
+.header-dark-text a,
+.nav-dark-text a {
+	color: #111;
+	text-shadow: none;
+}
+
+
 .header {
 	--default-color: #d4b550;
 	--heading-color: #d4b550;
 	color: var(--default-color);
-	background-color: var(--background-color);
+	background-color: rgba(0, 0, 0, 0.9);
 	padding: 15px 0;
 	transition: all 0.5s;
 	z-index: 997;
+
+
+}
+
+.company-name {
+	font-family: var(--heading-font);
+	color: #D60000;
+}
+
+.scrolling-text {
+	color: #FFB300;
+	/* vàng ánh kim */
+	text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+	/* viền nhẹ giúp chữ nổi hơn */
+	font-family: var(--heading-font);
 }
 
 .header .logo {
@@ -284,7 +359,7 @@ nav, .navbar, .btn, .nav-link, .hero-btns a {
 
 	.navmenu a,
 	.navmenu a:focus {
-		color: blue; /*cập nhât chưa xong*/
+		color: var(--surface-color);
 		padding: 0 2px;
 		font-size: 17px;
 		font-family: var(--nav-font);
@@ -466,7 +541,8 @@ nav, .navbar, .btn, .nav-link, .hero-btns a {
 	.navmenu .active i,
 	.navmenu .active:focus i {
 		background-color: var(--accent-color);
-		color: var(--contrast-color);/**/
+		color: var(--contrast-color);
+		/**/
 		transform: rotate(180deg);
 	}
 
@@ -521,18 +597,20 @@ nav, .navbar, .btn, .nav-link, .hero-btns a {
 /*--------------------------------------------------------------
 # Global Footer
 --------------------------------------------------------------*/
-footer.footer {
-	color: white;
+.footer {
+	--default-color: #d4b550;
+	--heading-color: #d4b550;
+	--accent-color: #d4b550;
+
+	background-color: rgba(0, 0, 0, 0.4);
+	backdrop-filter: blur(6px);
+	color: var(--default-color);
+	position: relative;
+	z-index: 1;
+	padding: 50px 0 30px;
+	box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.4);
 }
 
-footer.footer a,
-footer.footer p,
-footer.footer h4,
-footer.footer span,
-footer.footer li,
-footer.footer ul {
-	color: white;
-}
 
 footer.footer a:hover {
 	color: #aad4ff;
@@ -551,63 +629,10 @@ footer.footer a {
 	position: relative;
 }
 
-.footer .footer-newsletter {
-	background-color: color-mix(in srgb, var(--default-color), transparent 97%);
-	padding: 50px 0;
-}
-
-.footer .footer-newsletter h4 {
-	font-size: 24px;
-}
-
-.footer .footer-newsletter .newsletter-form {
-	margin-top: 30px;
-	margin-bottom: 15px;
-	padding: 6px 8px;
-	position: relative;
-	border-radius: 4px;
-	background-color: var(--surface-color);
-	border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
-	box-shadow: 0px 2px 25px rgba(0, 0, 0, 0.1);
-	display: flex;
-	transition: 0.3s;
-	border-radius: 50px;
-}
-
-.footer .footer-newsletter .newsletter-form:focus-within {
-	border-color: var(--accent-color);
-}
-
-.footer .footer-newsletter .newsletter-form input[type=email] {
-	border: 0;
-	padding: 4px;
-	width: 100%;
-	background-color: var(--surface-color);
-	color: var(--default-color);
-}
-
-.footer .footer-newsletter .newsletter-form input[type=email]:focus-visible {
-	outline: none;
-}
-
-.footer .footer-newsletter .newsletter-form input[type=submit] {
-	border: 0;
-	font-size: 16px;
-	padding: 0 20px;
-	margin: -7px -8px -7px 0;
-	background: var(--accent-color);
-	color: var(--contrast-color);
-	transition: 0.3s;
-	border-radius: 50px;
-}
-
-.footer .footer-newsletter .newsletter-form input[type=submit]:hover {
-	background: color-mix(in srgb, var(--accent-color), transparent 20%);
-}
-
 .footer .footer-top {
 	padding-top: 50px;
 }
+
 
 .footer .social-links a {
 	display: flex;
@@ -628,12 +653,16 @@ footer.footer a {
 	border-color: var(--accent-color);
 }
 
+
+
+/*
 .footer h4 {
 	font-size: 16px;
 	font-weight: bold;
 	position: relative;
 	padding-bottom: 12px;
 }
+*/
 
 .footer .footer-links {
 	margin-bottom: 30px;
@@ -683,10 +712,19 @@ footer.footer a {
 	margin-bottom: 5px;
 }
 
+/*
 .footer .copyright {
 	padding: 25px 0;
 	border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
 }
+*/
+
+.footer .copyright {
+	border-top: 1px solid color-mix(in srgb, #d4b550, transparent 80%);
+	font-size: 13px;
+	color: color-mix(in srgb, #d4b550, white 40%);
+}
+
 
 .footer .copyright p {
 	margin-bottom: 0;
@@ -696,6 +734,42 @@ footer.footer a {
 	margin-top: 6px;
 	font-size: 13px;
 }
+
+footer.footer {
+	backdrop-filter: blur(6px);
+	/* Làm mờ nền phía sau */
+	background-color: rgba(0, 0, 0, 0.4);
+	/* Giống header */
+	color: white;
+	position: relative;
+	z-index: 1;
+}
+
+/* Xóa mọi nền cứng còn lại trong footer */
+.footer .footer-top,
+.footer .footer-links,
+.footer .footer-contact,
+.footer .copyright {
+	background-color: transparent !important;
+}
+
+
+.footer a:hover {
+	color: #fffacd;
+	/* vàng nhạt hoặc trắng ngà để tăng tương phản */
+}
+
+
+@media (max-width: 768px) {
+	.footer {
+		text-align: center;
+	}
+
+	.footer .social-links {
+		justify-content: center;
+	}
+}
+
 
 /*--------------------------------------------------------------
 # Preloader
@@ -871,44 +945,58 @@ section,
 # Hero Section
 --------------------------------------------------------------*/
 .hero {
-  position: relative;
-  overflow: hidden;
-  padding-top: 121px;
-  padding-bottom: 119px;
-  background-color: transparent;
+	position: relative;
+	overflow: hidden;
+	padding-bottom: 119px;
+	padding-top: calc(130px);
+	background-color: transparent;
 }
 
 .hero .hero-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image: url('/assets/img/features/v05_matsau06846.png'); /* <- Thay bằng ảnh của bạn */
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-color: rgba(0, 0, 0, 0.4); /* Tạo lớp overlay tối */
-  background-blend-mode: overlay;
-  opacity: 1;
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	z-index: 0;
+	background-image: url('/assets/img/features/v05_matsau06846.png');
+	/* <- Thay bằng ảnh của bạn */
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-color: rgba(0, 0, 0, 0.4);
+	/* Tạo lớp overlay tối */
+	background-blend-mode: overlay;
+	opacity: 1;
+
+
+
 }
 
+
+
+
 .hero .container {
-  position: relative;
-  z-index: 1; /* Đặt lên trên ảnh nền */
+	position: relative;
+	z-index: 1;
+	/* Đặt lên trên ảnh nền */
 }
 
 
 
 .hero .hero-content h2 {
 	color: var(--accent-color);
-	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); /* tạo chiều sâu dễ đọc */
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+	/* tạo chiều sâu dễ đọc */
 	font-size: 3.5rem;
-		font-weight: 700;
-		margin-bottom: 1.5rem;
-		line-height: 1.2;
+	font-weight: 700;
+	margin-bottom: 1.5rem;
+	line-height: 1.2;
 }
 
 .hero .hero-content p {
-	color: #f5eac2; /* sáng hơn màu chủ đạo */
+	color: #f5eac2;
+	/* sáng hơn màu chủ đạo */
 	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
@@ -1740,4 +1828,107 @@ iframe {
 }
 
 
-/**/
+/*News Global*/
+
+/* Card tin tức trong section #news */
+#news .icon-box {
+	background-color: #ffffff;
+	/* nền trắng */
+	border-radius: 12px;
+	/* bo góc nhẹ */
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+	/* đổ bóng mềm */
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hiệu ứng hover nổi bật */
+#news .icon-box:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Tối ưu khoảng cách */
+#news .icon-box h4 {
+	margin-top: 10px;
+	margin-bottom: 5px;
+}
+
+#news .icon-box p {
+	font-size: 14px;
+	color: #333;
+}
+
+#news .icon-box small {
+	color: #777;
+}
+
+#news .icon-box .btn {
+	margin-top: 10px;
+}
+
+/* Responsive tối ưu */
+@media (max-width: 768px) {
+	#news .icon-box {
+		padding: 20px 15px;
+	}
+}
+
+
+/* Card tin tức có nền trắng, bo góc và bóng nhẹ */
+#news .icon-box {
+	background-color: #ffffff;
+	border-radius: 12px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+	color: #333;
+}
+
+/* Hover card nổi nhẹ */
+#news .icon-box:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Tiêu đề, văn bản, ngày tháng */
+#news .icon-box h4 {
+	margin-top: 10px;
+	margin-bottom: 5px;
+	color: #000;
+}
+
+#news .icon-box p {
+	font-size: 14px;
+	color: #444;
+}
+
+#news .icon-box small {
+	color: #777;
+}
+
+/* Nút màu vàng thương hiệu */
+#news .icon-box .btn {
+	background-color: #d4b550;
+	color: #000;
+	font-weight: 500;
+	border: none;
+	transition: background-color 0.3s ease;
+}
+
+/* Hover sáng hơn một chút */
+#news .icon-box .btn:hover {
+	background-color: #e6c95c;
+	/* sáng hơn */
+	color: #000;
+}
+
+#news .icon-box .icon i {
+	color: #d4b550 !important;
+	/* Ghi đè mọi màu mặc định */
+}
+
+/* Responsive padding */
+@media (max-width: 768px) {
+	#news .icon-box {
+		padding: 20px 15px;
+	}
+}
