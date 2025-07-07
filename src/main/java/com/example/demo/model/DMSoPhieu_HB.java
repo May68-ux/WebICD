@@ -26,10 +26,13 @@ public class DMSoPhieu_HB {
 	
 	
 	@Id
+    @Column(name = "\"MaKH\"", length = 20, nullable = false)
+    private String maKH;
+	
 	@JsonIgnore
 	@ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "\"MaKH\"", referencedColumnName = "\"MaKH\"")
-	private DMKhachHang maKH;
+    @JoinColumn(name = "\"KhachHangJS\"", referencedColumnName = "\"MaKH\"", insertable = false, updatable = false)
+	private DMKhachHang khachHang;
 	
 	@Id
 	@Column(name = "\"Nam\"", columnDefinition = "int")

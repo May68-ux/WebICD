@@ -26,10 +26,13 @@ import lombok.NoArgsConstructor;
 public class HaBaiCT {
 	
 	@Id
+	@Column(name = "\"id\"", length = 40, nullable = false)
+	String id;
+	
 	@JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "\"id\"", referencedColumnName = "\"id\"")
-	private DMHaBai id;
+    @JoinColumn(name = "\"HaBaiJS\"", referencedColumnName = "\"id\"", insertable = false, updatable = false)
+	private DMHaBai haBai;
 	
 	@Id
 	@Column(name = "\"SoCont\"", length = 11, nullable = false)
