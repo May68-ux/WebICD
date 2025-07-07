@@ -1,12 +1,14 @@
 package com.example.demo.model;
 
 
+import com.example.demo.model.id.DMSoPhieu_HB_Key;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
+import jakarta.persistence.IdClass;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
@@ -19,6 +21,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@IdClass(DMSoPhieu_HB_Key.class)
 public class DMSoPhieu_HB {
 	
 	
@@ -28,10 +31,11 @@ public class DMSoPhieu_HB {
     @JoinColumn(name = "\"MaKH\"", referencedColumnName = "\"MaKH\"")
 	private DMKhachHang maKH;
 	
-	
+	@Id
 	@Column(name = "\"Nam\"", columnDefinition = "int")
 	Integer nam;
 	
+	@Id
 	@Column(name = "\"Thang\"", columnDefinition = "tinyint")
 	Integer thang;
 	
