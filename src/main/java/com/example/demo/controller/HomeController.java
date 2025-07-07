@@ -9,10 +9,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import com.example.demo.model.Award;
-import com.example.demo.model.ContactForm;
-import com.example.demo.model.LegalDocument;
-import com.example.demo.model.NewsArticle;
+import com.example.demo.dto.Award;
+import com.example.demo.dto.ContactForm;
+import com.example.demo.dto.LegalDocument;
+import com.example.demo.dto.NewsArticle;
 import com.example.demo.services.VisitCounterService;
 
 @Controller

@@ -8,7 +8,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.example.demo.controller.NewsController;
-import com.example.demo.model.NewsArticle;
+import com.example.demo.dto.NewsArticle;
+
 import java.util.Optional;
 import org.springframework.web.bind.annotation.*;
 

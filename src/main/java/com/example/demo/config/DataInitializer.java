@@ -35,7 +35,6 @@ public class DataInitializer {
 	            admin.setSecurityStamp("init"); // có thể random UUID nếu muốn
 	            admin.setPhoneNumber("0926265490");
 	            admin.setPhoneNumberConfirmed("false");
-	            admin.setMaKH(null); // nếu chưa có mã khách hàng
 
 	            dao.save(admin);
 	            System.out.println("✅ Admin user created: admin123 / 123456");

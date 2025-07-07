@@ -1,6 +1,6 @@
 package com.example.demo.services;
 
-import com.example.demo.model.RecruitmentInfo;
+import com.example.demo.dto.RecruitmentInfo;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Service;

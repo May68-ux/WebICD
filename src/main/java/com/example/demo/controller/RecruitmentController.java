@@ -1,7 +1,7 @@
 package com.example.demo.controller;
 
 
-import com.example.demo.model.RecruitmentInfo;
+import com.example.demo.dto.RecruitmentInfo;
 import com.example.demo.services.RecruitmentService;
 
 import java.util.List;

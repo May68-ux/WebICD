@@ -1,7 +1,7 @@
 package com.example.demo.controller.admin;
 
 import com.example.demo.dto.RecruitmentFormWrapper;
-import com.example.demo.model.RecruitmentInfo;
+import com.example.demo.dto.RecruitmentInfo;
 import com.example.demo.services.RecruitmentService;
 
 import org.springframework.security.access.prepost.PreAuthorize;

@@ -1,7 +1,8 @@
 package com.example.demo.services;
 
 import org.springframework.scheduling.annotation.Scheduled;
-import com.example.demo.model.UploadedFile;
+
+import com.example.demo.dto.UploadedFile;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Value;

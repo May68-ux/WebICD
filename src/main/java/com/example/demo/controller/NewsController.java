@@ -7,7 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
-import com.example.demo.model.NewsArticle;
+import com.example.demo.dto.NewsArticle;
 
 @Controller
 public class NewsController {
