@@ -2,7 +2,7 @@ package com.example.demo.controller;
 
 
 import com.example.demo.dto.RecruitmentInfo;
-import com.example.demo.services.RecruitmentService;
+import com.example.demo.services.application.RecruitmentService;
 
 import java.util.List;
 import org.springframework.stereotype.Controller;

@@ -1,4 +1,4 @@
-package com.example.demo.services;
+package com.example.demo.services.business;
 
 import java.util.List;
 

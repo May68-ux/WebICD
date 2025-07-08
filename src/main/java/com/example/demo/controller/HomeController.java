@@ -13,7 +13,7 @@ import com.example.demo.dto.Award;
 import com.example.demo.dto.ContactForm;
 import com.example.demo.dto.LegalDocument;
 import com.example.demo.dto.NewsArticle;
-import com.example.demo.services.VisitCounterService;
+import com.example.demo.services.application.VisitCounterService;
 
 @Controller
 public class HomeController {

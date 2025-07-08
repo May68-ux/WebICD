@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 //import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.demo.dto.ContactForm;
-import com.example.demo.services.EmailService;
+import com.example.demo.services.application.EmailService;
 
 import jakarta.validation.Valid;
 

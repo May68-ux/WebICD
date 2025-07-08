@@ -31,7 +31,7 @@ public class HaBaiCT {
 	
 	@JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "\"HaBaiJS\"", referencedColumnName = "\"id\"", insertable = false, updatable = false)
+    @JoinColumn(name = "\"id\"", referencedColumnName = "\"id\"", insertable = false, updatable = false)
 	private DMHaBai haBai;
 	
 	@Id

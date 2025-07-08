@@ -1,4 +1,4 @@
-package com.example.demo.services;
+package com.example.demo.services.application;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;

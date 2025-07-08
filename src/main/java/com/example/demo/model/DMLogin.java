@@ -71,7 +71,7 @@ public class DMLogin {
     
     @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "\"RoleLogin\"", referencedColumnName = "\"id\"", insertable = false, updatable = false)
+    @JoinColumn(name = "\"Nhom\"", referencedColumnName = "\"id\"", insertable = false, updatable = false)
     private DMRoles role;
 
 

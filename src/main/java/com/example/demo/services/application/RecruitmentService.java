@@ -1,4 +1,4 @@
-package com.example.demo.services;
+package com.example.demo.services.application;
 
 import com.example.demo.dto.RecruitmentInfo;
 import com.fasterxml.jackson.core.type.TypeReference;

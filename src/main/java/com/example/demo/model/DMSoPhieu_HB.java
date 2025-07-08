@@ -31,7 +31,7 @@ public class DMSoPhieu_HB {
 	
 	@JsonIgnore
 	@ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "\"KhachHangJS\"", referencedColumnName = "\"MaKH\"", insertable = false, updatable = false)
+    @JoinColumn(name = "\"MaKH\"", referencedColumnName = "\"MaKH\"", insertable = false, updatable = false)
 	private DMKhachHang khachHang;
 	
 	@Id

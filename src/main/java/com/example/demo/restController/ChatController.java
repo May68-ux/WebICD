@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.dto.ChatRequest;
 import com.example.demo.dto.ChatResponse;
-import com.example.demo.services.ChatService;
+import com.example.demo.services.application.ChatService;
 
 @RestController
 public class ChatController {
