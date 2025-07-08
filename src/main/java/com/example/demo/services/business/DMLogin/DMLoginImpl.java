@@ -44,16 +44,19 @@ public class DMLoginImpl implements DMLoginService{
 
 	@Override
 	public void update(DMLogin entity) {
-		//Nếu mật khẩu đã được mã hóa trước đó , không mã hóa lại 
-		DMLogin existDMLogin = dao.findById(entity.getId()).orElse(null);
-		if(existDMLogin != null) {
-			if(!entity.getPass().equals(existDMLogin.getPass())) {
-				entity.setPass(passwordEncoder.encode(entity.getPass()));
-			}
-		}
-
-		dao.save(entity);
+	    DMLogin existDMLogin = dao.findById(entity.getId()).orElse(null);
+	    if(existDMLogin != null) {
+	        // Nếu mật khẩu mới không khớp với mật khẩu cũ (so sánh bằng passwordEncoder.matches)
+	        if(!passwordEncoder.matches(entity.getPass(), existDMLogin.getPass())) {
+	            entity.setPass(passwordEncoder.encode(entity.getPass()));
+	        } else {
+	            // Mật khẩu không thay đổi, giữ nguyên pass hashed cũ
+	            entity.setPass(existDMLogin.getPass());
+	        }
+	    }
+	    dao.save(entity);
 	}
+
 
 	@Override
 	public void delete(DMLogin entity) {

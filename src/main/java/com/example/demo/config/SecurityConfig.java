@@ -9,13 +9,14 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 //import org.springframework.security.provisioning.JdbcUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
+
+import com.example.demo.services.business.DMLogin.CustomUserDetailsService;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -25,17 +26,19 @@ import jakarta.servlet.http.HttpServletResponse;
 @EnableMethodSecurity
 public class SecurityConfig {
 
+	private final CustomUserDetailsService customUserDetailsService;
+
+	public SecurityConfig(CustomUserDetailsService customUserDetailsService) {
+		this.customUserDetailsService = customUserDetailsService;
+	}
+
 	@Bean
 	public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 		http.cors(cors -> cors.disable()).csrf(csrf -> csrf.disable());
 
 		http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated());
-		
-		
-		http.formLogin(
-				(form -> form
-		                .defaultSuccessUrl("/Home", true))
-				);
+
+		http.formLogin((form -> form.defaultSuccessUrl("/Home", true)));
 //		http.formLogin(
 //				login -> login.loginPage("/login")
 //				.permitAll()
@@ -50,27 +53,21 @@ public class SecurityConfig {
 //					});
 //				}));
 
+		http.userDetailsService(customUserDetailsService);
+
 		return http.build();
 	}
 
 //	@Bean
-//	public UserDetailsService userDetailsService(DataSource dataSource) {
-//		JdbcUserDetailsManager manager = new JdbcUserDetailsManager(dataSource);
-//		manager.setUsersByUsernameQuery(null);
-//		manager.setAuthoritiesByUsernameQuery(null);
-//		return manager;
+//	public UserDetailsService userDetailsService(PasswordEncoder encoder) {
+//		var user = org.springframework.security.core.userdetails.User.withUsername("admin123")
+//				.password(encoder.encode("123456")).roles("ADMIN").build();
+//		
+//		var user1 = org.springframework.security.core.userdetails.User.withUsername("user123")
+//				.password(encoder.encode("123456")).roles("USER").build();
+//
+//		return new org.springframework.security.provisioning.InMemoryUserDetailsManager(user, user1);
 //	}
-
-	@Bean
-	public UserDetailsService userDetailsService(PasswordEncoder encoder) {
-		var user = org.springframework.security.core.userdetails.User.withUsername("admin123")
-				.password(encoder.encode("123456")).roles("ADMIN").build();
-		
-		var user1 = org.springframework.security.core.userdetails.User.withUsername("user123")
-				.password(encoder.encode("123456")).roles("USER").build();
-
-		return new org.springframework.security.provisioning.InMemoryUserDetailsManager(user, user1);
-	}
 
 	@Bean
 	public SecurityContextRepository securityContextRepository() {

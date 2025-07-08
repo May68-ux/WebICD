@@ -1,14 +1,14 @@
 package com.example.demo.utils;
 
 public enum RoleEnum {
-    KHACH_HANG(0, "KhachHang"),
-    QUAN_TRI(1, "QuanTri"),
-    KE_TOAN(2, "KeToan"),
-    DUYET_LENH(3, "DuyetLenh"),
-    THUONG_VU(4, "ThuongVu"),
-    DIEU_DO(5, "DieuDo"),
-    XE_NANG(6, "XeNang"),
-    VANG_LAI(7, "VangLai");
+    KHACH_HANG(0, "KHACH_HANG"),
+    QUAN_TRI(1, "ADMIN"),
+    KE_TOAN(2, "KE_TOAN"),
+    DUYET_LENH(3, "DUYET_LENH"),
+    THUONG_VU(4, "THUONG_VU"),
+    DIEU_DO(5, "DIEU_DO"),
+    XE_NANG(6, "XE_NANG"),
+    VANG_LAI(7, "VANG_LAI");
 
     private final int id;
     private final String name;
@@ -21,3 +21,4 @@ public enum RoleEnum {
     public int getId() { return id; }
     public String getName() { return name; }
 }
+
