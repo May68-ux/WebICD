@@ -36,9 +36,9 @@ public class SecurityConfig {
 	public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 		http.cors(cors -> cors.disable()).csrf(csrf -> csrf.disable());
 
-		http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated());
+//		http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated());
 
-		http.formLogin((form -> form.defaultSuccessUrl("/Home", true)));
+//		http.formLogin((form -> form.defaultSuccessUrl("/Home", true)));
 //		http.formLogin(
 //				login -> login.loginPage("/login")
 //				.permitAll()
@@ -57,17 +57,6 @@ public class SecurityConfig {
 
 		return http.build();
 	}
-
-//	@Bean
-//	public UserDetailsService userDetailsService(PasswordEncoder encoder) {
-//		var user = org.springframework.security.core.userdetails.User.withUsername("admin123")
-//				.password(encoder.encode("123456")).roles("ADMIN").build();
-//		
-//		var user1 = org.springframework.security.core.userdetails.User.withUsername("user123")
-//				.password(encoder.encode("123456")).roles("USER").build();
-//
-//		return new org.springframework.security.provisioning.InMemoryUserDetailsManager(user, user1);
-//	}
 
 	@Bean
 	public SecurityContextRepository securityContextRepository() {

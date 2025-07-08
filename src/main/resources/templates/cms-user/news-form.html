@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Thêm/Sửa Tin tức</title>
+  <th:block th:replace="fragments/head :: head"></th:block>
+</head>
+<body>
+  <div th:replace="fragments/header :: header"></div>
+  <main class="container py-4">
+    <h2>Thêm/Sửa bài báo</h2>
+    <form th:action="@{/cms-user/news/save}" th:object="${newsArticle}" method="post">
+      <input type="hidden" th:field="*{id}" />
+      <div class="mb-3">
+        <label class="form-label">Tiêu đề</label>
+        <input type="text" th:field="*{title}" class="form-control" required />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Ngày</label>
+        <input type="text" th:field="*{date}" class="form-control" placeholder="dd-MM-yyyy" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Tóm tắt</label>
+        <textarea th:field="*{summary}" class="form-control" rows="3"></textarea>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">URL bài báo</label>
+        <input type="url" th:field="*{url}" class="form-control" />
+      </div>
+      <button type="submit" class="btn btn-primary">Lưu</button>
+      <a href="/cms-user/news" class="btn btn-secondary">Hủy</a>
+    </form>
+  </main>
+  <div th:replace="fragments/footer :: footer"></div>
+  <div th:replace="fragments/script :: script"></div>
+</body>
+</html>

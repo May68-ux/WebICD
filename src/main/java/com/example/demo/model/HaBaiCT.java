@@ -77,8 +77,11 @@ public class HaBaiCT {
     @JoinColumn(name = "\"CangDich\"", referencedColumnName = "\"MaCang\"")
 	private DMCang cangDich;
 	
-	@Column(name = "\"CangCT\"", length = 50, nullable = false, columnDefinition = "nvarchar(50)")
-	String cangCT;
+	
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "\"CangCT\"", referencedColumnName = "\"MaCang\"")
+	private DMCang cangCT;
+
 	
 	@Column(name = "\"Seal\"", length = 20)
 	String seal;

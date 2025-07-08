@@ -13,7 +13,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.util.List;
 
 @Controller
-@RequestMapping("/admin/recruitment-cms")
+@RequestMapping("/cms-user/recruitment-cms")
 public class RecruitmentCMSController {
 
     private final RecruitmentService recruitmentService;
@@ -24,18 +24,18 @@ public class RecruitmentCMSController {
 
     // Hiển thị form quản trị
     @GetMapping
-    @PreAuthorize("hasRole('ADMIN')")
+//    @PreAuthorize("hasRole('ADMIN')")
     public String showRecruitmentCMS(Model model) {
         if (!model.containsAttribute("recruitmentFormWrapper")) {
             List<RecruitmentInfo> list = recruitmentService.getRecruitments();
             model.addAttribute("recruitmentFormWrapper", new RecruitmentFormWrapper(list));
         }
-        return "admin/recruitment-cms";
+        return "cms-user/recruitment-cms";
     }
 
     // Xử lý khi lưu
     @PostMapping
-    @PreAuthorize("hasRole('ADMIN')")
+//    @PreAuthorize("hasRole('ADMIN')")
     public String updateRecruitments(@ModelAttribute("recruitmentFormWrapper") RecruitmentFormWrapper wrapper,
                                      RedirectAttributes redirectAttributes) {
         try {
@@ -57,6 +57,6 @@ public class RecruitmentCMSController {
             redirectAttributes.addFlashAttribute("error", "Lỗi trong quá trình xử lý!");
         }
 
-        return "redirect:/admin/recruitment-cms";
+        return "redirect:/cms-user/recruitment-cms";
     }
 }

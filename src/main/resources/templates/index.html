@@ -92,7 +92,7 @@
 					<!-- Video hiển thị ở giữa cột -->
 					<!--   <video controls autoplay style="width: 800px; max-width: 800px; height: auto; border-radius: 12px;
 			  					              box-shadow: 0 0 10px rgba(0,0,0,0.3); margin-left: 250px; margin-bottom: 50px;">
-			  					              <source th:src="@{${videoUrl}}" src="/assets/video/SampleVideo_1280x720_1mb.mp4" type="video/mp4">
+			  					              <source th:src="@{${videoUrl}}" src="/user/assets/video/SampleVideo_1280x720_1mb.mp4" type="video/mp4">
 			  					              Trình duyệt không hỗ trợ video.
 			  					            </video>
 			  								-->
@@ -100,7 +100,7 @@
 						<video style="width: 700px; max-width: 700px; height: auto; border-radius: 12px;
 		                      box-shadow: 0 0 10px rgba(0,0,0,0.3); margin-left: 250px; margin-bottom: 50px;" controls
 							autoplay>
-							<source th:src="@{/assets/video/home.mp4}" type="video/mp4">
+							<source th:src="@{/user/assets/video/home.mp4}" type="video/mp4">
 							Trình duyệt không hỗ trợ video.
 						</video>
 					</div>
@@ -163,7 +163,7 @@
 											<p class="contact-label" th:text="#{about.contact.label}">Liên hệ tư vấn</p>
 											<p class="contact-number">028-3728-1781</p>
 										</div>
-										<!--<img th:src="@{/assets/img/person/person-m-2.webp}" alt="CEO Profile"
+										<!--<img th:src="@{/user/assets/img/person/person-m-2.webp}" alt="CEO Profile"
 											class="profile-image">
 										<div>
 											<h4 class="profile-name" th:text="#{about.contact.ceo}">Nguyễn Văn A</h4>
@@ -191,15 +191,15 @@
 							<div class="main-video mb-4">
 								<video style="width: 816px; height: auto; max-height: 360px;" class="rounded-4 shadow"
 									controls autoplay>
-									<source th:src="@{/assets/video/home.mp4}" type="video/mp4">
+									<source th:src="@{/user/assets/video/home.mp4}" type="video/mp4">
 									<p th:text="#{video.unsupported}">Trình duyệt không hỗ trợ video.</p>
 								</video>
 							</div>
 
 							<div class="d-flex align-items-start mt-3 gap-3">
-								<img id="about-image-1" th:src="@{/assets/img/about_depot.png}" alt="Depot Bình Dương"
+								<img id="about-image-1" th:src="@{/user/assets/img/about_depot.png}" alt="Depot Bình Dương"
 									class="rounded-4 shadow" style="width: 400px; height: 240px; object-fit: cover;" />
-								<img id="about-image-2" th:src="@{/assets/img/about_depot2.png}" alt="Depot Bình Dương"
+								<img id="about-image-2" th:src="@{/user/assets/img/about_depot2.png}" alt="Depot Bình Dương"
 									class="rounded-4 shadow" style="width: 400px; height: 240px; object-fit: cover;" />
 							</div>
 
@@ -480,10 +480,10 @@
 	<script>
 
 		const images = [
-			'/assets/img/about_depot.png',
-			'/assets/img/about_depot2.png',
-			'/assets/img/about_depot3.png',  // giả sử bạn có thêm ảnh
-			'/assets/img/about_depot4.png'
+			'/user/assets/img/about_depot.png',
+			'/user/assets/img/about_depot2.png',
+			'/user/assets/img/about_depot3.png',  // giả sử bạn có thêm ảnh
+			'/user/assets/img/about_depot4.png'
 		];
 
 

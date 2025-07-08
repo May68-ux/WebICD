@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>Quản trị tuyển dụng</title>
+	<style>
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			margin-bottom: 20px;
+		}
+
+		th, td {
+			border: 1px solid #ccc;
+			padding: 8px;
+			text-align: left;
+		}
+
+		th {
+			background-color: #f5f5f5;
+		}
+	</style>
+</head>
+
+<body>
+	<h2>Quản trị Recruitment</h2>
+
+	<div th:if="${success}" style="color: green;">[[${success}]]</div>
+	<div th:if="${error}" style="color: red;">[[${error}]]</div>
+
+	<form th:action="@{/cms-user/recruitment-cms}" method="post" th:object="${recruitmentFormWrapper}">
+		<table>
+			<thead>
+				<tr>
+					<th>Hoạt động</th>
+					<th>Tiêu đề</th>
+					<th>Mô tả</th>
+					<th>Ghi chú</th>
+					<th>Hành động</th>
+				</tr>
+			</thead>
+			<tbody id="tbody">
+				<tr th:each="r, iStat : *{recruitments}">
+					<td><input type="checkbox" th:field="*{recruitments[__${iStat.index}__].active}" /></td>
+					<td><input type="text" th:field="*{recruitments[__${iStat.index}__].titleKey}" /></td>
+					<td><input type="text" th:field="*{recruitments[__${iStat.index}__].descriptionKey}" /></td>
+					<td><input type="text" th:field="*{recruitments[__${iStat.index}__].noteKey}" /></td>
+					<td><button type="button" onclick="removeRow(this)">Xóa</button></td>
+				</tr>
+			</tbody>
+		</table>
+
+		<button type="button" onclick="addRow()">Thêm mới</button>
+		<button type="submit">Lưu</button>
+	</form>
+
+	<script>
+		function addRow() {
+			const tbody = document.getElementById('tbody');
+			const index = tbody.querySelectorAll("tr").length;
+
+			const tr = document.createElement('tr');
+			tr.innerHTML = `
+				<td><input type="checkbox" name="recruitments[${index}].active" /></td>
+				<td><input type="text" name="recruitments[${index}].titleKey" required /></td>
+				<td><input type="text" name="recruitments[${index}].descriptionKey" /></td>
+				<td><input type="text" name="recruitments[${index}].noteKey" /></td>
+				<td><button type="button" onclick="removeRow(this)">Xóa</button></td>
+			`;
+			tbody.appendChild(tr);
+		}
+
+
+		function removeRow(btn) {
+			const row = btn.closest('tr');
+			row.remove();
+
+			// Cập nhật lại chỉ số sau khi xóa
+			const rows = document.querySelectorAll('#tbody tr');
+			rows.forEach((tr, idx) => {
+				tr.querySelectorAll('input, textarea').forEach(input => {
+					if (input.name.includes('recruitments')) {
+						const field = input.name.split('.').pop(); // active / titleKey...
+						input.name = `recruitments[${idx}].${field}`;
+					}
+				});
+			});
+		}
+
+	</script>
+</body>
+</html>

@@ -9,7 +9,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import com.example.demo.dto.Award;
 import com.example.demo.dto.ContactForm;
 import com.example.demo.dto.LegalDocument;
 import com.example.demo.dto.NewsArticle;
@@ -39,11 +38,6 @@ public class HomeController {
 		model.addAttribute("contactForm", new ContactForm());
 		model.addAttribute("pageTitleKey", "page.title.home");
 		model.addAttribute("currentPage", "home");
-
-		List<Award> awards = List.of(new Award("award.1.title", "Tháng 11, 2022", "award.1.description"),
-				new Award("award.2.title", "Tháng 12, 2023", "award.2.description"),
-				new Award("award.3.title", "Tháng 5, 2021", "award.3.description"));
-		model.addAttribute("awards", awards);
 
 		long count = visitCounterService.getVisitCount();
         model.addAttribute("visitCount", count);
@@ -79,16 +73,6 @@ public class HomeController {
 		return "service";
 	}
 
-//	@RequestMapping("/awards")
-//	public String getAwards(Model model) {
-//		List<Award> awards = List.of(new Award("award.1.title", "Tháng 11, 2022", "award.1.description"),
-//				new Award("award.2.title", "Tháng 12, 2023", "award.2.description"),
-//				new Award("award.3.title", "Tháng 5, 2021", "award.3.description"));
-//		model.addAttribute("awards", awards);
-//		model.addAttribute("currentPage", "awards");
-//		model.addAttribute("pageTitleKey", "page.title.awards");
-//		return "awards"; // awards.html
-//	}
 
 	@RequestMapping("contact")
 	public String getContact(Locale locale, Model model) {

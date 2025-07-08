@@ -14,26 +14,26 @@ import java.util.Optional;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
-@RequestMapping("/admin/news")
+@RequestMapping("/cms-user/news")
 public class NewsAdminController {
 
 	
     @GetMapping
-    @PreAuthorize("hasRole('ADMIN')")
+//    @PreAuthorize("hasRole('ADMIN')")
     public String listNews(Model model) {
         model.addAttribute("newsList", NewsController.newsList);
-        return "admin/news-list";
+        return "cms-user/news-list";
     }
 
     @GetMapping("/create")
-    @PreAuthorize("hasRole('ADMIN')")
+//    @PreAuthorize("hasRole('ADMIN')")
     public String createForm(Model model) {
         model.addAttribute("newsArticle", new NewsArticle());
-        return "admin/news-form";
+        return "cms-user/news-form";
     }
 
     @PostMapping("/save")
-    @PreAuthorize("hasRole('ADMIN')")
+//    @PreAuthorize("hasRole('ADMIN')")
     public String saveNews(@ModelAttribute NewsArticle newsArticle) {
         if (newsArticle.getId() == null) {
             newsArticle.setId(System.currentTimeMillis());
@@ -48,23 +48,23 @@ public class NewsAdminController {
                 NewsController.newsList.set(idx, newsArticle);
             }
         }
-        return "redirect:/admin/news";
+        return "redirect:/cms-user/news";
     }
 
     @GetMapping("/edit/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+//    @PreAuthorize("hasRole('ADMIN')")
     public String editForm(@PathVariable Long id, Model model) {
         NewsController.newsList.stream()
             .filter(n -> n.getId().equals(id))
             .findFirst()
             .ifPresent(n -> model.addAttribute("newsArticle", n));
-        return "admin/news-form";
+        return "cms-user/news-form";
     }
 
     @GetMapping("/delete/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     public String delete(@PathVariable Long id) {
         NewsController.newsList.removeIf(n -> n.getId().equals(id));
-        return "redirect:/admin/news";
+        return "redirect:/cms-user/news";
     }
 }

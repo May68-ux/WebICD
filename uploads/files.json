@@ -33,4 +33,11 @@
   "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\TemplateGetin.xlsx",
   "uploadDate" : 1750819869052,
   "fileCategory" : "Excel"
+}, {
+  "id" : 6,
+  "fileName" : "~$TemplateGetin.xlsx",
+  "fileType" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\~$TemplateGetin.xlsx",
+  "uploadDate" : 1751964864511,
+  "fileCategory" : "Excel"
 } ]
