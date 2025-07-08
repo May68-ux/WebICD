@@ -5,6 +5,7 @@ import java.util.Optional;
 
 
 import com.example.demo.dao.DMRolesDAO;
+import com.example.demo.exception.AlreadyExistsException;
 import com.example.demo.model.DMRoles;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -32,7 +33,7 @@ public class DMRolesImpl implements DMRolesService {
 	@Override
 	public DMRoles create(DMRoles entity) {
 	    if (entity.getId() != null && dao.existsById(entity.getId())) {
-	        throw new IllegalArgumentException("Role with ID " + entity.getId() + " already exists.");
+	    	throw new AlreadyExistsException("Role with ID " + entity.getId() + " already exists.");
 	    }
 	    return dao.save(entity);
 	}
