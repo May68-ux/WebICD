@@ -1,20 +1,21 @@
-package com.example.demo.services.business.DMRoles;
+package com.example.demo.services.business.login;
 
 import java.util.List;
 import java.util.Optional;
 
 
 import com.example.demo.dao.DMRolesDAO;
-import com.example.demo.exception.AlreadyExistsException;
+import com.example.demo.exception.InvalidInputException;
+import com.example.demo.exception.ResourceAlreadyExistsException;
+import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.model.DMRoles;
 
-import jakarta.persistence.EntityNotFoundException;
 
-public class DMRolesImpl implements DMRolesService {
+public class DMRolesServiceImpl implements DMRolesService {
 
 	private final DMRolesDAO dao;
 
-	public DMRolesImpl(DMRolesDAO dao) {
+	public DMRolesServiceImpl(DMRolesDAO dao) {
 		this.dao = dao;
 	}
 
@@ -33,7 +34,7 @@ public class DMRolesImpl implements DMRolesService {
 	@Override
 	public DMRoles create(DMRoles entity) {
 	    if (entity.getId() != null && dao.existsById(entity.getId())) {
-	    	throw new AlreadyExistsException("Role with ID " + entity.getId() + " already exists.");
+	    	throw new ResourceAlreadyExistsException("Role with ID " + entity.getId() + " already exists.");
 	    }
 	    return dao.save(entity);
 	}
@@ -42,12 +43,12 @@ public class DMRolesImpl implements DMRolesService {
 	@Override
 	public void update(DMRoles entity) {
 	    if (entity.getId() == null) {
-	        throw new IllegalArgumentException("ID must not be null when updating a role.");
+	        throw new InvalidInputException("ID must not be null when updating a role.");
 	    }
 
 	    boolean exists = dao.existsById(entity.getId());
 	    if (!exists) {
-	        throw new EntityNotFoundException("Role with ID " + entity.getId() + " does not exist.");
+	        throw new ResourceNotFoundException("Role with ID " + entity.getId() + " does not exist.");
 	    }
 
 	    dao.save(entity); // Cập nhật nếu ID hợp lệ

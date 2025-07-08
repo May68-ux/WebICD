@@ -1,0 +1,66 @@
+package com.example.demo.services.business.containerDropOff;
+
+import java.util.List;
+import java.util.Optional;
+
+import com.example.demo.dao.HaBaiCTDAO;
+import com.example.demo.exception.ResourceAlreadyExistsException;
+import com.example.demo.exception.ResourceNotFoundException;
+import com.example.demo.model.HaBaiCT;
+import com.example.demo.model.id.HaBaiCT_Key;
+
+public class HaBaiCT_ServiceImpl implements HaBaiCT_Service{
+	
+	private HaBaiCTDAO dao;
+
+	public HaBaiCT_ServiceImpl(HaBaiCTDAO dao) {
+		this.dao = dao;
+	}
+	
+	@Override
+	public List<HaBaiCT> findAll() {
+		// TODO Auto-generated method stub
+		return dao.findAll();
+	}
+
+
+	@Override
+	public HaBaiCT findByID(HaBaiCT_Key key) {
+		Optional<HaBaiCT> optional = dao.findById(key);
+		return optional.orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy thông tin hạ bãi chi tiết với ID: " + key));
+	}
+
+	@Override
+	public HaBaiCT create(HaBaiCT entity) {
+		HaBaiCT_Key key = new HaBaiCT_Key(entity.getId(), entity.getSoCont());
+		if (dao.existsById(key)) {
+			throw new ResourceAlreadyExistsException("Thông tin hạ bãi chi tiết với ID đã tồn tại: " + key);
+		}
+		return dao.save(entity);
+	}
+
+	@Override
+	public void update(HaBaiCT entity) {
+		HaBaiCT_Key key = new HaBaiCT_Key(entity.getId(), entity.getSoCont());
+		if (!dao.existsById(key)) {
+			throw new ResourceNotFoundException("Không tìm thấy thông tin hạ bãi chi tiết để cập nhật với ID: " + key);
+		}
+		dao.save(entity);
+	}
+
+	@Override
+	public void delete(HaBaiCT entity) {
+		HaBaiCT_Key key = new HaBaiCT_Key(entity.getId(), entity.getSoCont());
+		if (!dao.existsById(key)) {
+			throw new ResourceNotFoundException("Không tìm thấy thông tin hạ bãi chi tiết để xóa với ID: " + key);
+		}
+		dao.delete(entity);
+	}
+
+	@Override
+	public boolean existsById(HaBaiCT_Key key) {
+		return dao.existsById(key);
+	}
+
+
+}

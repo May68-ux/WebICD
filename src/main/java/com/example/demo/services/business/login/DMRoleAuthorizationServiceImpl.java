@@ -1,18 +1,20 @@
-package com.example.demo.services.business.DMRoleAuthorization;
+package com.example.demo.services.business.login;
 
 import java.util.List;
 import java.util.Optional;
 
 import com.example.demo.dao.DMRoleAuthorizationDAO;
+import com.example.demo.exception.InvalidInputException;
+import com.example.demo.exception.ResourceAlreadyExistsException;
+import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.model.DMRoleAuthorization;
 
-import jakarta.persistence.EntityNotFoundException;
 
-public class DMRoleAuthorizationImpl implements DMRoleAuthorizationService {
+public class DMRoleAuthorizationServiceImpl implements DMRoleAuthorizationService {
 
 	private DMRoleAuthorizationDAO dao;
 
-	public DMRoleAuthorizationImpl(DMRoleAuthorizationDAO dao) {
+	public DMRoleAuthorizationServiceImpl(DMRoleAuthorizationDAO dao) {
 		this.dao = dao;
 	}
 
@@ -33,7 +35,7 @@ public class DMRoleAuthorizationImpl implements DMRoleAuthorizationService {
 	public DMRoleAuthorization create(DMRoleAuthorization entity) {
 
 		if (entity.getId() != null && dao.existsById(entity.getId())) {
-			throw new IllegalArgumentException("Authorization with ID " + entity.getId() + " already exists.");
+			throw new ResourceAlreadyExistsException("Authorization with ID " + entity.getId() + " already exists.");
 		}
 		return dao.save(entity);
 	}
@@ -42,12 +44,12 @@ public class DMRoleAuthorizationImpl implements DMRoleAuthorizationService {
 	public void update(DMRoleAuthorization entity) {
 		
 		if (entity.getId() == null) {
-			throw new IllegalArgumentException("ID must not be null when updating a role.");
+			throw new InvalidInputException("ID must not be null when updating a role.");
 		}
 
 		boolean exists = dao.existsById(entity.getId());
 		if (!exists) {
-			throw new EntityNotFoundException("Authorization with ID " + entity.getId() + " does not exist.");
+			throw new ResourceNotFoundException("Authorization with ID " + entity.getId() + " does not exist.");
 		}
 
 		dao.save(entity);

@@ -2,9 +2,10 @@ package com.example.demo.utils;
 
 import java.util.Optional;
 
-import com.example.demo.exception.AlreadyExistsException;
 import com.example.demo.exception.InvalidInputException;
-import com.example.demo.exception.NotFoundException;
+import com.example.demo.exception.ResourceAlreadyExistsException;
+import com.example.demo.exception.ResourceNotFoundException;
+
 import java.util.function.Supplier;
 
 public class OptionalExceptionUtils {
@@ -14,7 +15,7 @@ public class OptionalExceptionUtils {
     }
 
     public static <T> T orNotFound(Optional<T> optional, String message) {
-        return optional.orElseThrow(() -> new NotFoundException(message));
+        return optional.orElseThrow(() -> new ResourceNotFoundException(message));
     }
 
     public static <T> T orInvalid(Optional<T> optional, String message) {
@@ -22,7 +23,7 @@ public class OptionalExceptionUtils {
     }
 
     public static <T> T orAlreadyExists(Optional<T> optional, String message) {
-        return optional.orElseThrow(() -> new AlreadyExistsException(message));
+        return optional.orElseThrow(() -> new ResourceAlreadyExistsException(message));
     }
 }
 
