@@ -1,8 +1,11 @@
 package com.example.demo.services.business.inforDropOff;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Optional;
-
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.dao.DMHaBaiDAO;
@@ -34,11 +37,15 @@ public class DMHaBaiServiceImpl implements DMHaBaiService{
 
 	@Override
 	public DMHaBai create(DMHaBai entity) {
-		if (entity.getId() != null && existsById(entity.getId())) {
-			throw new ResourceAlreadyExistsException("ID with" + entity.getId() + " already exists.");
-		}
-		return dao.save(entity);
+	    // Sinh ID theo quy luật nếu ID chưa có hoặc null
+	    if (entity.getId() == null || entity.getId().isEmpty()) {
+	        entity.setId(generateId(entity.getKhachHang().getMaKH(), entity.getNgayHT()));
+	    } else if (existsById(entity.getId())) {
+	        throw new ResourceAlreadyExistsException("ID with " + entity.getId() + " already exists.");
+	    }
+	    return dao.save(entity);
 	}
+
 
 	@Override
 	public void update(DMHaBai entity) {
@@ -62,5 +69,26 @@ public class DMHaBaiServiceImpl implements DMHaBaiService{
 	public boolean existsById(String id) {
 		// TODO Auto-generated method stub
 		return dao.existsById(id);
+	}
+	
+	public String generateId(String maKH, LocalDateTime ngayHT) {
+	    String prefix = maKH + "-" + ngayHT.format(DateTimeFormatter.ofPattern("yyyyMM")) + "-";
+
+	    Pageable pageable = PageRequest.of(0, 1);
+	    List<String> lastIds = dao.findTopByIdPrefix(prefix, pageable);
+
+	    int nextSeq = 1;
+	    if (!lastIds.isEmpty()) {
+	        String lastId = lastIds.get(0);
+	        String seqStr = lastId.substring(lastId.lastIndexOf("-") + 1);
+	        try {
+	            nextSeq = Integer.parseInt(seqStr) + 1;
+	        } catch (NumberFormatException e) {
+	            nextSeq = 1;
+	        }
+	    }
+
+	    String newSeq = String.format("%03d", nextSeq);
+	    return prefix + newSeq;
 	}
 }

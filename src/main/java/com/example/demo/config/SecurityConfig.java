@@ -36,9 +36,9 @@ public class SecurityConfig {
 	public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 		http.cors(cors -> cors.disable()).csrf(csrf -> csrf.disable());
 
-//		http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated());
+		http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated());
 
-//		http.formLogin((form -> form.defaultSuccessUrl("/Home", true)));
+		http.formLogin((form -> form.defaultSuccessUrl("/Home", true)));
 //		http.formLogin(
 //				login -> login.loginPage("/login")
 //				.permitAll()

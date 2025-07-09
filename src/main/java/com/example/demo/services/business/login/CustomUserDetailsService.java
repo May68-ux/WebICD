@@ -1,6 +1,6 @@
 package com.example.demo.services.business.login;
 
-import org.springframework.security.core.userdetails.User;
+
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -20,19 +20,14 @@ public class CustomUserDetailsService implements UserDetailsService {
         System.out.println("✅ CustomUserDetailsService initialized");
     }
     
-    
-
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        DMLogin user = dao.findById(username)
-                          .orElseThrow(() -> new UsernameNotFoundException("User not found"));
-        System.out.println("Load user: " + user.getId() + ", pass: " + user.getPass());
-
-        return User.withUsername(user.getId())   // <-- gọi static method User.withUsername()
-                   .password(user.getPass())
-                   .roles(user.getRole().getRoleName().toUpperCase())                // hoặc lấy role tương ứng
-                   .build();
+    public UserDetails loadUserByUsername(String id) throws UsernameNotFoundException {
+        DMLogin user = dao.findById(id)
+                          .orElseThrow(() -> new UsernameNotFoundException("User not found: " + id));
+        return new CustomUserDetails(user);
     }
+
+
 }
 
 
