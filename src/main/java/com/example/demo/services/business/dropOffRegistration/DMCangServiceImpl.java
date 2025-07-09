@@ -3,12 +3,15 @@ package com.example.demo.services.business.dropOffRegistration;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.stereotype.Service;
+
 import com.example.demo.dao.DMCangDAO;
 import com.example.demo.exception.InvalidInputException;
 import com.example.demo.exception.ResourceAlreadyExistsException;
 import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.model.DMCang;
 
+@Service
 public class DMCangServiceImpl implements DMCangService {
 
 	private DMCangDAO dao;

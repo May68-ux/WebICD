@@ -26,6 +26,6 @@ public class DMRoleAuthorization {
 	@JoinColumn(name = "role_id")
 	private DMRoles role;
 
-	@Column(name = "description")
+	@Column(name = "description", columnDefinition = "nvarchar(50)")
 	private String description;
 }

@@ -1,7 +1,9 @@
-package com.example.demo.services.business.containerDropOff;
+package com.example.demo.services.business.inforDropOff;
 
 import java.util.List;
 import java.util.Optional;
+
+import org.springframework.stereotype.Service;
 
 import com.example.demo.dao.HaBaiCTDAO;
 import com.example.demo.exception.ResourceAlreadyExistsException;
@@ -9,6 +11,7 @@ import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.model.HaBaiCT;
 import com.example.demo.model.id.HaBaiCT_Key;
 
+@Service
 public class HaBaiCT_ServiceImpl implements HaBaiCT_Service{
 	
 	private HaBaiCTDAO dao;

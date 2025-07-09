@@ -3,6 +3,7 @@ package com.example.demo.services.business.dropOffRegistration;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.stereotype.Service;
 
 import com.example.demo.dao.DMHangTauDAO;
 import com.example.demo.exception.InvalidInputException;
@@ -10,6 +11,7 @@ import com.example.demo.exception.ResourceAlreadyExistsException;
 import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.model.DMHangTau;
 
+@Service
 public class DMHangTauServiceImpl implements DMHangTauService{
 	
 	private DMHangTauDAO dao;

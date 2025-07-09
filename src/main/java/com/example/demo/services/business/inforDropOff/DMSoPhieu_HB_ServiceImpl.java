@@ -1,7 +1,9 @@
-package com.example.demo.services.business.containerDropOff;
+package com.example.demo.services.business.inforDropOff;
 
 import java.util.List;
 import java.util.Optional;
+
+import org.springframework.stereotype.Service;
 
 import com.example.demo.dao.DMSoPhieu_HBDAO;
 import com.example.demo.exception.ResourceAlreadyExistsException;
@@ -9,6 +11,7 @@ import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.model.DMSoPhieu_HB;
 import com.example.demo.model.id.DMSoPhieu_HB_Key;
 
+@Service
 public class DMSoPhieu_HB_ServiceImpl implements DMSoPhieu_HB_Service{
 	private DMSoPhieu_HBDAO dao;
 

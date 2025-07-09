@@ -3,6 +3,7 @@ package com.example.demo.services.business.login;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.stereotype.Service;
 
 import com.example.demo.dao.DMRolesDAO;
 import com.example.demo.exception.InvalidInputException;
@@ -10,7 +11,7 @@ import com.example.demo.exception.ResourceAlreadyExistsException;
 import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.model.DMRoles;
 
-
+@Service
 public class DMRolesServiceImpl implements DMRolesService {
 
 	private final DMRolesDAO dao;
