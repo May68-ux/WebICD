@@ -12,11 +12,11 @@ import com.example.demo.model.HaBaiCT;
 import com.example.demo.model.id.HaBaiCT_Key;
 
 @Service
-public class HaBaiCT_ServiceImpl implements HaBaiCT_Service{
+public class HaBaiCTServiceImpl implements HaBaiCTService{
 	
 	private HaBaiCTDAO dao;
 
-	public HaBaiCT_ServiceImpl(HaBaiCTDAO dao) {
+	public HaBaiCTServiceImpl(HaBaiCTDAO dao) {
 		this.dao = dao;
 	}
 	
