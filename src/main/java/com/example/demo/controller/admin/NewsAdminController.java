@@ -19,21 +19,21 @@ public class NewsAdminController {
 
 	
     @GetMapping
-//    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     public String listNews(Model model) {
         model.addAttribute("newsList", NewsController.newsList);
         return "cms-user/news-list";
     }
 
     @GetMapping("/create")
-//    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     public String createForm(Model model) {
         model.addAttribute("newsArticle", new NewsArticle());
         return "cms-user/news-form";
     }
 
     @PostMapping("/save")
-//    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     public String saveNews(@ModelAttribute NewsArticle newsArticle) {
         if (newsArticle.getId() == null) {
             newsArticle.setId(System.currentTimeMillis());
@@ -52,7 +52,7 @@ public class NewsAdminController {
     }
 
     @GetMapping("/edit/{id}")
-//    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     public String editForm(@PathVariable Long id, Model model) {
         NewsController.newsList.stream()
             .filter(n -> n.getId().equals(id))

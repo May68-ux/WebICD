@@ -311,6 +311,46 @@
 	});
 
 
+	// sau 15 phút (15*60*1000 ms) gọi logout
+	setTimeout(() => {
+		fetch('/logout', {
+			method: 'POST',
+			credentials: 'include'
+		}).then(() => {
+			window.location.href = '/Home'; // chuyển về Home sau logout
+		});
+	}, 15 * 60 * 1000);
+
+	let timeout;
+
+	function startLogoutTimer() {
+		timeout = setTimeout(logoutUser, 15 * 60 * 1000);
+	}
+
+	function resetLogoutTimer() {
+		clearTimeout(timeout);
+		startLogoutTimer();
+	}
+
+	function logoutUser() {
+		fetch('/logout', {
+			method: 'POST',
+			credentials: 'include'
+		}).then(() => {
+			window.location.href = '/Home';
+		});
+	}
+
+	// Bắt các sự kiện người dùng
+	window.onload = () => {
+		startLogoutTimer();
+
+		['click', 'mousemove', 'keydown', 'scroll', 'touchstart'].forEach(event => {
+			window.addEventListener(event, resetLogoutTimer);
+		});
+	};
+
+
 })();
 
 

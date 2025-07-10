@@ -24,7 +24,7 @@ public class RecruitmentCMSController {
 
     // Hiển thị form quản trị
     @GetMapping
-//    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     public String showRecruitmentCMS(Model model) {
         if (!model.containsAttribute("recruitmentFormWrapper")) {
             List<RecruitmentInfo> list = recruitmentService.getRecruitments();
@@ -35,7 +35,7 @@ public class RecruitmentCMSController {
 
     // Xử lý khi lưu
     @PostMapping
-//    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     public String updateRecruitments(@ModelAttribute("recruitmentFormWrapper") RecruitmentFormWrapper wrapper,
                                      RedirectAttributes redirectAttributes) {
         try {

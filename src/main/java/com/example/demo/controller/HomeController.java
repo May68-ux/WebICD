@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Locale;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -13,16 +14,16 @@ import com.example.demo.dto.ContactForm;
 import com.example.demo.dto.LegalDocument;
 import com.example.demo.dto.NewsArticle;
 import com.example.demo.services.application.VisitCounterService;
+import com.example.demo.services.business.login.CustomUserDetails;
 
 @Controller
 public class HomeController {
 	@Autowired
 	private VisitCounterService visitCounterService;
-	
+
 	// Tạm thời lưu tin tức trong biến static (hoặc thay bằng DB)
-		public static List<NewsArticle> newsList = new ArrayList<>();
-	
-	
+	public static List<NewsArticle> newsList = new ArrayList<>();
+
 	static {
 		newsList.add(new NewsArticle(1L, "Bỏ tử hình với 8 tội: Người bị tuyên tử hình trước 1/7 sẽ xử lý như thế nào?",
 				"03-07-2025",
@@ -34,17 +35,19 @@ public class HomeController {
 	}
 
 	@RequestMapping("Home")
-	public String getHome(Model model) {
+	public String getHome(Model model, Authentication auth) {
 		model.addAttribute("contactForm", new ContactForm());
 		model.addAttribute("pageTitleKey", "page.title.home");
 		model.addAttribute("currentPage", "home");
 
 		long count = visitCounterService.getVisitCount();
-        model.addAttribute("visitCount", count);
-        
-        
-        model.addAttribute("newsList", newsList);
+		model.addAttribute("visitCount", count);
 
+		model.addAttribute("newsList", newsList);
+		if (auth != null && auth.isAuthenticated() && auth.getPrincipal() instanceof CustomUserDetails) {
+			CustomUserDetails userDetails = (CustomUserDetails) auth.getPrincipal();
+			model.addAttribute("currentUser", userDetails.getUser());
+		}
 		return "index";
 	}
 
@@ -73,11 +76,8 @@ public class HomeController {
 		return "service";
 	}
 
-
 	@RequestMapping("contact")
 	public String getContact(Locale locale, Model model) {
-		
-
 
 		String currentLang = locale.getLanguage();
 

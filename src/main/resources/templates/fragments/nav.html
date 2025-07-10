@@ -12,7 +12,7 @@
 				<a th:href="@{/About}" th:classappend="${currentPage == 'about'} ? 'active'">
 					<span th:text="#{menu.about}">About</span> <i class="bi bi-chevron-down toggle-dropdown"></i>
 				</a>
-				<ul>
+				<ul class="dropdown-menu">
 					<li><a th:href="@{/about/detail-company}" th:text="#{menu.about.company}">Giới thiệu chi tiết</a>
 					</li>
 					<li><a th:href="@{/about/orgStruct}" th:text="#{menu.about.OrgStruct}">Cơ cấu tổ chức</a></li>
@@ -28,9 +28,9 @@
 
 			<!-- News -->
 			<li>
-			  <a th:href="@{/news}" th:classappend="${currentPage == 'news'} ? 'active'" th:text="#{menu.news}">News</a>
+				<a th:href="@{/news}" th:classappend="${currentPage == 'news'} ? 'active'"
+					th:text="#{menu.news}">News</a>
 			</li>
-
 
 			<!-- Recruitment -->
 			<li>
@@ -43,7 +43,7 @@
 				<a href="#">
 					<span th:text="#{menu.dropdown}">Support</span> <i class="bi bi-chevron-down toggle-dropdown"></i>
 				</a>
-				<ul>
+				<ul class="dropdown-menu">
 					<li>
 						<a th:href="@{/files}" th:classappend="${currentPage == 'downloadFile'} ? 'active'"
 							th:text="#{menu.dropdown1}">Download File</a>
@@ -51,6 +51,12 @@
 					<li>
 						<a th:href="@{/legal-documents}" th:classappend="${currentPage == 'legal-documents'} ? 'active'"
 							th:text="#{menu.dropdown2}">Legal Documents</a>
+					</li>
+					<li>
+						<a th:href="@{/customer/habaict/create}">Ha Bai</a>
+					</li>
+					<li>
+						<a th:href="@{/customer/habaict}">Danh Sach Ha Bai</a>
 					</li>
 				</ul>
 			</li>
@@ -62,29 +68,53 @@
 			</li>
 
 			<!-- Language dropdown -->
-
 			<li class="dropdown">
 				<a href="#">
 					<span th:text="#{menu.language}">Language</span> <i class="bi bi-chevron-down toggle-dropdown"></i>
 				</a>
-				<ul>
+				<ul class="dropdown-menu">
 					<li>
 						<a th:href="@{?lang=en}">
-							<img th:src="@{/user/assets/img/flags/en.png}" width="20" height="14" />
-							EN
+							<img th:src="@{/user/assets/img/flags/en.png}" width="20" height="14" /> EN
 						</a>
 					</li>
 					<li>
 						<a th:href="@{?lang=vi}">
-							<img th:src="@{/user/assets/img/flags/vi.png}" width="20" height="14" />
-							VI
+							<img th:src="@{/user/assets/img/flags/vi.png}" width="20" height="14" /> VI
 						</a>
+					</li>
+				</ul>
+			</li>
+
+			<!-- Đăng nhập -->
+			<li th:if="${#authorization.expression('!isAuthenticated()')}">
+				<a th:href="@{/login}" th:classappend="${currentPage == 'login'} ? 'active'">Đăng nhập</a>
+			</li>
+
+			<!-- Khi đã đăng nhập -->
+			<li th:if="${#authorization.expression('isAuthenticated()')}" class="dropdown">
+				<a href="#">
+					<span th:text="${#authentication.name}">User</span>
+					<i class="bi bi-chevron-down toggle-dropdown"></i>
+				</a>
+				<ul class="dropdown-menu">
+					<li>
+						<a th:href="@{/profile}" th:classappend="${currentPage == 'profile'} ? 'active'">Xem thông
+							tin</a>
+					</li>
+					<li>
+						<form th:action="@{/logout}" method="post" style="display:inline;">
+							<button type="submit" style="background:none;border:none;color:#fff;cursor:pointer;">Đăng
+								xuất</button>
+						</form>
 					</li>
 				</ul>
 			</li>
 
 		</ul>
 
+
+		<!-- Mobile nav toggle -->
 		<i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
 	</nav>
 </th:block>

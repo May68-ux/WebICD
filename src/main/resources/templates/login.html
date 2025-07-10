@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8" />
+	<title>Đăng nhập</title>
+	<style>
+		/* Reset nhẹ */
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			background: #f0f2f5;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			height: 100vh;
+			margin: 0;
+		}
+
+		form {
+			background: #fff;
+			padding: 30px 40px;
+			border-radius: 10px;
+			box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+			width: 320px;
+		}
+
+		h2 {
+			margin-bottom: 25px;
+			color: #333;
+			text-align: center;
+			font-weight: 600;
+		}
+
+		label {
+			display: block;
+			margin-bottom: 6px;
+			color: #555;
+			font-size: 14px;
+			font-weight: 500;
+		}
+
+		input[type="text"],
+		input[type="password"] {
+			width: 100%;
+			padding: 12px 14px;
+			margin-bottom: 20px;
+			border: 1.8px solid #ccc;
+			border-radius: 6px;
+			font-size: 15px;
+			transition: border-color 0.3s;
+		}
+
+		input[type="text"]:focus,
+		input[type="password"]:focus {
+			border-color: #4a90e2;
+			outline: none;
+			box-shadow: 0 0 6px #4a90e2a0;
+		}
+
+		button[type="submit"] {
+			width: 100%;
+			padding: 12px;
+			background-color: #4a90e2;
+			border: none;
+			border-radius: 6px;
+			color: white;
+			font-size: 16px;
+			cursor: pointer;
+			font-weight: 600;
+			transition: background-color 0.3s ease;
+		}
+
+		button[type="submit"]:hover {
+			background-color: #357abd;
+		}
+
+		/* Message thông báo lỗi / thành công */
+		.message {
+			text-align: center;
+			font-weight: 500;
+			margin-top: 12px;
+			font-size: 14px;
+			padding: 10px;
+			border-radius: 5px;
+			user-select: none;
+		}
+
+		.error {
+			background-color: #fdecea;
+			color: #d93025;
+			border: 1px solid #d93025;
+		}
+
+		.success {
+			background-color: #e6f4ea;
+			color: #188038;
+			border: 1px solid #188038;
+		}
+	</style>
+</head>
+
+<body>
+	<form th:action="@{/login}" method="post">
+		<h2>Đăng nhập hệ thống</h2>
+
+		<div>
+			<label for="username">Mã người dùng:</label>
+			<input type="text" id="username" name="username" required />
+		</div>
+
+		<div>
+			<label for="password">Mật khẩu:</label>
+			<input type="password" id="password" name="password" required />
+		</div>
+
+		<div>
+			<button type="submit">Đăng nhập</button>
+		</div>
+
+		<div th:if="${param.error}" class="message error">
+			Sai tài khoản hoặc mật khẩu.
+		</div>
+
+		<div th:if="${param.logout}" class="message success">
+			Đăng xuất thành công.
+		</div>
+	</form>
+</body>
+
+</html>

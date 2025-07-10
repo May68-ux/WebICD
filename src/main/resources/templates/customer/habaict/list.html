@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Danh sách Hạ Bãi Chi Tiết</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			padding: 20px;
+			background-color: #f7f7f7;
+		}
+
+		h1 {
+			color: #2c3e50;
+			margin-bottom: 20px;
+		}
+
+		.actions {
+			margin-bottom: 20px;
+		}
+
+		.actions a {
+			background-color: #28a745;
+			color: #fff;
+			padding: 8px 14px;
+			text-decoration: none;
+			border-radius: 4px;
+			font-weight: bold;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			font-size: 14px;
+			background-color: white;
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+			margin-bottom: 40px;
+		}
+
+		th,
+		td {
+			border: 1px solid #ccc;
+			padding: 8px 10px;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		th {
+			background-color: #f0f0f0;
+			color: #333;
+		}
+
+		.highlight {
+			background-color: #fcfcfc;
+		}
+
+		.boolean-check {
+			font-size: 18px;
+			text-align: center;
+		}
+
+		.action-links a {
+			margin-right: 8px;
+			color: #007bff;
+			text-decoration: none;
+		}
+
+		.action-links a:hover {
+			text-decoration: underline;
+		}
+
+		.nowrap {
+			white-space: nowrap;
+		}
+	</style>
+</head>
+
+<body>
+	<h1>📦 Danh sách Hạ Bãi Chi Tiết</h1>
+
+	<div class="actions">
+		<a th:href="@{/customer/habaict/create}">➕ Thêm mới</a>
+		<a th:href="@{/Home}">🏠 Trở về trang chủ</a>
+	</div>
+
+	<!-- BẢNG: CHƯA HẠ BÃI -->
+	<h2>📂 Chưa hạ bãi</h2>
+	<table>
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Số Cont</th>
+				<th>Thông tin cân</th>
+				<th>Thông tin lô hàng</th>
+				<th>Thông tin tàu</th>
+				<th>Cảng</th>
+				<th>Seal</th>
+				<th>Thao tác</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="item : ${chuaHaBaiList}" class="highlight">
+				<td th:text="${item.id}">1</td>
+				<td th:text="${item.soCont}">Số Cont</td>
+				<td>
+					<div><strong>MGW:</strong> <span th:text="${item.MGW}">0</span></div>
+					<div><strong>Tare:</strong> <span th:text="${item.tare}">0</span></div>
+					<div><strong>VGM:</strong> <span th:text="${item.VGM}">0</span></div>
+				</td>
+				<td>
+					<div><strong>Booking:</strong> <span th:text="${item.booking}"></span></div>
+					<div><strong>Loại Hàng:</strong> <span th:text="${item.loaiHang}"></span></div>
+					<div><strong>Loại Cont:</strong> <span th:text="${item.loaiCont?.MaSo}">--</span></div>
+				</td>
+				<td>
+					<div><strong>Hãng:</strong> <span th:text="${item.hangTau?.tenHT}">--</span></div>
+					<div><strong>Tàu:</strong> <span th:text="${item.tau?.tenTau}">--</span></div>
+					<div><strong>Chuyến:</strong> <span th:text="${item.chuyen}"></span></div>
+				</td>
+				<td>
+					<div><strong>Đích:</strong> <span th:text="${item.cangDich?.tenCang}">--</span></div>
+					<div><strong>CT:</strong> <span th:text="${item.cangCT}">--</span></div>
+				</td>
+				<td th:text="${item.seal}">Seal</td>
+				<td class="action-links">
+					<a th:href="@{'/customer/habaict/edit/' + ${item.id} + '/' + ${item.soCont}}">✏️ Sửa</a>
+					<a th:href="@{'/customer/habaict/delete/' + ${item.id} + '/' + ${item.soCont}}"
+					   onclick="return confirm('Bạn có chắc chắn muốn xóa bản ghi này?')">🗑️ Xóa</a>
+					<a th:href="@{'/customer/habaict/print/' + ${item.id} + '/' + ${item.soCont}}">🖨️ In</a>
+
+				</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<!-- BẢNG: ĐÃ HẠ BÃI -->
+	<h2>✅ Đã hạ bãi</h2>
+	<table>
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Số Cont</th>
+				<th>Thông tin cân</th>
+				<th>Thông tin lô hàng</th>
+				<th>Thông tin tàu</th>
+				<th>Cảng</th>
+				<th>Seal</th>
+				<th>Thao tác</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="item : ${daHaBaiList}" class="highlight">
+				<td th:text="${item.id}">1</td>
+				<td th:text="${item.soCont}">Số Cont</td>
+				<td>
+					<div><strong>MGW:</strong> <span th:text="${item.MGW}">0</span></div>
+					<div><strong>Tare:</strong> <span th:text="${item.tare}">0</span></div>
+					<div><strong>VGM:</strong> <span th:text="${item.VGM}">0</span></div>
+				</td>
+				<td>
+					<div><strong>Booking:</strong> <span th:text="${item.booking}"></span></div>
+					<div><strong>Loại Hàng:</strong> <span th:text="${item.loaiHang}"></span></div>
+					<div><strong>Loại Cont:</strong> <span th:text="${item.loaiCont?.MaSo}">--</span></div>
+				</td>
+				<td>
+					<div><strong>Hãng:</strong> <span th:text="${item.hangTau?.tenHT}">--</span></div>
+					<div><strong>Tàu:</strong> <span th:text="${item.tau?.tenTau}">--</span></div>
+					<div><strong>Chuyến:</strong> <span th:text="${item.chuyen}"></span></div>
+				</td>
+				<td>
+					<div><strong>Đích:</strong> <span th:text="${item.cangDich?.tenCang}">--</span></div>
+					<div><strong>CT:</strong> <span th:text="${item.cangCT}">--</span></div>
+				</td>
+				<td th:text="${item.seal}">Seal</td>
+				<td class="action-links">
+					<a th:href="@{'/customer/habaict/print/' + ${item.id} + '/' + ${item.soCont}}">🖨️ In</a>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</body>
+</html>

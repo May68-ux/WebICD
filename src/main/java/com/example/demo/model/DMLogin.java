@@ -57,8 +57,8 @@ public class DMLogin {
     @Column(name = "\"AccessFailedCount\"")
     private Integer accessFailedCount;
 
-    @JsonIgnore
-    @ManyToOne(fetch = FetchType.LAZY)
+//    @JsonIgnore
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "\"MaKH\"", referencedColumnName = "\"MaKH\"")
     private DMKhachHang KhachHang;
 
