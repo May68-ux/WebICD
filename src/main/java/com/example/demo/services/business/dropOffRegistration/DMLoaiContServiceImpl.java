@@ -63,4 +63,9 @@ public class DMLoaiContServiceImpl implements DMLoaiContService{
 		// TODO Auto-generated method stub
 		return dao.existsById(id);
 	}
+	
+	@Override
+	public List<DMLoaiCont> searchByKeyword(String keyword) {
+		return dao.searchByKeyword(keyword);
+	}
 }

@@ -1,5 +1,7 @@
 package com.example.demo.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -22,6 +24,7 @@ public class DMCang {
 	@Column(name = "\"TenCang\"", length = 50, nullable = false, columnDefinition = "nvarchar(50)")
 	String tenCang;
 	
+	@JsonProperty("UNLocode")
 	@Column(name = "\"UNLocode\"", length = 20)
 	String UNLocode;
 

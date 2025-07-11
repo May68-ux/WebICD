@@ -43,7 +43,7 @@ public class SecurityConfig {
 
 		http.formLogin((form -> form
 				.loginPage("/login")
-				.defaultSuccessUrl("/Home", true)));
+				.defaultSuccessUrl("/customer/habaict/create", true)));
 //		http.formLogin(
 //				login -> login.loginPage("/login")
 //				.permitAll()
@@ -58,7 +58,7 @@ public class SecurityConfig {
 //					});
 //				}));
 
-		http.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/Home").permitAll());
+		http.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/customer/habaict/create").permitAll());
 
 		http.userDetailsService(customUserDetailsService);
 

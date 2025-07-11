@@ -12,14 +12,14 @@ import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.model.DMTau;
 
 @Service
-public class DMTauServiceImpl implements DMTauService{
-	
+public class DMTauServiceImpl implements DMTauService {
+
 	private DMTauDAO dao;
 
 	public DMTauServiceImpl(DMTauDAO dao) {
 		this.dao = dao;
 	}
-	
+
 	@Override
 	public List<DMTau> findAll() {
 		// TODO Auto-generated method stub
@@ -62,6 +62,17 @@ public class DMTauServiceImpl implements DMTauService{
 	public boolean existsById(String id) {
 		// TODO Auto-generated method stub
 		return dao.existsById(id);
+	}
+
+	@Override
+	public List<DMTau> searchByKeyword(String keyword) {
+		return dao.searchByKeyword(keyword);
+	}
+
+	@Override
+	public List<DMTau> findTop10ByOrderByMaTauAsc() {
+		// TODO Auto-generated method stub
+		return dao.findTop10ByOrderByMaTauAsc();
 	}
 
 }

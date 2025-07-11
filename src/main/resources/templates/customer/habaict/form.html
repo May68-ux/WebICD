@@ -1,228 +1,327 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<!doctype html>
+<html xmlns:th=http://www.thymeleaf.org>
 
 <head>
-	<meta charset="UTF-8">
+	<meta charset=UTF-8>
 	<title>Nhập thông tin Hạ bãi chi tiết</title>
-	<link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
-
-	<!-- Select2 CSS -->
-	<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-
+	<link rel=stylesheet th:href=@{/css/bootstrap.min.css}>
+	<link href=https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css rel=stylesheet>
 	<style>
 		body {
 			background-color: #f4f6f8;
 			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 			color: #333;
+			margin: 0;
+			padding: 20px
 		}
 
 		.container {
-			max-width: 960px;
+			width: 100%;
+			max-width: 1200px;
 			background: #fff;
-			padding: 30px 40px;
-			border-radius: 8px;
-			box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-			margin-top: 40px;
-			margin-bottom: 40px;
+			padding: 40px;
+			border-radius: 12px;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+			margin: 40px auto
 		}
 
 		h2 {
-			margin-bottom: 30px;
+			margin-bottom: 40px;
 			color: #2c3e50;
 			font-weight: 700;
-			text-align: center;
+			text-align: center
 		}
 
 		.section-title {
-			font-size: 1.25rem;
+			font-size: 1.3rem;
 			font-weight: 700;
 			margin-top: 40px;
 			margin-bottom: 20px;
-			color: #2980b9;
-			border-bottom: 3px solid #2980b9;
-			padding-bottom: 6px;
+			color: #007bff;
+			border-left: 4px solid #007bff;
+			padding-left: 10px
 		}
 
 		label {
 			font-weight: 600;
-			color: #555;
+			color: #444;
+			margin-bottom: 6px;
+			display: inline-block
 		}
 
 		.form-control {
 			border-radius: 6px;
 			box-shadow: none;
 			border: 1.5px solid #ced4da;
-			transition: border-color 0.3s, box-shadow 0.3s;
+			transition: border-color .3s, box-shadow .3s
 		}
 
 		.form-control:focus {
-			border-color: #3498db;
-			box-shadow: 0 0 8px rgba(52, 152, 219, 0.3);
+			border-color: #007bff;
+			box-shadow: 0 0 6px rgba(0, 123, 255, .25)
 		}
 
 		.btn-primary {
-			background-color: #3498db;
+			background-color: #007bff;
 			border: none;
-			padding: 10px 24px;
+			padding: 10px 28px;
 			font-weight: 600;
-			font-size: 1.1rem;
+			font-size: 1.05rem;
 			border-radius: 6px;
-			transition: background-color 0.3s;
+			transition: background-color .3s
 		}
 
 		.btn-primary:hover {
-			background-color: #2980b9;
+			background-color: #0056b3
 		}
 
 		.btn-secondary {
-			background-color: #95a5a6;
+			background-color: #6c757d;
 			border: none;
-			padding: 10px 24px;
+			padding: 10px 28px;
 			font-weight: 600;
-			font-size: 1.1rem;
+			font-size: 1.05rem;
 			border-radius: 6px;
+			color: #fff;
+			transition: background-color .3s
+		}
+
+		.btn-secondary:hover {
+			background-color: #5a6268
 		}
 
 		.form-actions {
 			margin-top: 40px;
 			display: flex;
-			gap: 15px;
+			gap: 20px;
 			justify-content: flex-start;
+			align-items: center
 		}
 
-		/* Select2 styling to match bootstrap */
 		.select2-container--default .select2-selection--single {
 			height: 38px;
-			padding: 6px 12px;
 			border-radius: 6px;
 			border: 1.5px solid #ced4da;
+			padding: 5px 12px
 		}
 
 		.select2-container--default .select2-selection--single .select2-selection__rendered {
-			line-height: 24px;
+			line-height: 26px
 		}
 
 		.select2-container--default .select2-selection--single .select2-selection__arrow {
 			height: 38px;
 			right: 10px;
+			top: 3px
+		}
+
+		a {
+			color: #007bff;
+			text-decoration: none
+		}
+
+		.dropdown-item,
+		.nav-link,
+		a {
+			text-decoration: none !important
+		}
+
+		a:hover {
+			color: #0056b3;
+			text-decoration: underline
+		}
+
+		ul {
+			list-style: none;
+			padding: 0;
+			margin-bottom: 30px;
+			display: flex;
+			justify-content: flex-end;
+			gap: 20px
+		}
+
+		ul li {
+			position: relative
+		}
+
+		ul .dropdown-menu {
+			display: none;
+			position: absolute;
+			top: 100%;
+			left: 0;
+			background: #fff;
+			box-shadow: 0 4px 10px rgba(0, 0, 0, .1);
+			border-radius: 6px;
+			padding: 10px;
+			z-index: 999
+		}
+
+		ul .dropdown:hover .dropdown-menu {
+			display: block
+		}
+
+		.dropdown-menu button {
+			color: #dc3545;
+			font-weight: 700;
+			cursor: pointer;
+			background: 0 0;
+			border: none;
+			padding: 0;
+			text-align: left;
+			width: 100%;
+			white-space: nowrap
+		}
+
+		.dropdown-menu button:hover {
+			text-decoration: underline
+		}
+
+		.select2-container .select2-dropdown {
+			display: block;
+			position: absolute;
+			z-index: 1051;
+			background-color: #fff;
+			border: 1px solid #aaa;
+			border-radius: 4px;
+			box-shadow: 0 4px 10px rgba(0, 0, 0, .1);
+			width: auto !important
+		}
+
+		.select2-results__options {
+			display: block !important;
+			flex-direction: column !important;
+			padding: 0
+		}
+
+		.select2-results__option {
+			display: block !important;
+			padding: 8px 12px;
+			white-space: nowrap
 		}
 	</style>
 </head>
 
 <body>
-	<div class="container">
+	<div class=container>
+		<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm rounded mb-4 px-4 py-3">
+			<div class=container-fluid>
+				<div class="collapse navbar-collapse" id=navbarNavDropdown>
+					<ul class="navbar-nav ms-auto">
+						<li class=nav-item>
+							<a class=nav-link th:href=@{/customer/habaict}>📋 Danh sách</a>
+						</li>
+						<li class=nav-item th:if="${#authorization.expression('!isAuthenticated()')}">
+							<a class=nav-link th:href=@{/login} th:classappend="${currentPage == 'login'} ? 'active'">🔐
+								Đăng nhập</a>
+						</li>
+						<li class="nav-item dropdown" th:if="${#authorization.expression('isAuthenticated()')}">
+							<a class="nav-link dropdown-toggle" href=# id=userDropdown role=button
+								data-bs-toggle=dropdown aria-expanded=false>
+								👤 <span th:text=${#authentication.name}>User</span>
+							</a>
+							<ul class="dropdown-menu dropdown-menu-end" aria-labelledby=userDropdown>
+								<li>
+									<form th:action=@{/logout} method=post class=d-inline>
+										<button type=submit class="dropdown-item text-danger">🚪 Đăng xuất</button>
+									</form>
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</nav>
 		<h2>📄 Nhập thông tin Hạ bãi Chi tiết</h2>
-		<form th:action="@{/customer/habaict/save}" th:object="${haBaiCT}" method="post">
-			<input type="hidden" th:field="*{id}" />
-			<!-- I. Thông tin Container -->
-			<div class="section-title">I. Thông tin Container</div>
+		<form th:action=@{/customer/habaict/save} th:object=${haBaiCT} method=post>
+			<input type=hidden th:field=*{id}>
+			<div class=section-title>I. Thông tin hãng tàu & container</div>
 			<div class="row gx-4 gy-3">
-				<div class="col-md-6">
+				<div class=col-md-6>
 					<label>Hãng tàu</label>
-					<select th:field="*{hangTau.maHT}" class="form-control select2" required>
+					<select th:field=*{hangTau.maHT} class=select2 required>
 						<option value="">-- Chọn hãng tàu --</option>
-						<option th:each="ht : ${hangTauList}" th:value="${ht.maHT}" th:text="${ht.tenHT}"></option>
+						<option th:each="ht : ${hangTauList}" th:value=${ht.maHT} th:text=${ht.tenHT}></option>
 					</select>
 				</div>
-				<div class="col-md-6">
+				<div class=col-md-6>
 					<label>Số Cont</label>
-					<input type="text" th:field="*{soCont}" class="form-control" required>
+					<input th:field=*{soCont} class=form-control required>
 				</div>
-				<div class="col-md-6">
+				<div class=col-md-6>
 					<label>Loại Cont</label>
-					<select th:field="*{loaiCont.maSo}" class="form-control select2" required>
+					<select th:field=*{loaiCont.maSo} class=select2 required>
 						<option value="">-- Chọn loại cont --</option>
-						<option th:each="lc : ${loaiContList}" th:value="${lc.maSo}" th:text="${lc.maSo}"></option>
+						<option th:each="lc : ${loaiContList}" th:value=${lc.maSo} th:text=${lc.ISO}></option>
 					</select>
 				</div>
-				<div class="col-md-6">
+				<div class=col-md-6>
 					<label>Seal</label>
-					<input type="text" th:field="*{seal}" class="form-control">
+					<input th:field=*{seal} class=form-control>
 				</div>
 			</div>
-
-			<!-- II. Thông tin Trọng lượng -->
-			<div class="section-title">II. Thông tin Trọng lượng</div>
+			<div class=section-title>II. Thông tin tải trọng</div>
 			<div class="row gx-4 gy-3">
-				<div class="col-md-4">
+				<div class=col-md-4>
 					<label>MGW (kg)</label>
-					<input type="number" th:field="*{MGW}" class="form-control" required>
+					<input type=number th:field=*{MGW} class=form-control required>
 				</div>
-				<div class="col-md-4">
+				<div class=col-md-4>
 					<label>Tare (kg)</label>
-					<input type="number" th:field="*{Tare}" class="form-control" required>
+					<input type=number th:field=*{Tare} class=form-control required>
 				</div>
-				<div class="col-md-4">
+				<div class=col-md-4>
 					<label>VGM (kg)</label>
-					<input type="number" th:field="*{VGM}" class="form-control" required>
+					<input type=number th:field=*{VGM} class=form-control required>
 				</div>
 			</div>
-
-			<!-- III. Thông tin Tàu & Cảng -->
-			<div class="section-title">III. Tàu & Cảng</div>
+			<div class=section-title>III. Tàu & Cảng</div>
 			<div class="row gx-4 gy-3">
-				<div class="col-md-6">
+				<div class=col-md-6>
 					<label>Tàu</label>
-					<select th:field="*{tau.maTau}" class="form-control select2" required>
+					<select th:field=*{tau.maTau} class=select2 required>
 						<option value="">-- Chọn tàu --</option>
-						<option th:each="t : ${tauList}" th:value="${t.maTau}" th:text="${t.tenTau}"></option>
+						<option th:each="t : ${tauList}" th:value=${t.maTau} th:text=${t.tenTau}></option>
 					</select>
 				</div>
-				<div class="col-md-6">
+				<div class=col-md-6>
 					<label>Chuyến</label>
-					<input type="text" th:field="*{chuyen}" class="form-control" required>
+					<input th:field=*{chuyen} class=form-control required>
 				</div>
-				<div class="col-md-6">
+				<div class=col-md-6>
 					<label>Cảng đích</label>
-					<select th:field="*{cangDich.maCang}" class="form-control select2" required>
+					<select th:field=*{cangDich.maCang} class=select2 required>
 						<option value="">-- Chọn cảng đích --</option>
-						<option th:each="c : ${cangList}" th:value="${c.maCang}" th:text="${c.tenCang}"></option>
+						<option th:each="c : ${cangList}" th:value=${c.maCang} th:text=${c.tenCang}></option>
 					</select>
 				</div>
-				<div class="col-md-6">
+				<div class=col-md-6>
 					<label>Cảng chuyển tải</label>
-					<select th:field="*{cangCT}" class="form-control select2" required>
+					<select th:field=*{cangCT} class=select2 required>
 						<option value="">-- Chọn cảng chuyển tải --</option>
-						<option th:each="c : ${cangList}" th:value="${c.maCang}" th:text="${c.tenCang}"></option>
+						<option th:each="c : ${cangList}" th:value=${c.maCang} th:text=${c.tenCang}></option>
 					</select>
 				</div>
 			</div>
-
-			<!-- IV. Thông tin khác -->
-			<div class="section-title">IV. Thông tin khác</div>
+			<div class=section-title>IV. Booking và loại hàng</div>
 			<div class="row gx-4 gy-3">
-				<div class="col-md-6">
+				<div class=col-md-6>
 					<label>Booking</label>
-					<input type="text" th:field="*{booking}" class="form-control" required>
+					<input th:field=*{booking} class=form-control required>
 				</div>
-				<div class="col-md-6">
+				<div class=col-md-6>
 					<label>Loại hàng</label>
-					<input type="text" th:field="*{loaiHang}" class="form-control" required>
+					<input th:field=*{loaiHang} class=form-control required>
 				</div>
 			</div>
-
-			<!-- Hành động -->
-			<div class="form-actions">
-				<button type="submit" class="btn btn-primary">💾 Lưu thông tin</button>
-				<a th:href="@{/Home}" class="btn btn-secondary">↩️ Quay lại</a>
+			<div class=form-actions>
+				<button type=submit class="btn btn-primary">💾 Lưu thông tin</button>
+				<!-- <a th:href=@{/customer/habaict} class="btn btn-secondary">↩️ Quay lại</a> -->
 			</div>
 		</form>
 	</div>
-
-	<!-- jQuery -->
-	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-	<!-- Select2 JS -->
-	<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-
-	<script>
-		$(document).ready(function () {
-			$('.select2').select2({
-				placeholder: "Chọn một giá trị",
-				allowClear: true,
-				width: '100%'
-			});
-		});
-	</script>
+	<script src=https://code.jquery.com/jquery-3.6.0.min.js></script>
+	<script src=https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js></script>
+	<script>$(document).ready((function () {$(".select2").select2({placeholder: "Chọn một giá trị", allowClear: !0, width: "100%"})}))</script>
 </body>
 
 </html>

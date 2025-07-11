@@ -140,55 +140,54 @@ public class CustomerHaBaiCTController {
 //
 //		return "redirect:/customer/habaict";
 //	}
-	
+
 	@PostMapping("/save")
 	public String save(@ModelAttribute HaBaiCT haBaiCT, HttpServletRequest request) {
-	    Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-	    if (!(authentication.getPrincipal() instanceof CustomUserDetails cud)) {
-	        throw new IllegalStateException("Không xác định được người dùng đăng nhập.");
-	    }
+		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+		if (!(authentication.getPrincipal() instanceof CustomUserDetails cud)) {
+			throw new IllegalStateException("Không xác định được người dùng đăng nhập.");
+		}
 
-	    DMLogin currentUser = loginService.findByID(cud.getUsername());
+		DMLogin currentUser = loginService.findByID(cud.getUsername());
 
-	    // 1. Kiểm tra hoặc tạo mới HaBai
-	    DMHaBai haBai;
-	    if (haBaiCT.getId() != null && haBaiService.existsById(haBaiCT.getId())) {
-	        haBai = haBaiService.findByID(haBaiCT.getId());
-	    } else {
-	        haBai = new DMHaBai();
-	        haBai.setNgayHT(LocalDateTime.now());
-	        haBai.setIPClient(getClientIp(request));
-	        haBai.setDmLogin(currentUser);
+		// 1. Kiểm tra hoặc tạo mới HaBai
+		DMHaBai haBai;
+		if (haBaiCT.getId() != null && haBaiService.existsById(haBaiCT.getId())) {
+			haBai = haBaiService.findByID(haBaiCT.getId());
+		} else {
+			haBai = new DMHaBai();
+			haBai.setNgayHT(LocalDateTime.now());
+			haBai.setIPClient(getClientIp(request));
+			haBai.setDmLogin(currentUser);
 
-	        if (currentUser.getKhachHang() != null) {
-	            var kh = khachHangService.findByID(currentUser.getKhachHang().getMaKH());
-	            haBai.setKhachHang(kh);
-	            haBai.setTenKH(kh.getTenCT());
-	            haBai.setTrangThai(true); // tránh null
-	            String newId = generateNextId(kh.getMaKH(), haBai.getNgayHT());
-	            haBai.setId(newId);
-	            haBaiService.create(haBai);
-	        } else {
-	            throw new IllegalArgumentException("Tài khoản chưa liên kết với khách hàng.");
-	        }
-	    }
+			if (currentUser.getKhachHang() != null) {
+				var kh = khachHangService.findByID(currentUser.getKhachHang().getMaKH());
+				haBai.setKhachHang(kh);
+				haBai.setTenKH(kh.getTenCT());
+				haBai.setTrangThai(true); // tránh null
+				String newId = generateNextId(kh.getMaKH(), haBai.getNgayHT());
+				haBai.setId(newId);
+				haBaiService.create(haBai);
+			} else {
+				throw new IllegalArgumentException("Tài khoản chưa liên kết với khách hàng.");
+			}
+		}
 
-	    // 2. Gán lại id HaBai cho HaBaiCT
-	    haBaiCT.setId(haBai.getId());
+		// 2. Gán lại id HaBai cho HaBaiCT
+		haBaiCT.setId(haBai.getId());
 
-	    // 3. Xác định khóa chính HaBaiCT
-	    HaBaiCT_Key key = new HaBaiCT_Key(haBaiCT.getId(), haBaiCT.getSoCont());
+		// 3. Xác định khóa chính HaBaiCT
+		HaBaiCT_Key key = new HaBaiCT_Key(haBaiCT.getId(), haBaiCT.getSoCont());
 
-	    // 4. Kiểm tra tồn tại để quyết định update hay create
-	    if (haBaiCTService.existsById(key)) {
-	        haBaiCTService.update(haBaiCT);
-	    } else {
-	        haBaiCTService.create(haBaiCT);
-	    }
+		// 4. Kiểm tra tồn tại để quyết định update hay create
+		if (haBaiCTService.existsById(key)) {
+			haBaiCTService.update(haBaiCT);
+		} else {
+			haBaiCTService.create(haBaiCT);
+		}
 
-	    return "redirect:/customer/habaict";
+		return "redirect:/customer/habaict";
 	}
-
 
 	@GetMapping("/edit/{id}/{soCont}")
 	public String edit(@PathVariable String id, @PathVariable String soCont, Model model) {
@@ -230,9 +229,28 @@ public class CustomerHaBaiCTController {
 	public String print(@PathVariable String id, @PathVariable String soCont, Model model) {
 		HaBaiCT_Key key = new HaBaiCT_Key(id, soCont);
 		HaBaiCT item = haBaiCTService.findByID(key);
-
 		model.addAttribute("item", item);
-		return "customer/habaict/print"; // file HTML in phiếu
+
+		// Lấy người dùng đang đăng nhập
+		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+		if (auth.getPrincipal() instanceof CustomUserDetails cud) {
+			DMLogin currentUser = cud.getUser();
+			if (currentUser.getKhachHang() != null) {
+				String tenCT = currentUser.getKhachHang().getTenCT();
+				String maKH = currentUser.getKhachHang().getMaKH();
+
+				model.addAttribute("chuHang", tenCT);
+				model.addAttribute("chuHangID", maKH);
+			} else {
+				model.addAttribute("chuHang", "(Không xác định)");
+				model.addAttribute("chuHangID", "(Không xác định)");
+			}
+		} else {
+			model.addAttribute("chuHang", "(Chưa đăng nhập)");
+			model.addAttribute("chuHangID", "(Chưa đăng nhập)");
+		}
+
+		return "customer/habaict/print";
 	}
 
 	private String getClientIp(HttpServletRequest request) {
@@ -261,4 +279,7 @@ public class CustomerHaBaiCTController {
 		String nextSuffix = String.format("%03d", maxSuffix + 1);
 		return prefix + "-" + nextSuffix;
 	}
+	
+	
+	
 }

@@ -21,13 +21,20 @@
   "fileCategory" : "PDF"
 }, {
   "id" : 4,
+  "fileName" : "pageHaBaiCT.txt",
+  "fileType" : "text/plain",
+  "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\pageHaBaiCT.txt",
+  "uploadDate" : 1752143053177,
+  "fileCategory" : "Text Document"
+}, {
+  "id" : 5,
   "fileName" : "Presentation.pdf",
   "fileType" : "application/pdf",
   "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\Presentation.pdf",
   "uploadDate" : 1750819869018,
   "fileCategory" : "PDF"
 }, {
-  "id" : 5,
+  "id" : 6,
   "fileName" : "TemplateGetin.xlsx",
   "fileType" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\TemplateGetin.xlsx",

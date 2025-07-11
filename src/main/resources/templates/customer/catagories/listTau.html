@@ -1,0 +1,52 @@
+<div th:fragment="content">
+	<h2>📋 Danh sách Tàu</h2>
+	<input type="text" id="searchTau" placeholder="🔍 Tìm theo mã tàu hoặc tên..."
+		style="margin-bottom: 10px; padding: 5px; width: 300px;">
+	<table id="tauTable">
+		<thead>
+			<tr>
+				<th>Mã Tàu</th>
+				<th>Tên Tàu</th>
+				<th>CSign</th>
+			</tr>
+		</thead>
+		<tbody id="tauTableBody">
+			<tr th:each="item : ${items}">
+				<td th:text="${item.maTau}"></td>
+				<td th:text="${item.tenTau}"></td>
+				<td th:text="${item.CSign}"></td>
+			</tr>
+		</tbody>
+	</table>
+
+	<!-- <script>
+		let debounceTimer;
+		document.getElementById('searchTau').addEventListener('input', function () {
+			const keyword = this.value;
+
+			clearTimeout(debounceTimer);
+			debounceTimer = setTimeout(() => {
+				fetch(`/api/tau/search?keyword=${encodeURIComponent(keyword)}`)
+					.then(response => response.json())
+					.then(data => {
+						const tbody = document.getElementById('tauTableBody');
+						tbody.innerHTML = ""; // Xóa nội dung cũ
+
+						data.forEach(item => {
+							const row = document.createElement("tr");
+							row.innerHTML = `
+								<td>${item.maTau}</td>
+								<td>${item.tenTau}</td>
+								<td>${item.CSign}</td>
+							`;
+							tbody.appendChild(row);
+						});
+					})
+					.catch(err => {
+						console.error("Lỗi khi tìm kiếm:", err);
+					});
+			}, 300);
+		});
+	</script> -->
+
+</div>

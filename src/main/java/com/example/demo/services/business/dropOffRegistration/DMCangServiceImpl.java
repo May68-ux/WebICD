@@ -64,4 +64,16 @@ public class DMCangServiceImpl implements DMCangService {
 		return dao.existsById(id);
 	}
 
+	@Override
+	public List<DMCang> searchByKeyword(String keyword) {
+		return dao.searchByKeyword(keyword);
+	}
+
+	@Override
+	public List<DMCang> findTop10ByOrderByMaCangAsc() {
+		// TODO Auto-generated method stub
+		return dao.findTop10ByOrderByMaCangAsc();
+	}
+
+	
 }

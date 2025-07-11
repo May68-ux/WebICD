@@ -2,32 +2,167 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
-	<title>Phiếu In Hạ Bãi Chi Tiết</title>
+	<meta charset="utf-8">
+	<title>Phiếu Hạ Container</title>
 	<style>
-		@media print {
-			.no-print {
-				display: none;
-			}
+		.mycontainer {
+			display: flex;
+			width: 100%;
+			overflow: auto;
 		}
 
-		body {
-			font-family: Arial, sans-serif;
-			margin: 20px;
+		.column {
+			flex: 1;
+			padding: 5px;
+		}
+
+		.button {
+			background-color: #04AA6D;
+			border: none;
+			color: white;
+			padding: 8px 20px;
+			font-size: 16px;
+			margin: 4px 2px;
+			cursor: pointer;
+			transition-duration: 0.4s;
+			border-radius: 4px;
+		}
+
+		.button2:hover {
+			box-shadow: 0 12px 16px 0 rgba(0, 0, 0, 0.24),
+				0 17px 50px 0 rgba(0, 0, 0, 0.19);
+			border-radius: 50%;
+		}
+
+		.tooltip {
+			position: relative;
+			display: inline-block;
+		}
+
+		.tooltip .tooltiptext {
+			visibility: hidden;
+			width: 120px;
+			background-color: black;
+			color: #fff;
+			text-align: center;
+			border-radius: 6px;
+			padding: 5px 0;
+			position: absolute;
+			z-index: 1;
+		}
+
+		.tooltip:hover .tooltiptext {
+			visibility: visible;
+		}
+
+		.card {
+			border-color: navy;
+			border-style: groove;
+			border-width: 2px;
+			border-radius: 10px;
+			padding: 10px;
+			background-color: #fff;
+		}
+
+		label {
+			font-size: 16px;
+		}
+		a{
+			text-decoration: none;
 		}
 	</style>
 </head>
 
-<body>
-	<div>
-		<h2>Phiếu Hạ Bãi Chi Tiết</h2>
-		<p><strong>ID:</strong> <span th:text="${item.id}"></span></p>
-		<p><strong>Số Cont:</strong> <span th:text="${item.soCont}"></span></p>
-		<!-- Các trường khác bạn muốn hiển thị -->
+<body id="body">
+	<div id="data">
+		<div style="text-align:center;">
+			<div style="padding-top:10px">
+				<label style="color:blue;font-size:30px;font-weight:bolder">Phiếu Hạ Container</label><br />
+			</div>
+			<div style="padding-top:5px;padding-bottom:15px" class="tooltip">
+				<a class="btn btn-secondary" th:href="@{/customer/habaict}">ICD Tanamexco</a>
+				<span class="tooltiptext">Trở lại Danh sách</span>
+			</div>
+		</div>
+
+		<div class="card">
+			<div class="mycontainer">
+				<!-- Cột bên trái -->
+				<div style="padding-left:10px;padding-top:10px;color:black;font-size:16px;padding-bottom:5px">
+					<div>
+						<label>Hãng tàu: </label>
+						<label style="color:blue" th:text="${item.hangTau.tenHT}">MSC</label><br />
+					</div>
+					<div style="padding-top:5px">
+						<label>Số Cont: </label>
+						<label style="font-weight:bolder;font-size:20px"
+							th:text="${item.soCont}">MSCU1234566</label><br />
+					</div>
+					<div style="padding-top:5px">
+						<label>Booking: </label>
+						<label style="color:blue;font-size:18px" th:text="${item.booking}">MSCA123456</label>
+					</div>
+					<div style="padding-top:5px">
+						<label>Cảng đích: </label>
+						<label style="color:blue" th:text="${item.cangDich.tenCang}">NEW YORK</label>
+					</div>
+					<div style="padding-top:5px">
+						<label>Loại hàng: </label>
+						<label style="color:blue" th:text="${item.loaiHang}">SP GO</label>
+					</div>
+					<div style="padding-top:5px">
+						<label>Chủ hàng: </label>
+						<label style="color:blue" th:text="${chuHangID}">0313524097</label>
+					</div>
+				</div>
+
+				<!-- Cột bên phải -->
+				<div style="padding-left:40px;padding-top:10px;color:black;font-size:16px">
+					<div>
+						<label>Tàu: </label>
+						<label style="color:blue;" th:text="${item.tau.maTau + ' - ' + item.tau.tenTau}">MAR1 -
+							MARCOMPETITION</label>
+						<label style="padding-left:10px">Chuyến: </label>
+						<label style="color:blue;" th:text="${item.chuyen}">N12</label><br />
+					</div>
+					<div style="padding-top:5px">
+						<label>Loại cont: </label>
+						<label style="color:blue; font-size:20px" th:text="${item.loaiCont.maSo}">2200</label><br />
+					</div>
+					<div style="padding-top:5px">
+						<label>Seal: </label>
+						<label style="color:blue; font-size:18px" th:text="${item.seal}"></label><br />
+					</div>
+					<div style="padding-top:5px">
+						<label>Cảng CT: </label>
+						<label style="color:blue;" th:text="${item.cangCT}">ROTTERDAM</label><br />
+					</div>
+					<div style="padding-top:5px">
+						<label>VGM: </label>
+						<label style="color:blue" th:text="${item.VGM}">28520</label>
+						<label>kg</label>
+					</div>
+					<div style="padding-top:5px">
+						<label style="color:blue" th:text="${chuHang}">CÔNG TY TNHH MTV CẢNG ICD TÂY NAM</label>
+					</div>
+				</div>
+			</div>
+		</div>
 	</div>
 
-	<button class="no-print" onclick="window.print()">🖨️ In</button>
-	<div class="form-actions">
-		<a th:href="@{/customer/habaict}">↩️ Quay lại</a>
+	<script type="text/javascript">
+		function printPage() {
+			var body = document.body.innerHTML;
+			var data = document.getElementById('data').innerHTML;
+			document.body.innerHTML = data;
+			window.print();
+			document.body.innerHTML = body;
+		}
+	</script>
+
+	<div style="text-align:center; padding-top:20px;font-size:20px">
+		<button onclick="printPage()" class="button button2">🖨️ In phiếu</button>
+		<a class="btn btn-secondary" th:href="@{/customer/habaict}">↩️ Trở lại danh sách</a>
 	</div>
 </body>
 
