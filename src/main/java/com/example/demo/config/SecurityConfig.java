@@ -38,12 +38,13 @@ public class SecurityConfig {
 
 		http.authorizeHttpRequests(
 				auth -> auth.requestMatchers("/admin/**").hasRole("ADMIN")
-				.requestMatchers("/customer/**").authenticated()
+				.requestMatchers("/customer/**","/customer/habaict").authenticated()
+				
 				.anyRequest().permitAll());
 
 		http.formLogin((form -> form
 				.loginPage("/login")
-				.defaultSuccessUrl("/customer/habaict/create", true)));
+				.defaultSuccessUrl("/customer/habaict", true)));
 //		http.formLogin(
 //				login -> login.loginPage("/login")
 //				.permitAll()

@@ -150,7 +150,7 @@
 		<!--<a th:href="@{/Home}">🏠 Trở về trang chủ</a>-->
 	</div>
 
-	<th:block th:insert="~{customer/fragment-catagories/nav :: navCata}"></th:block>
+	<th:block th:replace="~{customer/fragment-catagories/nav :: navCata}"></th:block>
 
 	<div id="contentArea">
 		<!-- Nội dung bảng mặc định được hiển thị ở đây -->
