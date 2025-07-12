@@ -58,7 +58,12 @@ public class CustomerHaBaiCTController {
 		if (!(auth.getPrincipal() instanceof CustomUserDetails cud)) {
 			return "redirect:/login";
 		}
-
+		if (cud.getUser() == null || cud.getUser().getKhachHang() == null) {
+		    // Có thể redirect đến trang lỗi hoặc báo lỗi
+		    throw new IllegalStateException("Người dùng chưa đăng nhập hoặc không có Khách hàng liên kết");
+		    
+		    
+		}
 		String maKH = cud.getUser().getKhachHang().getMaKH();
 		List<HaBaiCT> all = haBaiCTService.findByKhachHangMaKH(maKH);
 

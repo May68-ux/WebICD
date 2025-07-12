@@ -2,8 +2,10 @@ package com.example.demo.config;
 
 import com.example.demo.dao.DMLoginDAO;
 import com.example.demo.dao.DMRolesDAO;
+import com.example.demo.model.DMKhachHang;
 import com.example.demo.model.DMLogin;
 import com.example.demo.model.DMRoles;
+import com.example.demo.services.business.inforDropOff.DMKhachHangService;
 import com.example.demo.utils.RoleEnum;
 
 import org.springframework.boot.CommandLineRunner;
@@ -14,6 +16,12 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Configuration
 public class DataInitializer {
+	
+	private final DMKhachHangService khachHangService;
+
+	public DataInitializer(DMKhachHangService khachHangService) {
+		this.khachHangService = khachHangService;
+	}
 
 	@Bean
 	@Order(1)
@@ -49,6 +57,9 @@ public class DataInitializer {
 				admin.setTwoFactorEnabled(false);
 				admin.setLockoutEnabled(false);
 				admin.setAccessFailedCount(0);
+				
+				DMKhachHang newKH = khachHangService.findByID("3702670794") ;
+				admin.setKhachHang(newKH);
 
 				// Các trường nullable (có thể để trống hoặc gán giá trị mặc định)
 				admin.setEmailConfirmed("false");

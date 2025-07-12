@@ -37,8 +37,9 @@ public class SecurityConfig {
 		http.cors(cors -> cors.disable()).csrf(csrf -> csrf.disable());
 
 		http.authorizeHttpRequests(
-				auth -> auth.requestMatchers("/admin/**").hasRole("ADMIN")
-				.requestMatchers("/customer/**","/customer/habaict").authenticated()
+				auth -> auth
+				.requestMatchers("/admin/**").hasRole("ADMIN")
+				.requestMatchers("/customer/**").authenticated()
 				
 				.anyRequest().permitAll());
 
@@ -59,7 +60,7 @@ public class SecurityConfig {
 //					});
 //				}));
 
-		http.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/customer/habaict/create").permitAll());
+		http.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/login?logout").permitAll());
 
 		http.userDetailsService(customUserDetailsService);
 

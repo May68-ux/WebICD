@@ -165,7 +165,7 @@
 		<!-- Main Sidebar Container -->
 		<aside class="main-sidebar sidebar-dark-primary elevation-4">
 			<!-- Brand Logo -->
-			<a href="index3.html" class="brand-link">
+			<a th:href="@{/admin/home}" class="brand-link">
 				<img th:src="@{/admin/assets/dist/img/AdminLTELogo.png}" alt="AdminLTE Logo"
 					class="brand-image img-circle elevation-3" style="opacity: .8">
 				<span class="brand-text font-weight-light">AdminLTE 3</span>
@@ -180,9 +180,24 @@
 							alt="User Image">
 					</div>
 					<div class="info">
-						<a href="#" class="d-block">Alexander Pierce</a>
+
+						<!-- ✅ Nếu người dùng đã đăng nhập -->
+						<div th:if="${#authorization.expression('isAuthenticated()')}">
+							<a href="#" class="d-block" th:text="${#authentication.name}">Tên người dùng</a>
+
+							<form th:action="@{/logout}" method="post" style="margin-top: 5px;">
+								<button type="submit" class="btn btn-sm btn-outline-danger">🚪 Đăng xuất</button>
+							</form>
+						</div>
+
+						<!-- ❌ Nếu chưa đăng nhập -->
+						<div th:if="${#authorization.expression('!isAuthenticated()')}">
+							<a th:href="@{/login}" class="btn btn-sm btn-outline-primary">🔐 Đăng nhập</a>
+						</div>
+
 					</div>
 				</div>
+
 
 				<!-- SidebarSearch Form -->
 				<div class="form-inline">
@@ -203,30 +218,30 @@
 						data-accordion="false">
 
 						<li class="nav-item">
-							<a href="#" class="nav-link active">
+							<a th:href="@{/admin/home}" class="nav-link active">
 								<i class="nav-icon fas fa-tachometer-alt"></i>
 								<p>
-									Dashboard
+									Manage
 									<i class="right fas fa-angle-left"></i>
 								</p>
 							</a>
 							<ul class="nav nav-treeview">
 								<li class="nav-item">
-									<a th:href="@{/admin/home}" class="nav-link active">
+									<a th:href="@{/admin/acc}" class="nav-link active">
 										<i class="far fa-circle nav-icon"></i>
-										<p>Dashboard v1</p>
+										<p>Account</p>
 									</a>
 								</li>
 								<li class="nav-item">
-									<a th:href="@{/admin/home}" class="nav-link">
+									<a th:href="@{/admin/author}" class="nav-link">
 										<i class="far fa-circle nav-icon"></i>
-										<p>Dashboard v2</p>
+										<p>Authorizations</p>
 									</a>
 								</li>
 								<li class="nav-item">
-									<a th:href="@{admin/home}" class="nav-link">
+									<a th:href="@{/admin/roles}" class="nav-link">
 										<i class="far fa-circle nav-icon"></i>
-										<p>Dashboard v3</p>
+										<p>Roles</p>
 									</a>
 								</li>
 							</ul>
@@ -282,17 +297,26 @@
 
 		<!-- Content Wrapper. Contains page content -->
 		<div class="content-wrapper">
-			<!-- Nội dung dashboard -->
 			<section class="content">
 				<div class="container-fluid">
-					<div class="row">
-						<div class="col-md-6">
+					<div th:switch="${pageName}">
+						<div th:case="'accountList'">
+							<div th:replace="~{admin/fragments/account_fragment :: accountList}"></div>
 							
+						</div>
+						<div th:case="'accountForm'">
+							<div
+								th:replace="~{admin/fragments/account_fragment :: accountForm(account=${account}, roles=${roles}, khachHangs=${khachHangs})}">
+							</div>
+						</div>
+						<div th:case="*">
+							<h2>Welcome to Admin Dashboard</h2>
 						</div>
 					</div>
 				</div>
 			</section>
 		</div>
+
 
 		<!-- /.content-wrapper -->
 		<footer class="main-footer">
@@ -311,7 +335,7 @@
 	</div>
 	<!-- ./wrapper -->
 
-	<div th:replace="~{admin/fragments/script :: script}"></div>
+	<th:block th:replace="~{admin/fragments/script :: script}"></th:block>
 	<script th:src="@{/admin/assets/dist/js/pages/dashboard-init.js}"></script>
 
 </body>
