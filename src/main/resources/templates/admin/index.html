@@ -244,6 +244,13 @@
 										<p>Roles</p>
 									</a>
 								</li>
+								<li class="nav-item">
+									<a th:href="@{/admin/dropoff}" class="nav-link">
+										<i class="far fa-circle nav-icon"></i>
+										<p>Dropoff</p>
+									</a>
+								</li>
+
 							</ul>
 						</li>
 
@@ -302,13 +309,34 @@
 					<div th:switch="${pageName}">
 						<div th:case="'accountList'">
 							<div th:replace="~{admin/fragments/account_fragment :: accountList}"></div>
-							
+
 						</div>
 						<div th:case="'accountForm'">
 							<div
 								th:replace="~{admin/fragments/account_fragment :: accountForm(account=${account}, roles=${roles}, khachHangs=${khachHangs})}">
 							</div>
 						</div>
+						<div th:case="'authorizationList'">
+							<div th:replace="~{admin/fragments/authorization_fragment :: authorizationList}"></div>
+						</div>
+						<div th:case="'authorizationForm'">
+							<div
+								th:replace="~{admin/fragments/authorization_fragment :: authorizationForm(author=${author}, roles=${roles})}">
+							</div>
+						</div>
+						<div th:case="'haBaiList'">
+							<div th:replace="~{admin/fragments/ha_bai_fragment :: haBaiList}"></div>
+						</div>
+						<div th:case="'haBaiForm'">
+							<div th:replace="~{admin/fragments/ha_bai_fragment :: haBaiForm(haBai=${haBai})}"></div>
+						</div>
+						<div th:case="'roleList'">
+							<div th:replace="~{admin/fragments/role_fragment :: roleList}"></div>
+						</div>
+						<div th:case="'roleForm'">
+							<div th:replace="~{admin/fragments/role_fragment :: roleForm(role=${role})}"></div>
+						</div>
+
 						<div th:case="*">
 							<h2>Welcome to Admin Dashboard</h2>
 						</div>
