@@ -15,7 +15,8 @@ import java.util.Locale;
 @Configuration
 public class LocaleConfig implements WebMvcConfigurer {
 
-    @Bean
+    @SuppressWarnings("deprecation")
+	@Bean
     public LocaleResolver localeResolver() {
         SessionLocaleResolver slr = new SessionLocaleResolver();
         slr.setDefaultLocale(new Locale("vi"));  // mặc định là tiếng Việt
