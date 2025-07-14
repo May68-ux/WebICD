@@ -1,11 +1,15 @@
 package com.example.demo.controller.admin;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.demo.dto.NewsArticle;
 import com.example.demo.dto.RecruitmentInfo;
@@ -45,7 +49,7 @@ public class AdminHomeController {
 	}
 
 	@GetMapping("/admin/home")
-	public String showAdminHome( Model model) {
+	public String showAdminHome(Model model) {
 		return "admin/index";
 	}
 
@@ -97,6 +101,16 @@ public class AdminHomeController {
 		return "admin/index";
 	}
 
+	@PostMapping("/admin/author/save")
+	public String saveAuthor(@ModelAttribute DMRoleAuthorization author) {
+		if (author.getId() != null && authorService.existsById(author.getId())) {
+			authorService.update(author);
+		} else {
+			authorService.create(author);
+		}
+		return "redirect:/admin/author";
+	}
+
 	@GetMapping("/admin/author/edit/{id}")
 	public String editAuthorForm(@PathVariable String id, Model model) {
 		DMRoleAuthorization author = authorService.findByID(id);
@@ -106,6 +120,15 @@ public class AdminHomeController {
 		model.addAttribute("roles", rolesService.findAll());
 		model.addAttribute("pageName", "authorizationForm");
 		return "admin/index";
+	}
+
+	@GetMapping("/admin/author/delete/{id}")
+	public String deleteAuthor(@PathVariable String id) {
+		DMRoleAuthorization author = authorService.findByID(id);
+		if (author != null) {
+			authorService.delete(author);
+		}
+		return "redirect:/admin/author";
 	}
 
 	@GetMapping("/admin/dropoff")
@@ -157,43 +180,77 @@ public class AdminHomeController {
 		return "admin/index";
 	}
 
+	@PostMapping("/admin/roles/save")
+	public String saveRole(@ModelAttribute DMRoles role,
+			@RequestParam(value = "permissionIds", required = false) List<String> permissionIds) {
+
+		List<DMRoleAuthorization> selectedPermissions = new ArrayList<>();
+
+		if (permissionIds != null && !permissionIds.isEmpty()) {
+			for (String permId : permissionIds) {
+				DMRoleAuthorization perm = authorService.findByID(permId);
+				if (perm != null) {
+					perm.setRole(role);
+					selectedPermissions.add(perm);
+				}
+			}
+		}
+
+		role.setPermissions(selectedPermissions);
+
+		if (role.getId() != null && rolesService.existsById(role.getId())) {
+			rolesService.update(role); // dùng update nếu đã tồn tại
+		} else {
+			rolesService.create(role); // dùng create nếu là mới
+		}
+
+		return "redirect:/admin/roles";
+	}
+
+	@GetMapping("/admin/roles/delete/{id}")
+	public String deleteRole(@PathVariable Integer id) {
+		DMRoles role = rolesService.findByID(id);
+		if (role != null) {
+			rolesService.delete(role); // delete entity
+		}
+		return "redirect:/admin/roles";
+	}
+
 	// --- News ---
 	@GetMapping("/admin/news")
 	public String newsList(Model model) {
-	    model.addAttribute("pageName", "newsList");
-	    model.addAttribute("newsList", newsService.getAllNews());
-	    model.addAttribute("newsArticle", new NewsArticle()); // trống để thêm mới
-	    return "admin/index";
+		model.addAttribute("pageName", "newsList");
+		model.addAttribute("newsList", newsService.getAllNews());
+		model.addAttribute("newsArticle", new NewsArticle()); // trống để thêm mới
+		return "admin/index";
 	}
 
 	@GetMapping("/admin/news/edit/{id}")
 	public String newsEdit(@PathVariable int id, Model model) {
-	    NewsArticle newsArticle;
-	    if (id == 0) {
-	        newsArticle = new NewsArticle();
-	    } else {
-	        newsArticle = newsService.getNewsById((long) id);
-	        if (newsArticle == null) return "redirect:/admin/news";
-	    }
-	    model.addAttribute("pageName", "newsForm");
-	    model.addAttribute("newsArticle", newsArticle);
-	    return "admin/index";
+		NewsArticle newsArticle;
+		if (id == 0) {
+			newsArticle = new NewsArticle();
+		} else {
+			newsArticle = newsService.getNewsById((long) id);
+			if (newsArticle == null)
+				return "redirect:/admin/news";
+		}
+		model.addAttribute("pageName", "newsForm");
+		model.addAttribute("newsArticle", newsArticle);
+		return "admin/index";
 	}
 
 	@PostMapping("/admin/news/save")
 	public String newsSave(@ModelAttribute NewsArticle newsArticle) {
-	    newsService.saveNewsArticle(newsArticle);
-	    return "redirect:/admin/news";
+		newsService.saveNewsArticle(newsArticle);
+		return "redirect:/admin/news";
 	}
-	
+
 	@GetMapping("/admin/news/delete/{id}")
 	public String deleteNews(@PathVariable Long id) {
-	    newsService.deleteNewsById(id);
-	    return "redirect:/admin/news";
+		newsService.deleteNewsById(id);
+		return "redirect:/admin/news";
 	}
-
-	
-
 
 	// --- Recruitment ---
 
@@ -226,12 +283,11 @@ public class AdminHomeController {
 		recruitmentService.saveOrUpdateRecruitment(recruitmentInfo);
 		return "redirect:/admin/recruitment";
 	}
-	
+
 	@GetMapping("/admin/recruitment/delete/{id}")
 	public String deleteRecruitment(@PathVariable Integer id) {
-	    recruitmentService.deleteRecruitmentById(id);
-	    return "redirect:/admin/recruitment";
+		recruitmentService.deleteRecruitmentById(id);
+		return "redirect:/admin/recruitment";
 	}
-
 
 }

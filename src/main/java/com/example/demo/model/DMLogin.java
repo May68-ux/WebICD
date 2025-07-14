@@ -69,7 +69,7 @@ public class DMLogin {
     @Column(name = "\"Nhom\"")
     private Integer nhom; // → mã nhóm (có thể dùng làm role)
     
-    @JsonIgnore
+//    @JsonIgnore
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "\"Nhom\"", referencedColumnName = "\"id\"", insertable = false, updatable = false)
     private DMRoles role;

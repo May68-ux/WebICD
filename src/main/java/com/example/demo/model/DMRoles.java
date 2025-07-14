@@ -1,16 +1,19 @@
 package com.example.demo.model;
 
-
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.util.Set;
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 @Entity
 @Table(name = "\"tblDMRoles\"")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@ToString(exclude = "permissions")       // Loại bỏ list quan hệ khỏi toString để tránh vòng lặp
+@EqualsAndHashCode(exclude = "permissions") // Loại bỏ list quan hệ khỏi equals và hashCode
 public class DMRoles {
 
     @Id
@@ -20,8 +23,8 @@ public class DMRoles {
     @Column(name = "\"RoleName\"", length = 50, nullable = false)
     private String roleName;
 
-    @OneToMany(mappedBy = "role", fetch = FetchType.LAZY)
-    private Set<DMRoleAuthorization> permissions;
+    @OneToMany(mappedBy = "role", fetch = FetchType.EAGER)
+    @JsonManagedReference   // Quản lý chuỗi quan hệ "cha"
+    private List<DMRoleAuthorization> permissions;
 
 }
-

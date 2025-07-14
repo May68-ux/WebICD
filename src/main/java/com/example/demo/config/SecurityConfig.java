@@ -29,38 +29,32 @@ import jakarta.servlet.http.HttpServletResponse;
 public class SecurityConfig {
 
 	private final CustomUserDetailsService customUserDetailsService;
+	private final CustomAuthenticationSuccessHandler successHandler;
 
-	public SecurityConfig(CustomUserDetailsService customUserDetailsService) {
+	public SecurityConfig(CustomUserDetailsService customUserDetailsService,
+			CustomAuthenticationSuccessHandler successHandler) {
 		this.customUserDetailsService = customUserDetailsService;
+		this.successHandler = successHandler;
 	}
 
 	@Bean
 	public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 		http.cors(cors -> cors.disable()).csrf(csrf -> csrf.disable());
 
-		http.authorizeHttpRequests(
-				auth -> auth
-				.requestMatchers("/admin/**").hasRole("ADMIN")
+		http.authorizeHttpRequests(auth -> auth
+				.requestMatchers("/css/**", "/js/**", "/images/**", "/webjars/**", "/favicon.ico", "/admin/assets/**",
+						"/user/assets/**")
+				.permitAll()
+				// Cho phép ADMIN và ADMIN_LIMITEDs truy cập recruitment và news
+				.requestMatchers("/admin/recruitment/**", "/admin/news/**", "/admin/home")
+				.hasAnyRole("ADMIN", "ADMIN_LIMITED").requestMatchers("/admin/**").hasRole("ADMIN")
 				.requestMatchers("/customer/**").authenticated()
-				
+
 				.anyRequest().permitAll());
 
-		http.formLogin((form -> form
-				.loginPage("/login")
-				.defaultSuccessUrl("/customer/habaict", true)));
-//		http.formLogin(
-//				login -> login.loginPage("/login")
-//				.permitAll()
-//				.successHandler((request, response, authentication) -> {
-//
-//					authentication.getAuthorities().forEach(auth -> {
-//						try {
-//
-//						} catch (Exception e) {
-//							// TODO: handle exception
-//						}
-//					});
-//				}));
+		http.formLogin(form -> form.loginPage("/login").successHandler(successHandler) // dùng successHandler thay vì
+																						// defaultSuccessUrl
+				.permitAll());
 
 		http.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/login?logout").permitAll());
 
@@ -86,9 +80,9 @@ public class SecurityConfig {
 	public PasswordEncoder passwordEncoder() {
 		return new BCryptPasswordEncoder(10);
 	}
-	
+
 	@Bean
 	public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
-	    return config.getAuthenticationManager();
+		return config.getAuthenticationManager();
 	}
 }
