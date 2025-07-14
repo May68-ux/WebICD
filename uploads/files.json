@@ -2,42 +2,35 @@
   "id" : 1,
   "fileName" : "Brochure.pdf",
   "fileType" : "application/pdf",
-  "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\Brochure.pdf",
-  "uploadDate" : 1750819868807,
+  "uploadPath" : "/app/upload/Brochure.pdf",
+  "uploadDate" : 1751461919924,
   "fileCategory" : "PDF"
 }, {
   "id" : 2,
   "fileName" : "DanhMuc.xlsx",
   "fileType" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-  "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\DanhMuc.xlsx",
-  "uploadDate" : 1750819868852,
+  "uploadPath" : "/app/upload/DanhMuc.xlsx",
+  "uploadDate" : 1752070193125,
   "fileCategory" : "Excel"
 }, {
   "id" : 3,
   "fileName" : "Introduction.pdf",
   "fileType" : "application/pdf",
-  "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\Introduction.pdf",
-  "uploadDate" : 1750819868904,
+  "uploadPath" : "/app/upload/Introduction.pdf",
+  "uploadDate" : 1751461921107,
   "fileCategory" : "PDF"
 }, {
   "id" : 4,
   "fileName" : "Presentation.pdf",
   "fileType" : "application/pdf",
-  "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\Presentation.pdf",
-  "uploadDate" : 1750819869018,
+  "uploadPath" : "/app/upload/Presentation.pdf",
+  "uploadDate" : 1751461924974,
   "fileCategory" : "PDF"
 }, {
   "id" : 5,
   "fileName" : "TemplateGetin.xlsx",
   "fileType" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-  "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\TemplateGetin.xlsx",
-  "uploadDate" : 1750819869052,
-  "fileCategory" : "Excel"
-}, {
-  "id" : 6,
-  "fileName" : "~$TemplateGetin.xlsx",
-  "fileType" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-  "uploadPath" : "D:\\FTPsite\\web\\icd\\wwwroot\\download\\~$TemplateGetin.xlsx",
-  "uploadDate" : 1752485245480,
+  "uploadPath" : "/app/upload/TemplateGetin.xlsx",
+  "uploadDate" : 1751461922448,
   "fileCategory" : "Excel"
 } ]

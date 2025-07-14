@@ -1038,7 +1038,7 @@ section,
 	color: var(--accent-color);
 	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 	/* tạo chiều sâu dễ đọc */
-	font-size: 3.5rem;
+	font-size: clamp(1.8rem, 5vw, 3.5rem);
 	font-weight: 700;
 	margin-bottom: 1.5rem;
 	line-height: 1.2;
@@ -1981,4 +1981,24 @@ iframe {
 	#news .icon-box {
 		padding: 20px 15px;
 	}
+}
+
+
+.service-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.service-card {
+  flex: 1 1 calc(33.333% - 20px);
+}
+@media (max-width: 992px) {
+  .service-card {
+    flex: 1 1 calc(50% - 20px);
+  }
+}
+@media (max-width: 576px) {
+  .service-card {
+    flex: 1 1 100%;
+  }
 }

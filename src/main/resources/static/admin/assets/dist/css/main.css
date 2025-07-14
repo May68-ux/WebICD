@@ -2,8 +2,9 @@
 	color: #333;
 }
 
-.account-list-wrapper .actions {
-	margin-bottom: 20px;
+
+.account-list-wrapper {
+	padding: 1rem;
 }
 
 .account-list-wrapper .actions a {
@@ -118,4 +119,94 @@
 
 .account-form-wrapper .back-link:hover {
 	text-decoration: underline;
+}
+
+.table-responsive {
+	overflow-x: auto;
+	width: 100%;
+}
+
+@media (max-width: 576px) {
+
+	.account-list-wrapper td:nth-child(1),
+	.account-list-wrapper th:nth-child(1) {
+		display: none;
+	}
+}
+
+@media (max-width: 576px) {
+
+	.account-list-wrapper td:nth-child(7),
+	.account-list-wrapper th:nth-child(7),
+	.account-list-wrapper td:nth-child(6),
+	.account-list-wrapper th:nth-child(6) {
+		display: none;
+	}
+}
+
+
+
+.account-list-wrapper .actions {
+	margin-bottom: 20px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	justify-content: center;
+}
+
+.service-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+}
+
+.service-card {
+	flex: 1 1 calc(33.333% - 20px);
+}
+
+@media (max-width: 992px) {
+	.service-card {
+		flex: 1 1 calc(50% - 20px);
+	}
+}
+
+@media (max-width: 576px) {
+	.service-card {
+		flex: 1 1 100%;
+	}
+}
+
+/* Điểm gãy tiêu chuẩn */
+@media (max-width: 1200px) {
+	/* Laptop nhỏ */
+}
+
+@media (max-width: 992px) {
+	/* Tablet ngang */
+}
+
+@media (max-width: 768px) {
+
+	/* Tablet dọc */
+	.account-list-wrapper {
+		padding: 0.5rem;
+	}
+}
+
+@media (max-width: 576px) {
+	/* Điện thoại */
+}
+
+@media (max-width: 768px) {
+	.account-form-wrapper form {
+		grid-template-columns: 1fr !important;
+	}
+
+	.account-form-wrapper label {
+		justify-self: start;
+	}
+
+	.account-form-wrapper button[type="submit"] {
+		grid-column: 1 / -1;
+	}
 }

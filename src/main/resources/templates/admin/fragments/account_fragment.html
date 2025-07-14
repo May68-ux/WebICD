@@ -8,54 +8,60 @@
 			<a href="/admin/acc/create">➕ Create New Account</a>
 		</div>
 
-		<table>
-			<thead>
-				<tr>
-					<th>ID</th>
-					<th>User</th>
-					<th>Group</th>
-					<th>Status</th>
-					<th>Email</th>
-					<th>Phone</th>
-					<th>Security</th>
-					<th>Actions</th>
-				</tr>
-			</thead>
-			<tbody>
-				<tr th:each="acc : ${accs}" class="highlight">
-					<td th:text="${acc.id}"></td>
-					<td>
-						<div><strong>Username:</strong> <span th:text="${acc.UserName}"></span></div>
-						<div><strong>Pass:</strong> <span th:text="${acc.Pass}"></span></div>
-						<div><strong>MaKH:</strong> <span th:text="${acc.KhachHang?.MaKH}"></span>
-						</div>
-					</td>
-					<td th:text="${acc.Nhom}"></td>
-					<td>
-						<div><strong>Status:</strong> <span th:text="${acc.Status}"></span></div>
-						<div><strong>2FA:</strong> <span th:text="${acc.TwoFactorEnabled}"></span></div>
-						<div><strong>Locked:</strong> <span th:text="${acc.LockoutEnabled}"></span></div>
-					</td>
-					<td>
-						<div><span th:text="${acc.Email}"></span></div>
-						<div><strong>Confirmed:</strong> <span th:text="${acc.EmailConfirmed}"></span></div>
-					</td>
-					<td>
-						<div><span th:text="${acc.PhoneNumber}"></span></div>
-						<div><strong>Confirmed:</strong> <span th:text="${acc.PhoneNumberConfirmed}"></span></div>
-					</td>
-					<td>
-						<div><strong>Stamp:</strong> <span th:text="${acc.SecurityStamp}"></span></div>
-						<div><strong>Failed:</strong> <span th:text="${acc.AccessFailedCount}"></span></div>
-					</td>
-					<td class="action-links">
-						<a th:href="@{/admin/acc/edit/{id}(id=${acc.id})}">✏️ Edit</a>
-						<a th:href="@{/admin/acc/delete/{id}(id=${acc.id})}"
-							onclick="return confirm('Are you sure you want to delete this Account?');">🗑️ Delete</a>
-					</td>
-				</tr>
-			</tbody>
-		</table>
+
+		<div class="table-responsive">
+			<table>
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th>User</th>
+						<th>Group</th>
+						<th>Status</th>
+						<th>Email</th>
+						<th>Phone</th>
+						<th>Security</th>
+						<th>Actions</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="acc : ${accs}" class="highlight">
+						<td th:text="${acc.id}"></td>
+						<td>
+							<div><strong>Username:</strong> <span th:text="${acc.UserName}"></span></div>
+							<div><strong>Pass:</strong> <span th:text="${acc.Pass}"></span></div>
+							<div><strong>MaKH:</strong> <span th:text="${acc.KhachHang?.MaKH}"></span>
+							</div>
+						</td>
+						<td th:text="${acc.Nhom}"></td>
+						<td>
+							<div><strong>Status:</strong> <span th:text="${acc.Status}"></span></div>
+							<div><strong>2FA:</strong> <span th:text="${acc.TwoFactorEnabled}"></span></div>
+							<div><strong>Locked:</strong> <span th:text="${acc.LockoutEnabled}"></span></div>
+						</td>
+						<td>
+							<div><span th:text="${acc.Email}"></span></div>
+							<div><strong>Confirmed:</strong> <span th:text="${acc.EmailConfirmed}"></span></div>
+						</td>
+						<td>
+							<div><span th:text="${acc.PhoneNumber}"></span></div>
+							<div><strong>Confirmed:</strong> <span th:text="${acc.PhoneNumberConfirmed}"></span></div>
+						</td>
+						<td>
+							<div><strong>Stamp:</strong> <span th:text="${acc.SecurityStamp}"></span></div>
+							<div><strong>Failed:</strong> <span th:text="${acc.AccessFailedCount}"></span></div>
+						</td>
+						<td class="action-links">
+							<a th:href="@{/admin/acc/edit/{id}(id=${acc.id})}">✏️ Edit</a>
+							<a th:href="@{/admin/acc/delete/{id}(id=${acc.id})}"
+								onclick="return confirm('Are you sure you want to delete this Account?');">🗑️
+								Delete</a>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+
 	</div>
 
 </div>
@@ -106,7 +112,8 @@
 			<input type="text" id="phoneNumberConfirmed" th:field="*{phoneNumberConfirmed}" />
 
 			<label for="phoneNumberConfirmed">Security Stamp:</label>
-			<input type="text" id="securityStamp" th:field="*{securityStamp}" />
+			<!-- <input type="text" id="securityStamp" th:field="*{securityStamp}" /> -->
+			<textarea id="securityStamp" th:field="*{securityStamp}" rows="2"></textarea>
 
 			<label for="khachHang">Khách Hàng:</label>
 			<select id="khachHang" th:field="*{KhachHang}">
