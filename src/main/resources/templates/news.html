@@ -1,38 +1,33 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-  <title th:text="#{${pageTitleKey}}">Tin tức</title>
-  <th:block th:replace="fragments/head :: head"></th:block>
-</head>
-<body>
-  <div th:replace="fragments/header :: header"></div>
-  <div th:replace="fragments/nav :: nav(currentPage='news')"></div>
-  <main class="main">
-    <section id="news" class="news section">
-      <div class="container section-title text-center" data-aos="fade-up">
-        <h2 th:text="#{news.title}">Tin tức mới nhất</h2>
-        <p th:text="#{news.subtitle}">Cập nhật các bài báo chính thống...</p>
-      </div>
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="row gy-4">
-          <div class="col-lg-4 col-md-6 d-flex align-items-stretch" th:each="news : ${newsList}">
-            <div class="icon-box shadow-sm p-4 text-center w-100">
-              <div class="icon mb-3">
-                <i class="bi bi-newspaper fs-1 text-primary"></i>
-              </div>
-              <h4 class="fw-bold" th:text="${news.title}">Tiêu đề</h4>
-              <small class="text-muted d-block mb-2" th:text="${news.date}">Ngày</small>
-              <p th:text="${news.summary}">Tóm tắt</p>
-              <a th:href="${news.url}" target="_blank" class="btn btn-primary">Đọc thêm</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <th:block th:replace="~{fragments/client-section :: client-section}"></th:block>
-  </main>
-  <div th:replace="fragments/footer :: footer"></div>
-  <div th:replace="fragments/script :: script"></div>
+<head>
+	<title th:text="#{${pageTitleKey}}">Tin tức</title>
+	<th:block th:replace="fragments/head :: head"></th:block>
+</head>
+
+<body>
+	<div th:replace="fragments/header :: header"></div>
+	<div th:replace="fragments/nav :: nav(currentPage='news')"></div>
+	<main class="main">
+		<section id="news" class="news section">
+			<h1>Tin tức</h1>
+			<div th:each="news : ${newsList}">
+				<h2 th:text="${news.title}">Title</h2>
+				<p><i th:text="${news.date}">Date</i></p>
+				<p><strong>Tóm tắt:</strong> <span th:text="${news.summary}"></span></p>
+				<p><strong>Nội dung:</strong></p>
+				<p th:text="${news.content}"></p>
+				<p th:if="${news.url != null}">
+					<a th:href="${news.url}" target="_blank">Xem chi tiết</a>
+				</p>
+				<hr />
+			</div>
+		</section>
+		<th:block th:replace="~{fragments/client-section :: client-section}"></th:block>
+	</main>
+	<div th:replace="fragments/footer :: footer"></div>
+	<div th:replace="fragments/script :: script"></div>
 </body>
+
 </html>

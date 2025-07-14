@@ -1,6 +1,5 @@
 package com.example.demo.controller.customer;
 
-import java.security.Principal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,7 +22,6 @@ import com.example.demo.services.business.login.CustomUserDetails;
 import com.example.demo.services.business.login.DMLoginService;
 
 import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpSession;
 
 @Controller
 @RequestMapping("/customer/habaict")

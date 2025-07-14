@@ -250,6 +250,18 @@
 										<p>Dropoff</p>
 									</a>
 								</li>
+								<li class="nav-item">
+									<a th:href="@{/admin/news}" class="nav-link">
+										<i class="far fa-circle nav-icon"></i>
+										<p>News</p>
+									</a>
+								</li>
+								<li class="nav-item">
+									<a th:href="@{/admin/recruitment}" class="nav-link">
+										<i class="far fa-circle nav-icon"></i>
+										<p>Recruitment</p>
+									</a>
+								</li>
 
 							</ul>
 						</li>
@@ -335,6 +347,28 @@
 						</div>
 						<div th:case="'roleForm'">
 							<div th:replace="~{admin/fragments/role_fragment :: roleForm(role=${role})}"></div>
+						</div>
+
+						<div th:case="'newsList'">
+							<div
+								th:replace="~{admin/fragments/news_fragment :: newsList(newsList=${newsList}, newsArticle=${newsArticle})}">
+							</div>
+						</div>
+
+						<div th:case="'newsForm'">
+							<div th:replace="~{admin/fragments/news_fragment :: newsForm(newsArticle=${newsArticle})}">
+							</div>
+						</div>
+
+						<div th:case="'recruitmentList'">
+							<div
+								th:replace="~{admin/fragments/recruitment_fragment :: recruitmentList(recruitments=${recruitments})}">
+							</div>
+						</div>
+						<div th:case="'recruitmentForm'">
+							<div
+								th:replace="~{admin/fragments/recruitment_fragment :: recruitmentForm(recruitment=${recruitment})}">
+							</div>
 						</div>
 
 						<div th:case="*">

@@ -11,9 +11,10 @@ import lombok.NoArgsConstructor;
 public class RecruitmentInfo {
 	private boolean active;
     private String titleKey;
-    private String descriptionKey;
+    private String description;
     private String noteKey;
-
+	private Integer id;
+	private String position;
     
 }
 

@@ -1,26 +1,15 @@
 [ {
   "active" : true,
   "titleKey" : "Developer",
-  "descriptionKey" : "Description for Developer",
-  "noteKey" : "Note for Developer"
+  "description" : null,
+  "noteKey" : "Note for Developer",
+  "id" : 1,
+  "position" : "Backend Developer"
 }, {
   "active" : true,
   "titleKey" : "Tester",
-  "descriptionKey" : "Description for Tester",
-  "noteKey" : "Note for Tester"
-}, {
-  "active" : false,
-  "titleKey" : "BA",
-  "descriptionKey" : "Description for BA",
-  "noteKey" : "Note for BA"
-}, {
-  "active" : false,
-  "titleKey" : "QA",
-  "descriptionKey" : "Description for QA",
-  "noteKey" : "Note for QA"
-}, {
-  "active" : false,
-  "titleKey" : "QC",
-  "descriptionKey" : "Description for QC",
-  "noteKey" : "Note for QC"
+  "description" : "Kiểm thử phần mềm frontend/backend",
+  "noteKey" : "Lưu ý về kỳ hạn ứng tuyển",
+  "id" : 2,
+  "position" : "QA Engineer"
 } ]

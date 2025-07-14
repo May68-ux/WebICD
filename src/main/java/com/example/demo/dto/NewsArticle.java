@@ -11,6 +11,7 @@ public class NewsArticle {
     private Long id;
     private String title;
     private String date;
-    private String summary;
+    private String summary;  // mô tả ngắn
+    private String content;  // thêm trường content nếu cần
     private String url;
 }

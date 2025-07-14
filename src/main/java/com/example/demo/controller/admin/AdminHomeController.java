@@ -3,12 +3,19 @@ package com.example.demo.controller.admin;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
+import com.example.demo.dto.NewsArticle;
+import com.example.demo.dto.RecruitmentInfo;
 import com.example.demo.model.DMHaBai;
 import com.example.demo.model.DMLogin;
 import com.example.demo.model.DMRoleAuthorization;
 import com.example.demo.model.DMRoles;
+import com.example.demo.services.application.NewsService;
+import com.example.demo.services.application.RecruitmentService;
 import com.example.demo.services.business.inforDropOff.DMHaBaiService;
 import com.example.demo.services.business.inforDropOff.DMKhachHangService;
 import com.example.demo.services.business.login.DMLoginService;
@@ -23,22 +30,23 @@ public class AdminHomeController {
 	private final DMKhachHangService khachHangService;
 	private final DMRoleAuthorizationService authorService;
 	private final DMHaBaiService haBaiService;
-
-
+	private final RecruitmentService recruitmentService;
+	private final NewsService newsService;
 
 	public AdminHomeController(DMLoginService loginService, DMRolesService rolesService,
-			DMKhachHangService khachHangService, DMRoleAuthorizationService authorService,
-			DMHaBaiService haBaiService) {
+			DMKhachHangService khachHangService, DMRoleAuthorizationService authorService, DMHaBaiService haBaiService,
+			RecruitmentService recruitmentService, NewsService newsService) {
 		this.loginService = loginService;
 		this.rolesService = rolesService;
 		this.khachHangService = khachHangService;
 		this.authorService = authorService;
 		this.haBaiService = haBaiService;
+		this.recruitmentService = recruitmentService;
+		this.newsService = newsService;
 	}
 
 	@GetMapping("/admin/home")
-	public String showAdminHome(Model model) {
-
+	public String showAdminHome( Model model) {
 		return "admin/index";
 	}
 
@@ -125,7 +133,7 @@ public class AdminHomeController {
 		model.addAttribute("pageName", "haBaiForm");
 		return "admin/index";
 	}
-	
+
 	@GetMapping("/admin/roles")
 	public String listRoles(Model model) {
 		model.addAttribute("roles", rolesService.findAll());
@@ -143,10 +151,87 @@ public class AdminHomeController {
 	@GetMapping("/admin/roles/edit/{id}")
 	public String editRoleForm(@PathVariable Integer id, Model model) {
 		DMRoles role = rolesService.findByID(id);
-		if (role == null) return "redirect:/admin/roles";
+		if (role == null)
+			return "redirect:/admin/roles";
 		model.addAttribute("role", role);
 		model.addAttribute("pageName", "roleForm");
 		return "admin/index";
+	}
+
+	// --- News ---
+	@GetMapping("/admin/news")
+	public String newsList(Model model) {
+	    model.addAttribute("pageName", "newsList");
+	    model.addAttribute("newsList", newsService.getAllNews());
+	    model.addAttribute("newsArticle", new NewsArticle()); // trống để thêm mới
+	    return "admin/index";
+	}
+
+	@GetMapping("/admin/news/edit/{id}")
+	public String newsEdit(@PathVariable int id, Model model) {
+	    NewsArticle newsArticle;
+	    if (id == 0) {
+	        newsArticle = new NewsArticle();
+	    } else {
+	        newsArticle = newsService.getNewsById((long) id);
+	        if (newsArticle == null) return "redirect:/admin/news";
+	    }
+	    model.addAttribute("pageName", "newsForm");
+	    model.addAttribute("newsArticle", newsArticle);
+	    return "admin/index";
+	}
+
+	@PostMapping("/admin/news/save")
+	public String newsSave(@ModelAttribute NewsArticle newsArticle) {
+	    newsService.saveNewsArticle(newsArticle);
+	    return "redirect:/admin/news";
+	}
+	
+	@GetMapping("/admin/news/delete/{id}")
+	public String deleteNews(@PathVariable Long id) {
+	    newsService.deleteNewsById(id);
+	    return "redirect:/admin/news";
+	}
+
+	
+
+
+	// --- Recruitment ---
+
+	@GetMapping("/admin/recruitment")
+	public String recruitmentList(Model model) {
+		model.addAttribute("pageName", "recruitmentList");
+		model.addAttribute("recruitments", recruitmentService.getRecruitments());
+		model.addAttribute("recruitment", new RecruitmentInfo()); // để form tạo mới có dữ liệu rỗng
+		return "admin/index";
+	}
+
+	@GetMapping("/admin/recruitment/edit/{id}")
+	public String recruitmentEdit(@PathVariable int id, Model model) {
+		RecruitmentInfo recruitment;
+		if (id == 0) {
+			recruitment = new RecruitmentInfo();
+		} else {
+			recruitment = recruitmentService.getRecruitmentById(id);
+			if (recruitment == null) {
+				return "redirect:/admin/recruitment";
+			}
+		}
+		model.addAttribute("pageName", "recruitmentForm");
+		model.addAttribute("recruitment", recruitment);
+		return "admin/index";
+	}
+
+	@PostMapping("/admin/recruitment/save")
+	public String recruitmentSave(@ModelAttribute RecruitmentInfo recruitmentInfo) {
+		recruitmentService.saveOrUpdateRecruitment(recruitmentInfo);
+		return "redirect:/admin/recruitment";
+	}
+	
+	@GetMapping("/admin/recruitment/delete/{id}")
+	public String deleteRecruitment(@PathVariable Integer id) {
+	    recruitmentService.deleteRecruitmentById(id);
+	    return "redirect:/admin/recruitment";
 	}
 
 

@@ -9,41 +9,78 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
-@Service("recruitmentService")
+@Service
 public class RecruitmentService {
 
     private final ObjectMapper objectMapper;
-
-    private final Path jsonFilePath;
+    private final Path recruitmentJsonPath;
 
     public RecruitmentService(ObjectMapper objectMapper) {
         this.objectMapper = objectMapper;
-        this.jsonFilePath = Paths.get(System.getProperty("user.dir"), "uploads", "recruitment.json");
+        this.recruitmentJsonPath = Paths.get(System.getProperty("user.dir"), "uploads", "recruitment.json");
     }
 
     public List<RecruitmentInfo> getRecruitments() {
         try {
-            File file = jsonFilePath.toFile();
+            File file = recruitmentJsonPath.toFile();
             if (!file.exists()) {
-                return List.of();
+                return new ArrayList<>();
             }
             return objectMapper.readValue(file, new TypeReference<List<RecruitmentInfo>>() {});
         } catch (IOException e) {
             e.printStackTrace();
-            return List.of();
+            return new ArrayList<>();
         }
     }
 
-    public boolean saveRecruitments(List<RecruitmentInfo> recruitments) {
+    public RecruitmentInfo getRecruitmentById(Integer id) {
+        return getRecruitments().stream()
+                .filter(r -> r.getId() != null && r.getId().equals(id))
+                .findFirst()
+                .orElse(new RecruitmentInfo());
+    }
+
+    public void saveOrUpdateRecruitment(RecruitmentInfo recruitment) {
+        List<RecruitmentInfo> recruitments = getRecruitments();
+
+        if (recruitment.getId() == null || recruitment.getId() == 0) {
+            Integer newId = recruitments.stream()
+                    .filter(r -> r.getId() != null)
+                    .mapToInt(RecruitmentInfo::getId)
+                    .max()
+                    .orElse(0) + 1;
+            recruitment.setId(newId);
+            recruitments.add(recruitment);
+        } else {
+            recruitments = recruitments.stream()
+                    .map(r -> r.getId().equals(recruitment.getId()) ? recruitment : r)
+                    .collect(Collectors.toList());
+        }
+
         try {
-            objectMapper.writerWithDefaultPrettyPrinter().writeValue(jsonFilePath.toFile(), recruitments);
-            return true;
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(recruitmentJsonPath.toFile(), recruitments);
         } catch (IOException e) {
             e.printStackTrace();
-            return false;
         }
     }
+    
+    public void deleteRecruitmentById(Integer id) {
+        List<RecruitmentInfo> recruitments = getRecruitments()
+            .stream()
+            .filter(r -> !r.getId().equals(id))
+            .collect(Collectors.toList());
+
+        try {
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(recruitmentJsonPath.toFile(), recruitments);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 }
+
 
