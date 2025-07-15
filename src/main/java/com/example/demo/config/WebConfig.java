@@ -7,6 +7,9 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import com.example.demo.utils.PageVisitInterceptor;
 
+
+
+//config count visiter
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
 

@@ -36,23 +36,40 @@
 
 <!-- Recruitment Form Fragment -->
 <div th:fragment="recruitmentForm (recruitment)">
+	<style>
+		.error {
+			color: red;
+			font-size: 0.9em;
+			margin-bottom: 5px;
+		}
+	</style>
+
 	<form th:action="@{/admin/recruitment/save}" th:object="${recruitment}" method="post">
 		<input type="hidden" th:field="*{id}" />
 
 		<label>Position:</label>
 		<input type="text" th:field="*{position}" required />
+		<div th:if="${#fields.hasErrors('position')}" th:errors="*{position}" class="error"></div>
+
 
 		<label>Active:</label>
 		<input type="checkbox" th:field="*{active}" />
 
+
 		<label>Title:</label>
 		<input type="text" th:field="*{titleKey}" required />
+		<div th:if="${#fields.hasErrors('titleKey')}" th:errors="*{titleKey}" class="error"></div>
+
 
 		<label>Description:</label>
 		<textarea th:field="*{description}" rows="5" required></textarea>
+		<div th:if="${#fields.hasErrors('description')}" th:errors="*{description}" class="error"></div>
+
 
 		<label>Note:</label>
 		<textarea th:field="*{noteKey}" rows="3"></textarea>
+		<div th:if="${#fields.hasErrors('noteKey')}" th:errors="*{noteKey}" class="error"></div>
+
 
 		<button type="submit">Save</button>
 	</form>

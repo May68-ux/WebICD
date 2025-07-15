@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -24,6 +25,8 @@ import com.example.demo.services.business.inforDropOff.DMKhachHangService;
 import com.example.demo.services.business.login.DMLoginService;
 import com.example.demo.services.business.login.DMRoleAuthorizationService;
 import com.example.demo.services.business.login.DMRolesService;
+
+import jakarta.validation.Valid;
 
 @Controller
 public class AdminHomeController {
@@ -240,8 +243,21 @@ public class AdminHomeController {
 		return "admin/index";
 	}
 
+//	@PostMapping("/admin/news/save")
+//	public String newsSave(@ModelAttribute NewsArticle newsArticle) {
+//		newsService.saveNewsArticle(newsArticle);
+//		return "redirect:/admin/news";
+//	}
+
 	@PostMapping("/admin/news/save")
-	public String newsSave(@ModelAttribute NewsArticle newsArticle) {
+	public String newsSave(@Valid @ModelAttribute("newsArticle") NewsArticle newsArticle, BindingResult bindingResult,
+			Model model) {
+		if (bindingResult.hasErrors()) {
+			model.addAttribute("pageName", "newsForm");
+			model.addAttribute("newsArticle", newsArticle);
+			return "admin/index"; // trả về trang form để hiển thị lỗi
+		}
+
 		newsService.saveNewsArticle(newsArticle);
 		return "redirect:/admin/news";
 	}
@@ -278,8 +294,19 @@ public class AdminHomeController {
 		return "admin/index";
 	}
 
+//	@PostMapping("/admin/recruitment/save")
+//	public String recruitmentSave(@ModelAttribute RecruitmentInfo recruitmentInfo) {
+//		recruitmentService.saveOrUpdateRecruitment(recruitmentInfo);
+//		return "redirect:/admin/recruitment";
+//	}
+
 	@PostMapping("/admin/recruitment/save")
-	public String recruitmentSave(@ModelAttribute RecruitmentInfo recruitmentInfo) {
+	public String recruitmentSave(@Valid @ModelAttribute("recruitment") RecruitmentInfo recruitmentInfo,
+			BindingResult bindingResult, Model model) {
+		if (bindingResult.hasErrors()) {
+			model.addAttribute("pageName", "recruitmentForm");
+			return "admin/index";
+		}
 		recruitmentService.saveOrUpdateRecruitment(recruitmentInfo);
 		return "redirect:/admin/recruitment";
 	}
