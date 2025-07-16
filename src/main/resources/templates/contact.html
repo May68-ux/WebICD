@@ -3,7 +3,7 @@
 
 <head>
 	<title th:text="#{contact.title}">Trang mặc định</title>
-	<div th:replace="fragments/head :: head"></div>
+	<th:block th:replace="fragments/head :: head"></th:block>
 </head>
 
 <body>
@@ -11,10 +11,8 @@
 	<div th:replace="fragments/header :: header"></div>
 	<div th:replace="fragments/nav :: nav(currentPage='contact')"></div>
 	<!-- Toast container -->
-	<div aria-live="polite" aria-atomic="true" class="position-relative">
-		<div id="toast-container" class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1080;">
-			<!-- Toast sẽ được tạo động -->
-		</div>
+	<div id="toast-container" class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1080;">
+		<!-- Toast sẽ được tạo động -->
 	</div>
 	<div th:replace="~{chatbot/chatbot :: chatbot}"></div>
 

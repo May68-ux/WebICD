@@ -19,10 +19,10 @@
 
 
 	<!-- Toast container -->
-		<div id="toast-container" class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 11000;">
-			<!-- Toast sẽ được tạo động -->
-		</div>
-		
+	<div id="toast-container" class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 11000;">
+		<!-- Toast sẽ được tạo động -->
+	</div>
+
 	<main class="main">
 
 		<div th:replace="~{chatbot/chatbot :: chatbot}"></div>
@@ -37,8 +37,7 @@
 					<!-- Nội dung bên trái -->
 					<div class="col-lg-6">
 						<div class="hero-content" data-aos="fade-up" data-aos-delay="200">
-							<h2 th:text="#{hero.title}">Giải pháp Logistics & Quản lý Cảng hiện
-								đại</h2>
+							<h2 th:text="#{hero.title}">Hệ thống bãi container hiện đại</h2>
 							<p th:text="#{hero.description}">
 								Chúng tôi cung cấp các dịch vụ quản lý container, kho bãi và vận tải tối ưu tại ICD Tây
 								Nam.
@@ -196,10 +195,12 @@
 							</div>
 
 							<div class="d-flex align-items-start mt-3 gap-3">
-								<img id="about-image-1" th:src="@{/user/assets/img/about_depot.png}" alt="Depot Bình Dương"
-									class="rounded-4 shadow" style="width: 400px; height: 240px; object-fit: cover;" />
-								<img id="about-image-2" th:src="@{/user/assets/img/about_depot2.png}" alt="Depot Bình Dương"
-									class="rounded-4 shadow" style="width: 400px; height: 240px; object-fit: cover;" />
+								<img id="about-image-1" th:src="@{/user/assets/img/about_depot.png}"
+									alt="Depot Bình Dương" class="rounded-4 shadow"
+									style="width: 400px; height: 240px; object-fit: cover;" />
+								<img id="about-image-2" th:src="@{/user/assets/img/about_depot2.png}"
+									alt="Depot Bình Dương" class="rounded-4 shadow"
+									style="width: 400px; height: 240px; object-fit: cover;" />
 							</div>
 
 						</div>

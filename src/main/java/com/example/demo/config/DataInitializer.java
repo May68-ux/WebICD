@@ -14,21 +14,32 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+/**
+ * Khởi tạo dữ liệu mặc định cho hệ thống khi ứng dụng Spring Boot khởi chạy.
+ */
+
 @Configuration
 public class DataInitializer {
-	
+
 	private final DMKhachHangService khachHangService;
 
 	public DataInitializer(DMKhachHangService khachHangService) {
 		this.khachHangService = khachHangService;
 	}
 
+	/**
+	 * Tạo danh sách các quyền (roles) hệ thống nếu chưa có.
+	 *
+	 * @param roleDao DAO tương tác bảng roles
+	 * @return CommandLineRunner thực thi sau khi Spring Boot khởi động
+	 */
 	@Bean
 	@Order(1)
-	public CommandLineRunner initSystemRoles(DMRolesDAO roleDao) {
+	CommandLineRunner initSystemRoles(DMRolesDAO roleDao) {
 		return args -> {
 			for (RoleEnum roleEnum : RoleEnum.values()) {
 				if (!roleDao.existsById(roleEnum.getId())) {
+					@SuppressWarnings("PMD.AvoidInstantiatingObjectsInLoops")
 					DMRoles role = new DMRoles();
 					role.setId(roleEnum.getId());
 					role.setRoleName(roleEnum.getName());
@@ -39,9 +50,16 @@ public class DataInitializer {
 		};
 	}
 
+	/**
+	 * Tạo tài khoản admin mặc định nếu chưa tồn tại.
+	 *
+	 * @param dao             DAO tương tác bảng login
+	 * @param passwordEncoder Bean mã hóa mật khẩu
+	 * @return CommandLineRunner thực thi sau khi Spring Boot khởi động
+	 */
 	@Bean
 	@Order(2)
-	public CommandLineRunner initAdminUser(DMLoginDAO dao, PasswordEncoder passwordEncoder) {
+	CommandLineRunner initAdminUser(DMLoginDAO dao, PasswordEncoder passwordEncoder) {
 		return args -> {
 			String adminId = "admin123";
 			if (!dao.existsById(adminId)) {
@@ -53,17 +71,17 @@ public class DataInitializer {
 				admin.setEmail("admin@example.com");
 				admin.setStatus(true);
 
-				// Trường mặc định cần có để tránh lỗi
+				// Trường mặc định
 				admin.setTwoFactorEnabled(false);
 				admin.setLockoutEnabled(false);
 				admin.setAccessFailedCount(0);
-				
-				DMKhachHang newKH = khachHangService.findByID("3702670794") ;
+
+				DMKhachHang newKH = khachHangService.findByID("3702670794");
 				admin.setKhachHang(newKH);
 
-				// Các trường nullable (có thể để trống hoặc gán giá trị mặc định)
+				// Trường nullable / optional
 				admin.setEmailConfirmed("false");
-				admin.setSecurityStamp("init"); // có thể random UUID nếu muốn
+				admin.setSecurityStamp("init");
 				admin.setPhoneNumber("0926265490");
 				admin.setPhoneNumberConfirmed("false");
 

@@ -23,6 +23,9 @@ import com.example.demo.services.business.login.CustomUserDetailsService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+/**
+ * Cấu hình bảo mật (Spring Security) cho toàn bộ ứng dụng.
+ */
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
@@ -37,24 +40,27 @@ public class SecurityConfig {
 		this.successHandler = successHandler;
 	}
 
+	/**
+	 * Cấu hình luồng bảo mật chính của ứng dụng.
+	 *
+	 * @param http HttpSecurity
+	 * @return SecurityFilterChain
+	 * @throws Exception nếu cấu hình sai
+	 */
 	@Bean
-	public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+	SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 		http.cors(cors -> cors.disable()).csrf(csrf -> csrf.disable());
 
 		http.authorizeHttpRequests(auth -> auth
 				.requestMatchers("/css/**", "/js/**", "/images/**", "/webjars/**", "/favicon.ico", "/admin/assets/**",
 						"/user/assets/**")
-				.permitAll()
-				// Cho phép ADMIN và ADMIN_LIMITEDs truy cập recruitment và news
-				.requestMatchers("/admin/recruitment/**", "/admin/news/**", "/admin/home")
+				.permitAll().requestMatchers("/admin/recruitment/**", "/admin/news/**", "/admin/home")
 				.hasAnyRole("ADMIN", "ADMIN_LIMITED").requestMatchers("/admin/**").hasRole("ADMIN")
 				.requestMatchers("/customer/**").authenticated()
 
 				.anyRequest().permitAll());
 
-		http.formLogin(form -> form.loginPage("/login").successHandler(successHandler) // dùng successHandler thay vì
-																						// defaultSuccessUrl
-				.permitAll());
+		http.formLogin(form -> form.loginPage("/login").successHandler(successHandler).permitAll());
 
 		http.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/login?logout").permitAll());
 
@@ -63,8 +69,13 @@ public class SecurityConfig {
 		return http.build();
 	}
 
+	/**
+	 * Bean cho SecurityContext lưu vào session, với logic clear context nếu null.
+	 *
+	 * @return SecurityContextRepository
+	 */
 	@Bean
-	public SecurityContextRepository securityContextRepository() {
+	SecurityContextRepository securityContextRepository() {
 		return new HttpSessionSecurityContextRepository() {
 			@Override
 			public void saveContext(SecurityContext context, HttpServletRequest request, HttpServletResponse response) {
@@ -76,13 +87,25 @@ public class SecurityConfig {
 		};
 	}
 
+	/**
+	 * Mã hóa mật khẩu bằng BCrypt với strength = 10.
+	 *
+	 * @return PasswordEncoder
+	 */
 	@Bean
-	public PasswordEncoder passwordEncoder() {
+	PasswordEncoder passwordEncoder() {
 		return new BCryptPasswordEncoder(10);
 	}
 
+	/**
+	 * Lấy AuthenticationManager từ cấu hình Spring.
+	 *
+	 * @param config AuthenticationConfiguration
+	 * @return AuthenticationManager
+	 * @throws Exception nếu lỗi cấu hình
+	 */
 	@Bean
-	public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
+	AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
 		return config.getAuthenticationManager();
 	}
 }

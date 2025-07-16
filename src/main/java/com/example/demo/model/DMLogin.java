@@ -57,10 +57,9 @@ public class DMLogin {
     @Column(name = "\"AccessFailedCount\"")
     private Integer accessFailedCount;
 
-//    @JsonIgnore
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "\"MaKH\"", referencedColumnName = "\"MaKH\"")
-    private DMKhachHang KhachHang;
+    private DMKhachHang khachHang;
 
 
     @Column(name = "\"Status\"")
@@ -69,7 +68,6 @@ public class DMLogin {
     @Column(name = "\"Nhom\"")
     private Integer nhom; // → mã nhóm (có thể dùng làm role)
     
-//    @JsonIgnore
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "\"Nhom\"", referencedColumnName = "\"id\"", insertable = false, updatable = false)
     private DMRoles role;

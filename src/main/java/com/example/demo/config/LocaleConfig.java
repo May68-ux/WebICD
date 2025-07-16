@@ -12,36 +12,57 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import java.util.Locale;
 
+/**
+ * Cấu hình đa ngôn ngữ (i18n) cho ứng dụng Spring Boot. Thiết lập mặc định là
+ * tiếng Việt, hỗ trợ thay đổi qua query string.
+ */
 @Configuration
 public class LocaleConfig implements WebMvcConfigurer {
 
-    @SuppressWarnings("deprecation")
+	/**
+	 * Cấu hình bean để xác định locale mặc định.
+	 *
+	 * @return SessionLocaleResolver với ngôn ngữ mặc định là "vi"
+	 */
 	@Bean
-    public LocaleResolver localeResolver() {
-        SessionLocaleResolver slr = new SessionLocaleResolver();
-        slr.setDefaultLocale(new Locale("vi"));  // mặc định là tiếng Việt
-        return slr;
-    }
+	LocaleResolver localeResolver() {
+		SessionLocaleResolver slr = new SessionLocaleResolver();
+		slr.setDefaultLocale(new Locale("vi")); // mặc định là tiếng Việt
+		return slr;
+	}
 
-    @Bean
-    public LocaleChangeInterceptor localeChangeInterceptor() {
-        LocaleChangeInterceptor lci = new LocaleChangeInterceptor();
-        lci.setParamName("lang");  // đổi ngôn ngữ bằng ?lang=vi
-        return lci;
-    }
+	/**
+	 * Interceptor để thay đổi ngôn ngữ theo tham số trên URL (?lang=vi).
+	 *
+	 * @return LocaleChangeInterceptor
+	 */
+	@Bean
+	LocaleChangeInterceptor localeChangeInterceptor() {
+		LocaleChangeInterceptor lci = new LocaleChangeInterceptor();
+		lci.setParamName("lang"); // đổi ngôn ngữ bằng ?lang=vi
+		return lci;
+	}
 
-    @Override
-    public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(localeChangeInterceptor());
-    }
+	/**
+	 * Đăng ký interceptor xử lý đổi ngôn ngữ vào chuỗi Interceptor.
+	 *
+	 * @param registry InterceptorRegistry
+	 */
+	@Override
+	public void addInterceptors(InterceptorRegistry registry) {
+		registry.addInterceptor(localeChangeInterceptor());
+	}
 
-    @Bean
-    public MessageSource messageSource() {
-        ReloadableResourceBundleMessageSource messageSource 
-            = new ReloadableResourceBundleMessageSource();
-        messageSource.setBasename("classpath:messages");
-        messageSource.setDefaultEncoding("UTF-8");
-        return messageSource;
-    }
+	/**
+	 * Cấu hình message source đọc file messages.properties trong classpath.
+	 *
+	 * @return ReloadableResourceBundleMessageSource
+	 */
+	@Bean
+	MessageSource messageSource() {
+		ReloadableResourceBundleMessageSource messageSource = new ReloadableResourceBundleMessageSource();
+		messageSource.setBasename("classpath:messages");
+		messageSource.setDefaultEncoding("UTF-8");
+		return messageSource;
+	}
 }
-
