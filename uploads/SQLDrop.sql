@@ -55,3 +55,9 @@ Latitude:10.7500 (10° 45′ 0.00″ N)
 Longitude:106.6667 (106° 40′ 0.02″ E)
 
 ip mạng máy nội bộ đang sử dụng : 192.168.50.18
+
+
+google captcha
+
+site key: 6LdJzIQrAAAAABuzYZ3VkjbwZGLA0xqoQ--_ZlxA
+secret key: 6LdJzIQrAAAAAB6-drHaH1k7USqc-u0-y85iI56H

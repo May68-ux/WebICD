@@ -51,11 +51,7 @@ public class ContactController {
 			return "ERROR"; // hoặc chi tiết lỗi
 		}
 		try {
-			emailService.sendContactEmail(
-					form.getEmail(), 
-					form.getName(), 
-					form.getSubject(), 
-					form.getMessage());
+			emailService.sendContactEmail(form.getEmail(), form.getName(), form.getSubject(), form.getMessage());
 			return "OK";
 		} catch (Exception e) {
 			return "FAILED";
