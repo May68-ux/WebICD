@@ -1985,20 +1985,45 @@ iframe {
 
 
 .service-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
 }
+
 .service-card {
-  flex: 1 1 calc(33.333% - 20px);
+	flex: 1 1 calc(33.333% - 20px);
 }
+
 @media (max-width: 992px) {
-  .service-card {
-    flex: 1 1 calc(50% - 20px);
-  }
+	.service-card {
+		flex: 1 1 calc(50% - 20px);
+	}
 }
+
 @media (max-width: 576px) {
-  .service-card {
-    flex: 1 1 100%;
-  }
+	.service-card {
+		flex: 1 1 100%;
+	}
+}
+
+
+.toast {
+	position: fixed;
+	bottom: 20px;
+	right: 20px;
+	background-color: #333;
+	color: white;
+	padding: 10px 20px;
+	border-radius: 5px;
+	display: none;
+	/* Mặc định là ẩn */
+	z-index: 9999;
+}
+
+.toast.success {
+	background-color: green;
+}
+
+.toast.error {
+	background-color: red;
 }

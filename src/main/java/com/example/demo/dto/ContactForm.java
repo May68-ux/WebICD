@@ -27,4 +27,7 @@ public class ContactForm {
 	@Size(max = 500)
 	private String message;
 
+//	@NotBlank(message = "reCAPTCHA response is required")
+//	private String captchaResponse;
+
 }

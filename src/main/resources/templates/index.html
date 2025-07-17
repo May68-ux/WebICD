@@ -18,9 +18,11 @@
 <body class="index-page">
 
 
-	<!-- Toast container -->
-	<div id="toast-container" class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 11000;">
-		<!-- Toast sẽ được tạo động -->
+	<!-- Toast Notification -->
+	<div id="toast" class="toast">
+		<div class="toast-body">
+			<span id="toast-message"></span>
+		</div>
 	</div>
 
 	<main class="main">
@@ -413,7 +415,7 @@
 							<h3 th:text="#{contact.getintouch.title}">Get In Touch</h3>
 							<p th:text="#{contact.getintouch.description}">Description</p>
 
-							<form th:action="@{/contact}" method="post" th:object="${contactForm}"
+							<form id="contactForm" th:action="@{/contact}" method="post" th:object="${contactForm}"
 								class="php-email-form" data-aos="fade-up" data-aos-delay="200">
 								<div class="row gy-3">
 									<div class="col-12">
@@ -441,6 +443,9 @@
 											th:errors="*{message}"></div>
 									</div>
 
+									<!-- Thêm reCAPTCHA -->
+									<div class="g-recaptcha" data-sitekey="6LdJzIQrAAAAABuzYZ3VkjbwZGLA0xqoQ--_ZlxA">
+									</div>
 									<div class="loading" style="display:none;">Loading...</div>
 									<div class="error-message alert alert-danger" style="display:none;"></div>
 									<div class="sent-message alert alert-success" style="display:none;">Your message has
@@ -510,34 +515,7 @@
 
 
 	<div th:replace="fragments/script :: script"></div>
-	<script>
-		function showToast(message, type = 'success') {
-			const toastContainer = document.getElementById('toast-container');
 
-			const toastEl = document.createElement('div');
-			toastEl.className = `toast align-items-center text-bg-${type} border-0`;
-			toastEl.setAttribute('role', 'alert');
-			toastEl.setAttribute('aria-live', 'assertive');
-			toastEl.setAttribute('aria-atomic', 'true');
-
-			toastEl.innerHTML = `
-			    <div class="d-flex">
-			      <div class="toast-body">${message}</div>
-			      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-			    </div>
-			  `;
-
-			toastContainer.appendChild(toastEl);
-
-			const toast = new bootstrap.Toast(toastEl, {delay: 3000});
-			toast.show();
-
-			toastEl.addEventListener('hidden.bs.toast', () => {
-				toastEl.remove();
-			});
-		}
-
-	</script>
 
 </body>
 
