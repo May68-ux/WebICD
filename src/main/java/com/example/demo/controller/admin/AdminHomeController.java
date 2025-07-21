@@ -61,6 +61,7 @@ public class AdminHomeController {
 		return "login"; // login.html trong thư mục templates
 	}
 
+	// --- Accounts ---
 	@GetMapping("/admin/acc")
 	public String listAcc(Model model) {
 		model.addAttribute("accs", loginService.findAll());
@@ -76,24 +77,23 @@ public class AdminHomeController {
 		model.addAttribute("pageName", "accountForm");
 		return "admin/index";
 	}
-	
+
 	@PostMapping("/admin/acc/save")
-	public String saveAccount(@Valid @ModelAttribute("account") DMLogin account,
-	                          BindingResult bindingResult,
-	                          Model model) {
+	public String saveAccount(@Valid @ModelAttribute("account") DMLogin account, BindingResult bindingResult,
+			Model model) {
 
-	    if (bindingResult.hasErrors()) {
-	        model.addAttribute("roles", rolesService.findAll());
-	        model.addAttribute("khachHangs", khachHangService.findAll());
-	        return "/admin/acc"; // Tên view form của bạn
-	    }
+		if (bindingResult.hasErrors()) {
+			model.addAttribute("roles", rolesService.findAll());
+			model.addAttribute("khachHangs", khachHangService.findAll());
+			return "/admin/acc"; // Tên view form của bạn
+		}
 
-	    // Xử lý save hoặc update
-	    loginService.save(account);
+		// Xử lý save hoặc update
+		loginService.save(account);
 
-	    return "redirect:/admin/acc";
+		return "redirect:/admin/acc";
 	}
-	
+
 	@GetMapping("/admin/acc/delete/{id}")
 	public String deleteAccount(@PathVariable String id) {
 		DMLogin account = loginService.findByID(id);
@@ -102,7 +102,6 @@ public class AdminHomeController {
 		}
 		return "redirect:/admin/acc";
 	}
-
 
 	@GetMapping("/admin/acc/edit/{id}")
 	public String editForm(@PathVariable String id, Model model) {
@@ -116,6 +115,7 @@ public class AdminHomeController {
 		return "admin/index";
 	}
 
+	// --- Author ---
 	@GetMapping("/admin/author")
 	public String listAuthors(Model model) {
 		model.addAttribute("authors", authorService.findAll());
@@ -161,6 +161,7 @@ public class AdminHomeController {
 		return "redirect:/admin/author";
 	}
 
+	// --- Dropoff ---
 	@GetMapping("/admin/dropoff")
 	public String listHaBai(Model model) {
 		model.addAttribute("haBais", haBaiService.findAll());
@@ -186,6 +187,7 @@ public class AdminHomeController {
 		return "admin/index";
 	}
 
+	// --- Roles ---
 	@GetMapping("/admin/roles")
 	public String listRoles(Model model) {
 		model.addAttribute("roles", rolesService.findAll());
@@ -270,12 +272,6 @@ public class AdminHomeController {
 		return "admin/index";
 	}
 
-//	@PostMapping("/admin/news/save")
-//	public String newsSave(@ModelAttribute NewsArticle newsArticle) {
-//		newsService.saveNewsArticle(newsArticle);
-//		return "redirect:/admin/news";
-//	}
-
 	@PostMapping("/admin/news/save")
 	public String newsSave(@Valid @ModelAttribute("newsArticle") NewsArticle newsArticle, BindingResult bindingResult,
 			Model model) {
@@ -320,12 +316,6 @@ public class AdminHomeController {
 		model.addAttribute("recruitment", recruitment);
 		return "admin/index";
 	}
-
-//	@PostMapping("/admin/recruitment/save")
-//	public String recruitmentSave(@ModelAttribute RecruitmentInfo recruitmentInfo) {
-//		recruitmentService.saveOrUpdateRecruitment(recruitmentInfo);
-//		return "redirect:/admin/recruitment";
-//	}
 
 	@PostMapping("/admin/recruitment/save")
 	public String recruitmentSave(@Valid @ModelAttribute("recruitment") RecruitmentInfo recruitmentInfo,
