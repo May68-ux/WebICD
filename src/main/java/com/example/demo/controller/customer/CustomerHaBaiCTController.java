@@ -9,19 +9,19 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import com.example.demo.model.*;
 import com.example.demo.model.id.HaBaiCT_Key;
-import com.example.demo.services.business.dropOffRegistration.DMCangService;
-import com.example.demo.services.business.dropOffRegistration.DMHangTauService;
-import com.example.demo.services.business.dropOffRegistration.DMLoaiContService;
-import com.example.demo.services.business.dropOffRegistration.DMTauService;
+import com.example.demo.services.business.dropOffRegistration.*;
 import com.example.demo.services.business.inforDropOff.*;
 import com.example.demo.services.business.login.CustomUserDetails;
 import com.example.demo.services.business.login.DMLoginService;
+import com.example.demo.validation.HaBaiCTValidator;
 
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
 
 @Controller
 @RequestMapping("/customer/habaict")
@@ -35,11 +35,12 @@ public class CustomerHaBaiCTController {
 	private final DMHangTauService hangTauService;
 	private final DMTauService tauService;
 	private final DMCangService cangService;
+	private final HaBaiCTValidator haBaiCTValidator;
 
 	public CustomerHaBaiCTController(HaBaiCTService haBaiCTService, DMHaBaiService haBaiService,
 			DMLoginService loginService, DMKhachHangService khachHangService, DMLoaiContService loaiContService,
-			DMHangTauService hangTauService, DMTauService tauService, DMCangService cangService) {
-		super();
+			DMHangTauService hangTauService, DMTauService tauService, DMCangService cangService,
+			HaBaiCTValidator haBaiCTValidator) {
 		this.haBaiCTService = haBaiCTService;
 		this.haBaiService = haBaiService;
 		this.loginService = loginService;
@@ -48,6 +49,7 @@ public class CustomerHaBaiCTController {
 		this.hangTauService = hangTauService;
 		this.tauService = tauService;
 		this.cangService = cangService;
+		this.haBaiCTValidator = haBaiCTValidator;
 	}
 
 	@GetMapping
@@ -56,20 +58,16 @@ public class CustomerHaBaiCTController {
 		if (!(auth.getPrincipal() instanceof CustomUserDetails cud)) {
 			return "redirect:/login";
 		}
+
 		if (cud.getUser() == null || cud.getUser().getKhachHang() == null) {
-		    // Có thể redirect đến trang lỗi hoặc báo lỗi
-		    throw new IllegalStateException("Người dùng chưa đăng nhập hoặc không có Khách hàng liên kết");
-		    
-		    
+			throw new IllegalStateException("Người dùng chưa đăng nhập hoặc không có Khách hàng liên kết");
 		}
+
 		String maKH = cud.getUser().getKhachHang().getMaKH();
 		List<HaBaiCT> all = haBaiCTService.findByKhachHangMaKH(maKH);
-
-		if (all == null) {
+		if (all == null)
 			all = new ArrayList<>();
-		}
 
-		// Loại bỏ phần tử null
 		List<HaBaiCT> filteredList = all.stream().filter(Objects::nonNull).toList();
 
 		List<HaBaiCT> daHaBai = filteredList.stream().filter(item -> Boolean.TRUE.equals(item.getDaGetin())).toList();
@@ -86,66 +84,39 @@ public class CustomerHaBaiCTController {
 	@GetMapping("/create")
 	public String showCreateForm(Model model) {
 		model.addAttribute("haBaiCT", new HaBaiCT());
-
-		model.addAttribute("loaiContList", loaiContService.findAll());
-		model.addAttribute("hangTauList", hangTauService.findAll());
-		model.addAttribute("tauList", tauService.findAll());
-		model.addAttribute("cangList", cangService.findAll());
-
+		addCommonAttributes(model);
 		return "customer/habaict/form";
 	}
 
-//	@PostMapping("/save")
-//	public String save(@ModelAttribute HaBaiCT haBaiCT, HttpServletRequest request) {
-//		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-//		if (!(authentication.getPrincipal() instanceof CustomUserDetails cud)) {
-//			throw new IllegalStateException("Không xác định được người dùng đăng nhập.");
-//		}
-//
-//		DMLogin currentUser = loginService.findByID(cud.getUsername());
-//
-//		// 1. Kiểm tra hoặc tạo mới HaBai
-//		DMHaBai haBai;
-//		if (haBaiCT.getId() != null && haBaiService.existsById(haBaiCT.getId())) {
-//			haBai = haBaiService.findByID(haBaiCT.getId());
-//		} else {
-//			haBai = new DMHaBai();
-//			haBai.setNgayHT(LocalDateTime.now());
-//			haBai.setIPClient(getClientIp(request));
-//			haBai.setDmLogin(currentUser);
-//
-//			if (currentUser.getKhachHang() != null) {
-//				var kh = khachHangService.findByID(currentUser.getKhachHang().getMaKH());
-//				haBai.setKhachHang(kh);
-//				haBai.setTenKH(kh.getTenCT());
-//				haBai.setTrangThai(true); // tránh null
-//				String newId = generateNextId(kh.getMaKH(), haBai.getNgayHT());
-//				haBai.setId(newId);
-//				haBaiService.create(haBai);
-//			} else {
-//				throw new IllegalArgumentException("Tài khoản chưa liên kết với khách hàng.");
-//			}
-//		}
-//
-//		// 2. Gán lại id và các trường cần thiết
-//		haBaiCT.setId(haBai.getId());
-////		haBaiCT.setNgayHa(LocalDateTime.now());
-////		haBaiCT.setIdNhap(currentUser.getUserName());
-////		haBaiCT.setDaGetin(false);
-//
-//		// 3. Lưu HaBaiCT
-//		HaBaiCT_Key key = new HaBaiCT_Key(haBaiCT.getId(), haBaiCT.getSoCont());
-//		if (haBaiCTService.existsById(key)) {
-//			haBaiCTService.update(haBaiCT);
-//		} else {
-//			haBaiCTService.create(haBaiCT);
-//		}
-//
-//		return "redirect:/customer/habaict";
-//	}
-
 	@PostMapping("/save")
-	public String save(@ModelAttribute HaBaiCT haBaiCT, HttpServletRequest request) {
+	public String save(@Valid @ModelAttribute("haBaiCT") HaBaiCT haBaiCT, BindingResult result, Model model,
+			HttpServletRequest request) {
+		// Tính MGW tự động nếu người dùng không nhập hoặc nhập sai
+		if (haBaiCT.getTare() != null && haBaiCT.getVGM() != null) {
+			haBaiCT.setMGW(haBaiCT.getTare() + haBaiCT.getVGM());
+		}
+
+		// Gọi validator custom trước khi check lỗi
+		haBaiCTValidator.validate(haBaiCT, result);
+		if (result.hasErrors()) {
+			// Trả lại form với dữ liệu + lỗi
+			model.addAttribute("haBaiCT", haBaiCT);
+			addCommonAttributes(model);
+			return "customer/habaict/form";
+		}
+
+		// Phòng trường hợp người dùng cố bypass
+		if (haBaiCT.getHangTau() == null || haBaiCT.getHangTau().getMaHT() == null) {
+			result.rejectValue("hangTau", "error.haBaiCT", "Vui lòng chọn hãng tàu.");
+			model.addAttribute("haBaiCT", haBaiCT);
+			addCommonAttributes(model);
+			return "customer/habaict/form";
+		}
+
+		// Fix binding thủ công các dropdown
+		haBaiCT.setHangTau(hangTauService.findByID(haBaiCT.getHangTau().getMaHT()));
+		// TODO: Tương tự fix binding các trường khác nếu cần
+
 		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 		if (!(authentication.getPrincipal() instanceof CustomUserDetails cud)) {
 			throw new IllegalStateException("Không xác định được người dùng đăng nhập.");
@@ -167,7 +138,7 @@ public class CustomerHaBaiCTController {
 				var kh = khachHangService.findByID(currentUser.getKhachHang().getMaKH());
 				haBai.setKhachHang(kh);
 				haBai.setTenKH(kh.getTenCT());
-				haBai.setTrangThai(true); // tránh null
+				haBai.setTrangThai(true);
 				String newId = generateNextId(kh.getMaKH(), haBai.getNgayHT());
 				haBai.setId(newId);
 				haBaiService.create(haBai);
@@ -176,13 +147,11 @@ public class CustomerHaBaiCTController {
 			}
 		}
 
-		// 2. Gán lại id HaBai cho HaBaiCT
+		// Gán lại ID cho HaBaiCT
 		haBaiCT.setId(haBai.getId());
 
-		// 3. Xác định khóa chính HaBaiCT
+		// Kiểm tra tồn tại để cập nhật hoặc tạo mới
 		HaBaiCT_Key key = new HaBaiCT_Key(haBaiCT.getId(), haBaiCT.getSoCont());
-
-		// 4. Kiểm tra tồn tại để quyết định update hay create
 		if (haBaiCTService.existsById(key)) {
 			haBaiCTService.update(haBaiCT);
 		} else {
@@ -196,20 +165,13 @@ public class CustomerHaBaiCTController {
 	public String edit(@PathVariable String id, @PathVariable String soCont, Model model) {
 		HaBaiCT_Key key = new HaBaiCT_Key(id, soCont);
 		HaBaiCT item = haBaiCTService.findByID(key);
-
-		if (item == null) {
+		if (item == null)
 			return "redirect:/customer/habaict?error=notfound";
-		}
-		if (Boolean.TRUE.equals(item.getDaGetin())) {
+		if (Boolean.TRUE.equals(item.getDaGetin()))
 			return "redirect:/customer/habaict?error=locked";
-		}
 
 		model.addAttribute("haBaiCT", item);
-		model.addAttribute("loaiContList", loaiContService.findAll());
-		model.addAttribute("hangTauList", hangTauService.findAll());
-		model.addAttribute("tauList", tauService.findAll());
-		model.addAttribute("cangList", cangService.findAll());
-
+		addCommonAttributes(model);
 		return "customer/habaict/form";
 	}
 
@@ -217,12 +179,10 @@ public class CustomerHaBaiCTController {
 	public String delete(@PathVariable String id, @PathVariable String soCont) {
 		HaBaiCT_Key key = new HaBaiCT_Key(id, soCont);
 		HaBaiCT item = haBaiCTService.findByID(key);
-		if (item == null) {
+		if (item == null)
 			return "redirect:/customer/habaict?error=notfound";
-		}
-		if (Boolean.TRUE.equals(item.getDaGetin())) {
+		if (Boolean.TRUE.equals(item.getDaGetin()))
 			return "redirect:/customer/habaict?error=locked";
-		}
 
 		haBaiCTService.delete(item);
 		return "redirect:/customer/habaict";
@@ -234,16 +194,12 @@ public class CustomerHaBaiCTController {
 		HaBaiCT item = haBaiCTService.findByID(key);
 		model.addAttribute("item", item);
 
-		// Lấy người dùng đang đăng nhập
 		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 		if (auth.getPrincipal() instanceof CustomUserDetails cud) {
 			DMLogin currentUser = cud.getUser();
 			if (currentUser.getKhachHang() != null) {
-				String tenCT = currentUser.getKhachHang().getTenCT();
-				String maKH = currentUser.getKhachHang().getMaKH();
-
-				model.addAttribute("chuHang", tenCT);
-				model.addAttribute("chuHangID", maKH);
+				model.addAttribute("chuHang", currentUser.getKhachHang().getTenCT());
+				model.addAttribute("chuHangID", currentUser.getKhachHang().getMaKH());
 			} else {
 				model.addAttribute("chuHang", "(Không xác định)");
 				model.addAttribute("chuHangID", "(Không xác định)");
@@ -254,6 +210,13 @@ public class CustomerHaBaiCTController {
 		}
 
 		return "customer/habaict/print";
+	}
+
+	private void addCommonAttributes(Model model) {
+		model.addAttribute("loaiContList", loaiContService.findAll());
+		model.addAttribute("hangTauList", hangTauService.findAll());
+		model.addAttribute("tauList", tauService.findAll());
+		model.addAttribute("cangList", cangService.findAll());
 	}
 
 	private String getClientIp(HttpServletRequest request) {
@@ -282,7 +245,4 @@ public class CustomerHaBaiCTController {
 		String nextSuffix = String.format("%03d", maxSuffix + 1);
 		return prefix + "-" + nextSuffix;
 	}
-	
-	
-	
 }

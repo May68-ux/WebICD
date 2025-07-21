@@ -76,6 +76,33 @@ public class AdminHomeController {
 		model.addAttribute("pageName", "accountForm");
 		return "admin/index";
 	}
+	
+	@PostMapping("/admin/acc/save")
+	public String saveAccount(@Valid @ModelAttribute("account") DMLogin account,
+	                          BindingResult bindingResult,
+	                          Model model) {
+
+	    if (bindingResult.hasErrors()) {
+	        model.addAttribute("roles", rolesService.findAll());
+	        model.addAttribute("khachHangs", khachHangService.findAll());
+	        return "/admin/acc"; // Tên view form của bạn
+	    }
+
+	    // Xử lý save hoặc update
+	    loginService.save(account);
+
+	    return "redirect:/admin/acc";
+	}
+	
+	@GetMapping("/admin/acc/delete/{id}")
+	public String deleteAccount(@PathVariable String id) {
+		DMLogin account = loginService.findByID(id);
+		if (account != null) {
+			loginService.delete(account);
+		}
+		return "redirect:/admin/acc";
+	}
+
 
 	@GetMapping("/admin/acc/edit/{id}")
 	public String editForm(@PathVariable String id, Model model) {

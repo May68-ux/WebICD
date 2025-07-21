@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -35,43 +36,40 @@ public class FileController {
 	@GetMapping("/files/{fileName}/download")
 	public void download(@PathVariable String fileName, HttpServletResponse response) throws IOException {
 
-		// Validate fileName trước khi xử lý
-		if (!FileValidator.isSafeFileName(fileName))
-
-		{
-
-			response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
-			response.getWriter().write("Tên file không hợp lệ!");
-			return;
-
-		}
-
-		// Optional: Kiểm tra định dạng mở rộng nếu muốn giới hạn loại file
-//        if (!FileValidator.isValidExtension(fileName)) {
-//            response.setStatus(HttpServletResponse.SC_UNSUPPORTED_MEDIA_TYPE);
-//            response.getWriter().write("Loại file không được hỗ trợ!");
-//            return;
-//        }
-
-		List<UploadedFile> files = fileScannerService.scanFiles();
-
-		UploadedFile file = files.stream().filter(f -> f.getFileName().equalsIgnoreCase(fileName)).findFirst()
-				.orElse(null);
-
-		if (file == null) {
-			response.setStatus(HttpServletResponse.SC_NOT_FOUND);
-			response.getWriter().write("File không tồn tại!");
+		if (!FileValidator.isSafeFileName(fileName)) {
+			sendErrorResponse(response, HttpServletResponse.SC_BAD_REQUEST, "Tên file không hợp lệ!");
 			return;
 		}
 
+		Optional<UploadedFile> optionalFile = findFileByName(fileName);
+
+		if (optionalFile.isEmpty()) {
+			sendErrorResponse(response, HttpServletResponse.SC_NOT_FOUND, "File không tồn tại!");
+			return;
+		}
+
+		UploadedFile file = optionalFile.get();
 		Path filePath = Path.of(file.getUploadPath());
 
 		if (!Files.exists(filePath)) {
-			response.setStatus(HttpServletResponse.SC_NOT_FOUND);
-			response.getWriter().write("File không tồn tại!");
+			sendErrorResponse(response, HttpServletResponse.SC_NOT_FOUND, "File không tồn tại!");
 			return;
 		}
 
+		sendFileResponse(response, file, filePath);
+	}
+
+	private Optional<UploadedFile> findFileByName(String fileName) {
+		return fileScannerService.scanFiles().stream().filter(f -> f.getFileName().equalsIgnoreCase(fileName))
+				.findFirst();
+	}
+
+	private void sendErrorResponse(HttpServletResponse response, int status, String message) throws IOException {
+		response.setStatus(status);
+		response.getWriter().write(message);
+	}
+
+	private void sendFileResponse(HttpServletResponse response, UploadedFile file, Path filePath) throws IOException {
 		response.setContentType(file.getFileType());
 		response.setHeader("Content-Disposition", "attachment; filename=\"" + file.getFileName() + "\"");
 		Files.copy(filePath, response.getOutputStream());

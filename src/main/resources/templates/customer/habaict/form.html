@@ -198,6 +198,56 @@
 			padding: 8px 12px;
 			white-space: nowrap
 		}
+
+		/* CSS hiển thị lỗi validate */
+		.text-danger.small.mt-1 {
+			color: #e74c3c !important;
+			font-size: 0.9rem;
+			margin-top: 4px;
+			font-weight: 500;
+			display: inline-block;
+			background-color: #fdecea;
+			border-left: 4px solid #e74c3c;
+			padding: 6px 12px;
+			border-radius: 4px;
+			box-shadow: 0 2px 4px rgba(231, 76, 60, 0.1);
+		}
+
+		/* Hiệu ứng cho thẻ input lỗi */
+		input.is-invalid,
+		select.is-invalid {
+			border-color: #e74c3c;
+			background-color: #fff6f5;
+			box-shadow: 0 0 0 0.15rem rgba(231, 76, 60, 0.25);
+		}
+
+		/* Smooth animation (optional) */
+		@keyframes shake {
+			0% {
+				transform: translateX(0);
+			}
+
+			25% {
+				transform: translateX(-2px);
+			}
+
+			50% {
+				transform: translateX(2px);
+			}
+
+			75% {
+				transform: translateX(-2px);
+			}
+
+			100% {
+				transform: translateX(0);
+			}
+		}
+
+		input.is-invalid,
+		select.is-invalid {
+			animation: shake 0.2s ease-in-out;
+		}
 	</style>
 </head>
 
@@ -238,79 +288,116 @@
 			<div class="row gx-4 gy-3">
 				<div class=col-md-6>
 					<label>Hãng tàu</label>
-					<select th:field=*{hangTau.maHT} class=select2 required>
+					<select th:field=*{hangTau} class=select2
+						th:classappend="${#fields.hasErrors('hangTau')} ? 'is-invalid'">
 						<option value="">-- Chọn hãng tàu --</option>
 						<option th:each="ht : ${hangTauList}" th:value=${ht.maHT} th:text=${ht.tenHT}></option>
 					</select>
+					<div th:if="${#fields.hasErrors('hangTau')}" th:errors="*{hangTau}" class="text-danger small mt-1">
+					</div>
 				</div>
 				<div class=col-md-6>
 					<label>Số Cont</label>
-					<input th:field=*{soCont} class=form-control required>
+					<input th:field="*{soCont}" class="form-control" pattern="[A-Z]{4}[0-9]{7}"
+						title="4 chữ cái và 7 số (VD: ABCD1234567)"
+						th:classappend="${#fields.hasErrors('soCont')} ? 'is-invalid'">
+					<div th:if="${#fields.hasErrors('soCont')}" th:errors="*{soCont}" class="text-danger small mt-1">
+					</div>
+
 				</div>
 				<div class=col-md-6>
 					<label>Loại Cont</label>
-					<select th:field=*{loaiCont.maSo} class=select2 required>
+					<select th:field=*{loaiCont} class=select2
+						th:classappend="${#fields.hasErrors('loaiCont')} ? 'is-invalid'">
 						<option value="">-- Chọn loại cont --</option>
 						<option th:each="lc : ${loaiContList}" th:value=${lc.maSo} th:text=${lc.ISO}></option>
 					</select>
+					<div th:if="${#fields.hasErrors('loaiCont')}" th:errors="*{loaiCont}"
+						class="text-danger small mt-1">
+					</div>
 				</div>
 				<div class=col-md-6>
 					<label>Seal</label>
 					<input th:field=*{seal} class=form-control>
+					<div th:if="${#fields.hasErrors('seal')}" th:errors="*{seal}" class="text-danger small mt-1"></div>
 				</div>
 			</div>
 			<div class=section-title>II. Thông tin tải trọng</div>
 			<div class="row gx-4 gy-3">
-				<div class=col-md-4>
+				<div class="col-md-4">
 					<label>MGW (kg)</label>
-					<input type=number th:field=*{MGW} class=form-control required>
+					<input type="number" id="mgw" th:field="*{MGW}" class="form-control">
+					<div id="mgwError" class="text-danger small mt-1" th:if="${#fields.hasErrors('MGW')}"
+						th:errors="*{MGW}"></div>
 				</div>
-				<div class=col-md-4>
+				<div class="col-md-4">
 					<label>Tare (kg)</label>
-					<input type=number th:field=*{Tare} class=form-control required>
+					<input type="number" id="tare" th:field="*{Tare}" class="form-control">
+					<div id="tareError" class="text-danger small mt-1" th:if="${#fields.hasErrors('Tare')}"
+						th:errors="*{Tare}"></div>
 				</div>
-				<div class=col-md-4>
+				<div class="col-md-4">
 					<label>VGM (kg)</label>
-					<input type=number th:field=*{VGM} class=form-control required>
+					<input type="number" id="vgm" th:field="*{VGM}" class="form-control">
+					<div id="vgmError" class="text-danger small mt-1" th:if="${#fields.hasErrors('VGM')}"
+						th:errors="*{VGM}"></div>
 				</div>
 			</div>
+
 			<div class=section-title>III. Tàu & Cảng</div>
 			<div class="row gx-4 gy-3">
 				<div class=col-md-6>
 					<label>Tàu</label>
-					<select th:field=*{tau.maTau} class=select2 required>
+					<select th:field=*{tau} class=select2 th:classappend="${#fields.hasErrors('tau')} ? 'is-invalid'">
 						<option value="">-- Chọn tàu --</option>
 						<option th:each="t : ${tauList}" th:value=${t.maTau} th:text=${t.tenTau}></option>
 					</select>
+					<div th:if="${#fields.hasErrors('tau')}" th:errors="*{tau}" class="text-danger small mt-1"></div>
+
 				</div>
 				<div class=col-md-6>
 					<label>Chuyến</label>
-					<input th:field=*{chuyen} class=form-control required>
+					<input th:field=*{chuyen} class=form-control>
+					<div th:if="${#fields.hasErrors('chuyen')}" th:errors="*{chuyen}" class="text-danger small mt-1">
+					</div>
 				</div>
 				<div class=col-md-6>
 					<label>Cảng đích</label>
-					<select th:field=*{cangDich.maCang} class=select2 required>
+					<select th:field=*{cangDich} class=select2
+						th:classappend="${#fields.hasErrors('cangDich')} ? 'is-invalid'">
 						<option value="">-- Chọn cảng đích --</option>
 						<option th:each="c : ${cangList}" th:value=${c.maCang} th:text=${c.tenCang}></option>
 					</select>
+					<div th:if="${#fields.hasErrors('cangDich')}" th:errors="*{cangDich}"
+						class="text-danger small mt-1">
+					</div>
 				</div>
 				<div class=col-md-6>
 					<label>Cảng chuyển tải</label>
-					<select th:field=*{cangCT} class=select2 required>
+					<select th:field=*{cangCT} class=select2
+						th:classappend="${#fields.hasErrors('cangCT')} ? 'is-invalid'">
 						<option value="">-- Chọn cảng chuyển tải --</option>
 						<option th:each="c : ${cangList}" th:value=${c.maCang} th:text=${c.tenCang}></option>
 					</select>
+					<div th:if="${#fields.hasErrors('cangCT')}" th:errors="*{cangCT}" class="text-danger small mt-1">
+					</div>
+
 				</div>
 			</div>
 			<div class=section-title>IV. Booking và loại hàng</div>
 			<div class="row gx-4 gy-3">
 				<div class=col-md-6>
 					<label>Booking</label>
-					<input th:field=*{booking} class=form-control required>
+					<input th:field=*{booking} class=form-control>
+					<div th:if="${#fields.hasErrors('booking')}" th:errors="*{booking}" class="text-danger small mt-1">
+					</div>
 				</div>
 				<div class=col-md-6>
 					<label>Loại hàng</label>
-					<input th:field=*{loaiHang} class=form-control required>
+					<input th:field=*{loaiHang} class=form-control>
+					<div th:if="${#fields.hasErrors('loaiHang')}" th:errors="*{loaiHang}"
+						class="text-danger small mt-1">
+					</div>
 				</div>
 			</div>
 			<div class=form-actions>
@@ -318,10 +405,61 @@
 				<!-- <a th:href=@{/customer/habaict} class="btn btn-secondary">↩️ Quay lại</a> -->
 			</div>
 		</form>
+
 	</div>
 	<script src=https://code.jquery.com/jquery-3.6.0.min.js></script>
 	<script src=https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js></script>
-	<script>$(document).ready((function () {$(".select2").select2({placeholder: "Chọn một giá trị", allowClear: !0, width: "100%"})}))</script>
+	<script>$(document).ready((function () {$(".select2").select2({placeholder: "Chọn một giá trị", allowClear: !0, width: "100%"})}))
+		const tareInput = document.getElementById("tare");
+		 const vgmInput = document.getElementById("vgm");
+		 const mgwInput = document.getElementById("mgw");
+
+		 const tareError = document.getElementById("tareError");
+		 const vgmError = document.getElementById("vgmError");
+		 const mgwError = document.getElementById("mgwError");
+
+		 function validateWeights() {
+		   const tare = parseInt(tareInput.value) || 0;
+		   const vgm = parseInt(vgmInput.value) || 0;
+		   const mgw = parseInt(mgwInput.value) || 0;
+
+		   let hasError = false;
+
+		   // TARE VALIDATION
+		   if (tare > 5000) {
+		     tareError.textContent = "Tare không được lớn hơn 5000 kg.";
+		     hasError = true;
+		   } else {
+		     tareError.textContent = "";
+		   }
+
+		   // VGM VALIDATION
+		   if (vgm <= 0) {
+		     vgmError.textContent = "VGM phải lớn hơn 0.";
+		     hasError = true;
+		   } else {
+		     vgmError.textContent = "";
+		   }
+
+		   // MGW CALCULATION & VALIDATION
+		   const expectedMGW = tare + vgm;
+		   mgwInput.value = expectedMGW; // auto-fill MGW
+
+		   if (mgw !== expectedMGW) {
+		     mgwError.textContent = "MGW phải bằng Tare + VGM = " + expectedMGW + " kg.";
+		     hasError = true;
+		   } else {
+		     mgwError.textContent = "";
+		   }
+
+		   return !hasError;
+		 }
+
+		 tareInput.addEventListener("input", validateWeights);
+		 vgmInput.addEventListener("input", validateWeights);
+
+		 window.addEventListener("load", validateWeights);
+	</script>
 </body>
 
 </html>

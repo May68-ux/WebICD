@@ -27,7 +27,7 @@ public class LocaleConfig implements WebMvcConfigurer {
 	@Bean
 	LocaleResolver localeResolver() {
 		SessionLocaleResolver slr = new SessionLocaleResolver();
-		slr.setDefaultLocale(new Locale("vi")); // mặc định là tiếng Việt
+		slr.setDefaultLocale(Locale.forLanguageTag("vi-VN")); // mặc định là tiếng Việt
 		return slr;
 	}
 

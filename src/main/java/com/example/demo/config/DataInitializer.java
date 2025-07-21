@@ -39,7 +39,6 @@ public class DataInitializer {
 		return args -> {
 			for (RoleEnum roleEnum : RoleEnum.values()) {
 				if (!roleDao.existsById(roleEnum.getId())) {
-					@SuppressWarnings("PMD.AvoidInstantiatingObjectsInLoops")
 					DMRoles role = new DMRoles();
 					role.setId(roleEnum.getId());
 					role.setRoleName(roleEnum.getName());
