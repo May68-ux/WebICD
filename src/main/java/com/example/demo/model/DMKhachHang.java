@@ -1,5 +1,7 @@
 package com.example.demo.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -32,9 +34,11 @@ public class DMKhachHang {
 	String lienHe;
 	
 	@Column(name = "\"DienThoai\"", length = 50)
+	@JsonIgnore
 	String dienThoai;
 	
 	@Column(name = "\"Email\"", length = 50, columnDefinition = "nvarchar(50)")
+	@JsonIgnore
 	String email;
 	
 	@Column(name = "\"TrangThai\"")

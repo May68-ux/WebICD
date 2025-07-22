@@ -1,5 +1,7 @@
 package com.example.demo.config;
 
+import org.springframework.beans.factory.annotation.Autowired;
+
 //import javax.sql.DataSource;
 
 import org.springframework.context.annotation.Bean;
@@ -18,10 +20,16 @@ import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 
+import com.example.demo.security.CustomAccessDeniedHandler;
+import com.example.demo.security.JwtAuthenticationFilter;
+import com.example.demo.security.JwtTokenProvider;
 import com.example.demo.services.business.login.CustomUserDetailsService;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
+
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 /**
  * Cấu hình bảo mật (Spring Security) cho toàn bộ ứng dụng.
@@ -33,11 +41,16 @@ public class SecurityConfig {
 
 	private final CustomUserDetailsService customUserDetailsService;
 	private final CustomAuthenticationSuccessHandler successHandler;
+	private final JwtTokenProvider tokenProvider;
+	
+	@Autowired
+	private CustomAccessDeniedHandler accessDeniedHandler;
 
 	public SecurityConfig(CustomUserDetailsService customUserDetailsService,
-			CustomAuthenticationSuccessHandler successHandler) {
+			CustomAuthenticationSuccessHandler successHandler, JwtTokenProvider tokenProvider) {
 		this.customUserDetailsService = customUserDetailsService;
 		this.successHandler = successHandler;
+		this.tokenProvider = tokenProvider;
 	}
 
 	/**
@@ -49,22 +62,44 @@ public class SecurityConfig {
 	 */
 	@Bean
 	SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-		http.cors(cors -> cors.disable()).csrf(csrf -> csrf.disable());
+		JwtAuthenticationFilter jwtFilter = new JwtAuthenticationFilter(tokenProvider, customUserDetailsService);
+		http
+		.cors(cors -> cors.disable())
+		.csrf(csrf -> csrf.disable());
 
-		http.authorizeHttpRequests(auth -> auth
+		http
+		.authorizeHttpRequests(auth -> auth
 				.requestMatchers("/css/**", "/js/**", "/images/**", "/webjars/**", "/favicon.ico", "/admin/assets/**",
-						"/user/assets/**")
-				.permitAll().requestMatchers("/admin/recruitment/**", "/admin/news/**", "/admin/home")
-				.hasAnyRole("ADMIN", "ADMIN_LIMITED").requestMatchers("/admin/**").hasRole("ADMIN")
+						"/user/assets/**").permitAll()
+				.requestMatchers("/admin/recruitment/**", "/admin/news/**", "/admin/home").hasAnyRole("ADMIN", "ADMIN_LIMITED")
+				.requestMatchers("/admin/**").hasRole("ADMIN")
 				.requestMatchers("/customer/**").authenticated()
-
-				.anyRequest().permitAll());
+				.anyRequest().permitAll())
+		.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
 		http.formLogin(form -> form.loginPage("/login").successHandler(successHandler).permitAll());
 
 		http.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/login?logout").permitAll());
 
-		http.userDetailsService(customUserDetailsService);
+		// Thêm để trả JSON lỗi khi gọi API chưa login, thay vì redirect form login
+		http.exceptionHandling(exception -> exception
+				.authenticationEntryPoint((request, response, authException) -> {
+			String path = request.getRequestURI();
+			// Chỉ trả JSON lỗi cho các đường dẫn API, ví dụ các đường dẫn bắt đầu bằng
+			// /admin hoặc /customer
+					if (path.startsWith("/admin") || path.startsWith("/customer")) {
+						response.setContentType("application/json;charset=UTF-8");
+						response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+						response.getWriter().write(
+								"{\"error\": \"Unauthorized\", \"message\": \"" + authException.getMessage() + "\"}");
+					} else {
+						// Đường dẫn khác thì redirect login như cũ
+						response.sendRedirect("/login");
+					}
+				})
+				.accessDeniedHandler(accessDeniedHandler));
+
+
 
 		return http.build();
 	}

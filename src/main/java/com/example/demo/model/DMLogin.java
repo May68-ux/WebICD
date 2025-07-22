@@ -1,6 +1,8 @@
 package com.example.demo.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 //import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
@@ -41,23 +43,28 @@ public class DMLogin {
     @Size(min = 6, message = "Password tối thiểu 6 ký tự")
     @Lob
     @Column(nullable = false, name = "\"Pass\"", columnDefinition = "nvarchar(max)")
+    @JsonIgnore
     private String pass; // → mật khẩu (đã mã hoá)
 
     @Email(message = "Email không đúng định dạng")
     @Size(max = 50, message = "Email tối đa 50 ký tự")
     @Column(length = 50, name = "\"Email\"")
+    @JsonIgnore
     private String email;
 
     @Column(length = 50, name = "\"EmailConfirmed\"")
+    @JsonIgnore
     private String emailConfirmed;
 
     @Column(length = 50, name = "\"SecurityStamp\"")
     private String securityStamp;
 
     @Column(length = 20, name = "\"PhoneNumber\"")
+    @JsonIgnore
     private String phoneNumber;
 
     @Column(length = 20, name = "\"PhoneNumberConfirmed\"")
+    @JsonIgnore
     private String phoneNumberConfirmed;
 
     @Column(name = "\"TwoFactorEnabled\"")
