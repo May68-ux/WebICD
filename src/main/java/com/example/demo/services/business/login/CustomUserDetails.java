@@ -71,5 +71,10 @@ public class CustomUserDetails extends User {
 	public boolean isEnabled() {
 		return user.getStatus() != null && user.getStatus(); // true thì mới được login
 	}
+	
+	public Integer getRoleId() {
+	    return user.getRole() != null ? user.getRole().getId() : null;
+	}
+
 
 }
