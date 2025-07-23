@@ -16,12 +16,12 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/auth")
 @CrossOrigin
-public class AuthJWTController {
+public class AuthenJWTController {
 
 	private final AuthenticationManager authenticationManager;
 	private final JwtTokenProvider tokenProvider;
 
-	public AuthJWTController(AuthenticationManager authenticationManager, JwtTokenProvider tokenProvider) {
+	public AuthenJWTController(AuthenticationManager authenticationManager, JwtTokenProvider tokenProvider) {
 		this.authenticationManager = authenticationManager;
 		this.tokenProvider = tokenProvider;
 	}
