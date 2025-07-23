@@ -85,11 +85,16 @@ public class AdminHomeController {
 		if (bindingResult.hasErrors()) {
 			model.addAttribute("roles", rolesService.findAll());
 			model.addAttribute("khachHangs", khachHangService.findAll());
-			return "/admin/acc"; // Tên view form của bạn
+			return "/admin/acc";
 		}
 
-		// Xử lý save hoặc update
-		loginService.save(account);
+		// Nếu ID null hoặc không tồn tại => tạo mới
+		if (account.getId() == null || !loginService.existsById(account.getId())) {
+			loginService.create(account);
+		} else {
+			// Cập nhật tài khoản đã tồn tại
+			loginService.update(account);
+		}
 
 		return "redirect:/admin/acc";
 	}
