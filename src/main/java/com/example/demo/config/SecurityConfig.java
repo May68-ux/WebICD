@@ -6,9 +6,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -64,16 +66,54 @@ public class SecurityConfig {
 	 * @throws Exception nếu cấu hình sai
 	 */
 	@Bean
+	@Order(1)
+	SecurityFilterChain apiSecurityFilterChain(HttpSecurity http) throws Exception {
+		JwtAuthenticationFilter jwtFilter = new JwtAuthenticationFilter(tokenProvider, customUserDetailsService);
+		http.securityMatcher("/api/**").cors(cors -> cors.disable()).csrf(csrf -> csrf.disable())
+				.sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+				.authorizeHttpRequests(
+						auth -> auth.requestMatchers(
+								"/api/auth/login",
+								"/api/tau/search",
+								"/api/cang/search",
+								"/api/import/**",
+								"/api/loaicont",
+								"/api/loaicont/**",
+								"/api/hangtau",
+								"/api/hangtau/**").permitAll()
+						.anyRequest().authenticated())
+				.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class).exceptionHandling(
+						exception -> exception.authenticationEntryPoint((request, response, authException) -> {
+							response.setContentType("application/json;charset=UTF-8");
+							response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+							response.getWriter().write("{\"error\": \"Unauthorized\", \"message\": \""
+									+ authException.getMessage() + "\"}");
+						}).accessDeniedHandler(accessDeniedHandler));
+		return http.build();
+	}
+
+	@Bean
+	@Order(2)
 	SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 		JwtAuthenticationFilter jwtFilter = new JwtAuthenticationFilter(tokenProvider, customUserDetailsService);
 		http.cors(cors -> cors.disable()).csrf(csrf -> csrf.disable());
 
 		http.authorizeHttpRequests(auth -> auth
-				.requestMatchers("/css/**", "/js/**", "/images/**", "/webjars/**", "/favicon.ico", "/admin/assets/**",
-						"/user/assets/**")
-				.permitAll().requestMatchers("/admin/recruitment/**", "/admin/news/**", "/admin/home")
-				.hasAnyRole("ADMIN", "ADMIN_LIMITED").requestMatchers("/admin/**").hasRole("ADMIN")
-				.requestMatchers("/customer/**").authenticated().anyRequest().permitAll())
+				.requestMatchers(
+						"/css/**", 
+						"/js/**", 
+						"/images/**", 
+						"/webjars/**", 
+						"/favicon.ico", 
+						"/admin/assets/**",
+						"/user/assets/**", 
+						"/admin/api/**", 
+						"/admin/api/login.html")
+				.permitAll()
+				.requestMatchers("/admin/recruitment/**", "/admin/news/**", "/admin/home").hasAnyRole("ADMIN", "ADMIN_LIMITED")
+				.requestMatchers("/admin/**").hasRole("ADMIN")
+				.requestMatchers("/customer/**").authenticated()
+				.anyRequest().permitAll())
 				.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
 		http.formLogin(form -> form.loginPage("/login").successHandler(successHandler).permitAll());
@@ -136,7 +176,7 @@ public class SecurityConfig {
 	 */
 	@Bean
 	AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
-		return config.getAuthenticationManager(); 
+		return config.getAuthenticationManager();
 	}
 
 }

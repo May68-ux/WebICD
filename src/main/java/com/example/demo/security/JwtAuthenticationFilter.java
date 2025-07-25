@@ -48,12 +48,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 			} else if (token != null) {
 				// Token không hợp lệ hoặc hết hạn
 				response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-				response.getWriter().write("Invalid or expired JWT token");
+				response.setContentType("application/json");
+				response.getWriter().write("{\"error\":\"Unauthorized\",\"message\":\"Invalid or expired JWT token\"}");
+				
 				return; // không tiếp tục filter chain
 			}
 		} catch (Exception ex) {
 			response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
 			response.getWriter().write("Authentication failed: " + ex.getMessage());
+			logger.warn("JWT validation failed: " + ex.getMessage());
 			return;
 		}
 

@@ -21,7 +21,7 @@ public class CustomAccessDeniedHandler implements AccessDeniedHandler {
         System.out.println("❌ Truy cập bị từ chối: " + accessDeniedException.getMessage());
 
         response.setStatus(HttpServletResponse.SC_FORBIDDEN);
-        response.setContentType("application/json");
+        response.setContentType("application/json;charset=UTF-8");
         response.getWriter().write("{\"error\": \"Access Denied\", \"message\": \"Bạn không có quyền truy cập tài nguyên này.\"}");
     }
 }
