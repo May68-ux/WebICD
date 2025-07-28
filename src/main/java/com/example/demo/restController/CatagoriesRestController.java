@@ -66,7 +66,7 @@ public class CatagoriesRestController {
 	@GetMapping("/api/tau/search")
 	public List<DMTau> searchTau(@RequestParam("keyword") String keyword) {
 		if (keyword == null || keyword.trim().isEmpty()) {
-			return tauService.findTop10ByOrderByMaTauAsc();
+			return tauService.findAll();
 		} else {
 			return tauService.searchByKeyword(keyword.trim());
 		}
@@ -76,7 +76,7 @@ public class CatagoriesRestController {
 	@GetMapping("/api/cang/search")
 	public List<DMCang> searchCang(@RequestParam("keyword") String keyword) {
 		if (keyword == null || keyword.trim().isEmpty()) {
-			return cangService.findTop10ByOrderByMaCangAsc();
+			return cangService.findAll();
 		} else {
 			return cangService.searchByKeyword(keyword.trim());
 		}
