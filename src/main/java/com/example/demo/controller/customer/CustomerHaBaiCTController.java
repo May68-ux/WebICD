@@ -68,7 +68,10 @@ public class CustomerHaBaiCTController {
 		if (all == null)
 			all = new ArrayList<>();
 
-		List<HaBaiCT> filteredList = all.stream().filter(Objects::nonNull).toList();
+		// Lọc ra bản ghi chưa bị xóa (deleted == false hoặc null)
+		List<HaBaiCT> filteredList = all.stream().filter(Objects::nonNull)
+				.filter(item -> item.getDeleted() == null || !item.getDeleted()) // thêm điều kiện lọc deleted
+				.toList();
 
 		List<HaBaiCT> daHaBai = filteredList.stream().filter(item -> Boolean.TRUE.equals(item.getDaGetin())).toList();
 

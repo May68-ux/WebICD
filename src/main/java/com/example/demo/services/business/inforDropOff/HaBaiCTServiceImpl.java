@@ -12,25 +12,25 @@ import com.example.demo.model.HaBaiCT;
 import com.example.demo.model.id.HaBaiCT_Key;
 
 @Service
-public class HaBaiCTServiceImpl implements HaBaiCTService{
-	
+public class HaBaiCTServiceImpl implements HaBaiCTService {
+
 	private HaBaiCTDAO dao;
 
 	public HaBaiCTServiceImpl(HaBaiCTDAO dao) {
 		this.dao = dao;
 	}
-	
+
 	@Override
 	public List<HaBaiCT> findAll() {
 		// TODO Auto-generated method stub
 		return dao.findAll();
 	}
 
-
 	@Override
 	public HaBaiCT findByID(HaBaiCT_Key key) {
 		Optional<HaBaiCT> optional = dao.findById(key);
-		return optional.orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy thông tin hạ bãi chi tiết với ID: " + key));
+		return optional.orElseThrow(
+				() -> new ResourceNotFoundException("Không tìm thấy thông tin hạ bãi chi tiết với ID: " + key));
 	}
 
 	@Override
@@ -51,13 +51,18 @@ public class HaBaiCTServiceImpl implements HaBaiCTService{
 		dao.save(entity);
 	}
 
+//	@Override
+//	public void delete(HaBaiCT entity) {
+//		HaBaiCT_Key key = new HaBaiCT_Key(entity.getId(), entity.getSoCont());
+//		if (!dao.existsById(key)) {
+//			throw new ResourceNotFoundException("Không tìm thấy thông tin hạ bãi chi tiết để xóa với ID: " + key);
+//		}
+//		dao.delete(entity);
+//	}
 	@Override
 	public void delete(HaBaiCT entity) {
 		HaBaiCT_Key key = new HaBaiCT_Key(entity.getId(), entity.getSoCont());
-		if (!dao.existsById(key)) {
-			throw new ResourceNotFoundException("Không tìm thấy thông tin hạ bãi chi tiết để xóa với ID: " + key);
-		}
-		dao.delete(entity);
+		softDelete(key);
 	}
 
 	@Override
@@ -72,6 +77,22 @@ public class HaBaiCTServiceImpl implements HaBaiCTService{
 		return dao.findByKhachHangMaKH(maKH);
 	}
 
-	
+	@Override
+	public List<HaBaiCT> findAllActive() {
+		return dao.findAllActive();
+	}
+
+	@Override
+	public Optional<HaBaiCT> findActiveById(String id, String soCont) {
+		return dao.findActiveById(id, soCont);
+	}
+
+	@Override
+	public void softDelete(HaBaiCT_Key key) {
+		HaBaiCT entity = dao.findById(key)
+				.orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy để xóa với ID: " + key));
+		entity.setDeleted(true);
+		dao.save(entity);
+	}
 
 }

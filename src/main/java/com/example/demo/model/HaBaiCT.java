@@ -112,5 +112,7 @@ public class HaBaiCT {
 	@Column(name = "\"DaGetIn\"")
 	Boolean daGetin;
 
+	@Column(name = "Deleted", nullable = false, columnDefinition = "bit default 0")
+	private Boolean deleted;
 
 }
