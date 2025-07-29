@@ -80,7 +80,9 @@ public class SecurityConfig {
 								"/api/loaicont",
 								"/api/loaicont/**",
 								"/api/hangtau",
-								"/api/hangtau/**").permitAll()
+								"/api/hangtau/**",
+								"/api/habai",
+								"/api/habai/**").permitAll()
 						.anyRequest().authenticated())
 				.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class).exceptionHandling(
 						exception -> exception.authenticationEntryPoint((request, response, authException) -> {
