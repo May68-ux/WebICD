@@ -1,5 +1,5 @@
 # Stage 1: Build với Maven và JDK 21
-FROM eclipse-temurin:21-jdk AS builder
+FROM eclipse-temurin:21-jdk-alpine AS builder
 
 WORKDIR /app
 
