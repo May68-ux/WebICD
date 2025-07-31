@@ -1,12 +1,12 @@
 # Stage 1: Build jar
-FROM maven:3.9.11-eclipse-temurin-17 as builder
+FROM eclipse-temurin:21-jdk-alpine as builder
 
 WORKDIR /app
 
 COPY pom.xml .
 COPY src ./src
 
-RUN mvn clean package -DskipTests
+RUN mvn clean package
 
 # Stage 2: Run jar
 FROM eclipse-temurin:21-jre
