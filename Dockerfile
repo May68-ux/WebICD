@@ -1,5 +1,5 @@
 # Stage 1: Build jar
-FROM maven:3.9.1-eclipse-temurin-21 as builder
+FROM maven:3.9.1-temurin-21 as builder
 
 WORKDIR /app
 
