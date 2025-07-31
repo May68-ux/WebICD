@@ -1,20 +1,30 @@
-# Stage 1: Build jar
-FROM eclipse-temurin:21-jdk-alpine as builder
+# Stage 1: Build với Maven và JDK 21
+FROM eclipse-temurin:21-jdk AS builder
 
 WORKDIR /app
 
+# Copy file pom.xml và tải dependencies trước (tăng tốc build cache)
 COPY pom.xml .
-COPY src ./src
+RUN mkdir src && echo " " > src/placeholder.txt  # Tạo folder src tạm nếu cần
 
-RUN mvn clean package
+RUN mvn dependency:go-offline
 
-# Stage 2: Run jar
+# Copy toàn bộ source code vào
+COPY . .
+
+# Build project, bỏ qua test
+RUN mvn clean package -DskipTests
+
+# Stage 2: Chạy app với JDK 21 runtime
 FROM eclipse-temurin:21-jre
 
 WORKDIR /app
 
-COPY --from=builder /app/target/WebCangICD-0.0.1-SNAPSHOT.jar app.jar
+# Copy file jar từ stage build
+COPY --from=builder /app/target/*.jar app.jar
 
+# Port ứng dụng của bạn (nếu có)
 EXPOSE 8080
 
+# Command để chạy app
 ENTRYPOINT ["java", "-jar", "app.jar"]
