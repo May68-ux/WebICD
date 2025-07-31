@@ -3,12 +3,12 @@
 
 <head>
 	<title th:text="#{download.title}">Download Files</title>
-	<div th:replace="fragments/head :: head"></div>
+	<div th:replace="~{fragments/head :: head}"></div>
 </head>
 
 <body>
-	<div th:replace="fragments/header :: header"></div>
-	<div th:replace="fragments/nav :: nav(currentPage='downloadFile')"></div>
+	<div th:replace="~{fragments/header :: header}"></div>
+	<div th:replace="~{fragments/nav :: nav(currentPage='downloadFile')}"></div>
 	<div th:replace="~{chatbot/chatbot :: chatbot}"></div>
 	<main class="container py-4">
 		<h2 class="mb-4" th:text="#{download.heading}">📄 Danh sách tài liệu</h2>
@@ -42,8 +42,8 @@
 		<th:block th:replace="~{fragments/client-section :: client-section}"></th:block>
 	</main>
 
-	<div th:replace="fragments/footer :: footer"></div>
-	<div th:replace="fragments/script :: script"></div>
+	<div th:replace="~{fragments/footer :: footer}"></div>
+	<div th:replace="~{fragments/script :: script}"></div>
 </body>
 
 </html>

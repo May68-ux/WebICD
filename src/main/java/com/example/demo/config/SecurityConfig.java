@@ -48,6 +48,10 @@ public class SecurityConfig {
 
 	@Autowired
 	private CustomAccessDeniedHandler accessDeniedHandler;
+	
+	@Autowired
+	private CustomAuthenticationFailureHandler denyFailureHandler;
+
 
 	public SecurityConfig(CustomUserDetailsService customUserDetailsService,
 			CustomAuthenticationSuccessHandler successHandler, JwtTokenProvider tokenProvider,
@@ -118,9 +122,14 @@ public class SecurityConfig {
 				.anyRequest().permitAll())
 				.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
-		http.formLogin(form -> form.loginPage("/login").successHandler(successHandler).permitAll());
+		http.formLogin(form -> form
+				.loginPage("/login")
+				.successHandler(successHandler) 
+				.failureHandler(denyFailureHandler).permitAll());
 
-		http.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/login?logout").permitAll());
+		http.logout(logout -> logout
+				.logoutUrl("/logout")
+				.logoutSuccessUrl("/login?logout").permitAll());
 
 		// Thêm để trả JSON lỗi khi gọi API chưa login, thay vì redirect form login
 		http.exceptionHandling(exception -> exception.authenticationEntryPoint((request, response, authException) -> {

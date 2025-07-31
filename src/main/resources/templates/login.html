@@ -121,9 +121,26 @@
 			<button type="submit">Đăng nhập</button>
 		</div>
 
+		<!-- Thông báo sai thông tin -->
 		<div th:if="${param.error}" class="message error">
 			Sai tài khoản hoặc mật khẩu.
 		</div>
+
+		<!-- Tài khoản bị khóa -->
+		<div th:if="${param.locked}" class="message error">
+			Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.
+		</div>
+
+		<!-- Tài khoản bị vô hiệu hóa -->
+		<div th:if="${param.disabled}" class="message error">
+			Tài khoản của bạn đang bị vô hiệu hóa.
+		</div>
+
+		<!-- Mật khẩu hết hạn -->
+		<div th:if="${param.expired}" class="message error">
+			Mật khẩu của bạn đã hết hạn.
+		</div>
+
 
 		<div th:if="${param.logout}" class="message success">
 			Đăng xuất thành công.

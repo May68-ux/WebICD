@@ -52,7 +52,10 @@ public class ContactController {
 	 */
 	@PostMapping("/contact")
 	public ResponseEntity<String> handleContactForm(@RequestParam("g-recaptcha-response") String recaptchaResponse,
-			@ModelAttribute("contactForm") ContactForm form) throws JSONException {
+			@ModelAttribute("contactForm") ContactForm form, BindingResult bindingResult) throws JSONException {
+		if (bindingResult.hasErrors()) {
+			return ResponseEntity.badRequest().body("Validation failed: " + bindingResult.toString());
+		}
 
 		// Kiểm tra reCAPTCHA
 		boolean isCaptchaValid = recaptchaService.verifyCaptcha(recaptchaResponse);

@@ -3,12 +3,12 @@
 
 <head>
 	<title th:text="#{${pageTitleKey}}">Tin tức</title>
-	<th:block th:replace="fragments/head :: head"></th:block>
+	<th:block th:replace="~{fragments/head :: head}"></th:block>
 </head>
 
 <body>
-	<div th:replace="fragments/header :: header"></div>
-	<div th:replace="fragments/nav :: nav(currentPage='news')"></div>
+	<div th:replace="~{fragments/header :: header}"></div>
+	<div th:replace="~{fragments/nav :: nav(currentPage='news')}"></div>
 	<main class="main">
 		<section id="news" class="news section">
 			<h1>Tin tức</h1>
@@ -26,8 +26,8 @@
 		</section>
 		<th:block th:replace="~{fragments/client-section :: client-section}"></th:block>
 	</main>
-	<div th:replace="fragments/footer :: footer"></div>
-	<div th:replace="fragments/script :: script"></div>
+	<div th:replace="~{fragments/footer :: footer}"></div>
+	<div th:replace="~{fragments/script :: script}"></div>
 </body>
 
 </html>

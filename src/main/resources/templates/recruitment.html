@@ -3,7 +3,7 @@
 
 <head>
   <title th:text="#{recruitment.title}">Thông tin tuyển dụng</title>
-  <div th:replace="fragments/head :: head"></div>
+  <div th:replace="~{fragments/head :: head}"></div>
   <style>
     main.container {
       max-width: 800px;
@@ -52,8 +52,8 @@
 </head>
 
 <body>
-  <div th:replace="fragments/header :: header"></div>
-  <div th:replace="fragments/nav :: nav(currentPage='recruitment')"></div>
+  <div th:replace="~{fragments/header :: header}"></div>
+  <div th:replace="~{fragments/nav :: nav(currentPage='recruitment')}"></div>
   <div th:replace="~{chatbot/chatbot :: chatbot}"></div>
   <main class="container py-4">
     <h1 th:text="#{recruitment.title}">Thông tin tuyển dụng</h1>
@@ -69,8 +69,8 @@
     <th:block th:replace="~{fragments/client-section :: client-section}"></th:block>
   </main>
 
-  <div th:replace="fragments/footer :: footer"></div>
-  <div th:replace="fragments/script :: script"></div>
+  <div th:replace="~{fragments/footer :: footer}"></div>
+  <div th:replace="~{fragments/script :: script}"></div>
 </body>
 
 </html>

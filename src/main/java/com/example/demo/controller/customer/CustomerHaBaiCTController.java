@@ -222,12 +222,28 @@ public class CustomerHaBaiCTController {
 		model.addAttribute("cangList", cangService.findAll());
 	}
 
-	private String getClientIp(HttpServletRequest request) {
+//	private String getClientIp(HttpServletRequest request) {
+//		String ip = request.getHeader("X-Forwarded-For");
+//		if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
+//			ip = request.getRemoteAddr();
+//		}
+//		return ip.equals("0:0:0:0:0:0:0:1") ? "127.0.0.1" : ip;
+//	}
+	public String getClientIp(HttpServletRequest request) {
 		String ip = request.getHeader("X-Forwarded-For");
-		if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
-			ip = request.getRemoteAddr();
+		if (ip != null && !ip.isEmpty() && !"unknown".equalsIgnoreCase(ip)) {
+			// X-Forwarded-For có thể chứa nhiều IP, lấy IP đầu tiên
+			return ip.split(",")[0].trim();
 		}
-		return ip.equals("0:0:0:0:0:0:0:1") ? "127.0.0.1" : ip;
+		ip = request.getHeader("Proxy-Client-IP");
+		if (ip != null && !ip.isEmpty() && !"unknown".equalsIgnoreCase(ip)) {
+			return ip;
+		}
+		ip = request.getHeader("WL-Proxy-Client-IP");
+		if (ip != null && !ip.isEmpty() && !"unknown".equalsIgnoreCase(ip)) {
+			return ip;
+		}
+		return request.getRemoteAddr();
 	}
 
 	private String generateNextId(String maKH, LocalDateTime ngayHT) {

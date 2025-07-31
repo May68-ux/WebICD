@@ -8,12 +8,12 @@
 	<meta name="description" content="">
 	<meta name="keywords" content="">
 
-	<div th:replace="fragments/head :: head"></div>
+	<div th:replace="~{fragments/head :: head}"></div>
 
 
 </head>
-<th:block th:replace="fragments/header :: header"></th:block>
-<th:block th:replace="fragments/nav :: nav(currentPage='home')"></th:block>
+<th:block th:replace="~{fragments/header :: header}"></th:block>
+<th:block th:replace="~{fragments/nav :: nav(currentPage='home')}"></th:block>
 
 <body class="index-page">
 
@@ -511,10 +511,10 @@
 
 	</script>
 
-	<div th:replace="fragments/footer :: footer"></div>
+	<div th:replace="~{fragments/footer :: footer}"></div>
 
 
-	<div th:replace="fragments/script :: script"></div>
+	<div th:replace="~{fragments/script :: script}"></div>
 
 
 </body>

@@ -3,13 +3,13 @@
 
 <head>
 	<title th:text="#{legal.title}">Văn bản pháp luật</title>
-	<div th:replace="fragments/head :: head"></div>
+	<div th:replace="~{fragments/head :: head}"></div>
 
 </head>
 
 <body>
-	<div th:replace="fragments/header :: header"></div>
-	<div th:replace="fragments/nav :: nav(currentPage='legal-documents')"></div>
+	<div th:replace="~{fragments/header :: header}"></div>
+	<div th:replace="~{fragments/nav :: nav(currentPage='legal-documents')}"></div>
 
 	<div th:replace="~{chatbot/chatbot :: chatbot}"></div>
 	<main class="main">
@@ -50,9 +50,9 @@
 
 		<th:block th:replace="~{fragments/client-section :: client-section}"></th:block>
 	</main>
-	<div th:replace="fragments/footer :: footer"></div>
+	<div th:replace="~{fragments/footer :: footer}"></div>
 
-	<div th:replace="fragments/script :: script"></div>
+	<div th:replace="~{fragments/script :: script}"></div>
 
 
 </body>

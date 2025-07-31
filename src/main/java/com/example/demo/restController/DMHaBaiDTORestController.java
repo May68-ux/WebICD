@@ -3,6 +3,8 @@ package com.example.demo.restController;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import com.example.demo.dto.DMHaBaiDTO;
@@ -18,15 +20,21 @@ public class DMHaBaiDTORestController {
 		this.dtoService = dtoService;
 	}
 
+	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping
 	public ResponseEntity<List<DMHaBaiDTO>> getAll() {
 		List<DMHaBaiDTO> list = dtoService.findAll();
 		return ResponseEntity.ok(list);
 	}
 
+	@PreAuthorize("hasRole('ADMIN') or @securityService.hasAccessToHaBai(#id, authentication)")
 	@GetMapping("/{id}")
-	public ResponseEntity<DMHaBaiDTO> getById(@PathVariable String id) {
+	public ResponseEntity<DMHaBaiDTO> getById(@PathVariable String id, Authentication authentication) {
 		DMHaBaiDTO dto = dtoService.findByID(id);
+
+		System.out.println("✔️ maKH: " + dto.getMaKH());
+		System.out.println("✔️ Authenticated: " + authentication.getName());
+
 		return ResponseEntity.ok(dto);
 	}
 

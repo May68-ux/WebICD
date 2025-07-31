@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.example.demo.dto.ContactForm;
@@ -19,7 +20,10 @@ public class HomeController {
 	@Autowired
 	private VisitCounterService visitCounterService;
 
-	
+	@GetMapping("")
+	public String getIndex() {
+		return "redirect:/Home";
+	}
 
 	@RequestMapping("Home")
 	public String getHome(Model model, Authentication auth) {
@@ -66,10 +70,7 @@ public class HomeController {
 	public String getContact(Locale locale, Model model) {
 
 		String currentLang = locale.getLanguage();
-
-		// Đưa vào model để Thymeleaf có thể sử dụng
 		model.addAttribute("currentLang", currentLang);
-		System.out.println("Current locale: " + locale);
 		return "contact";
 	}
 

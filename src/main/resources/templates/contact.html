@@ -3,13 +3,13 @@
 
 <head>
 	<title th:text="#{contact.title}">Trang mặc định</title>
-	<th:block th:replace="fragments/head :: head"></th:block>
+	<th:block th:replace="~{fragments/head :: head}"></th:block>
 </head>
 
 <body>
 
-	<div th:replace="fragments/header :: header"></div>
-	<div th:replace="fragments/nav :: nav(currentPage='contact')"></div>
+	<div th:replace="~{fragments/header :: header}"></div>
+	<div th:replace="~{fragments/nav :: nav(currentPage='contact')}"></div>
 	<!-- Toast Notification -->
 	<div id="toast" class="toast">
 		<div class="toast-body">
@@ -140,9 +140,9 @@
 		<th:block th:replace="~{fragments/client-section :: client-section}"></th:block>
 
 	</main>
-	<div th:replace="fragments/footer :: footer"></div>
+	<div th:replace="~{fragments/footer :: footer}"></div>
 
-	<div th:replace="fragments/script :: script"></div>
+	<div th:replace="~{fragments/script :: script}"></div>
 	
 </body>
 

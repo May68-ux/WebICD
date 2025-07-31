@@ -41,6 +41,11 @@ public class CustomUserDetails extends User {
 	public DMLogin getUser() {
 		return user;
 	}
+	
+	public String getMaKH() {
+	    return user.getKhachHang().getMaKH();
+	}
+
 
 	@Override
 	public String getPassword() {
