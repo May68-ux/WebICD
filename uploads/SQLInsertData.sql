@@ -1,4 +1,37 @@
-﻿SELECT TOP (1000) [MaCang]
+﻿ INSERT INTO [dbo].[tblDMKhachHang] (
+    [MaKH],
+    [MST],
+    [DiaChi],
+    [DienThoai],
+    [Email],
+    [LienHe],
+    [TenCT],
+    [TrangThai]
+)
+VALUES 
+(
+    '3702670794',
+    '3702670794',
+    N'Số 26 VSIP II-A, Đường số 32, Khu công nghiệp Việt Nam - Singapore II-A, Tỉnh Bình Dương',
+    '0909274859',
+    'yen3.nguyen@tcl.com',
+    N'Nguyễn Thị Yến',
+    N'CÔNG TY TNHH ĐIỆN TỬ THÔNG MINH TCL (VIỆT NAM)',
+    1
+),
+(
+    'nqt',
+    '4343',
+    N'443',
+    '4354354343',
+    'nqtrung@gmail.com',
+    N'dfdsf',
+    N'aaaaa',
+    1
+);
+
+
+SELECT TOP (1000) [MaCang]
       ,[UNLocode]
       ,[TenCang]
   FROM [WebICD].[dbo].[tblDMCang]
