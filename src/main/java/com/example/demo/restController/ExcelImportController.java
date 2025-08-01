@@ -30,7 +30,7 @@ public class ExcelImportController {
 	@Autowired
 	private ExcelImportService excelImportService;
 
-	@PreAuthorize("hasRole('ADMIN') or @securityService.hasAccessToHaBai(#id, authentication)")
+	@PreAuthorize("hasRole('ADMIN')")
 	@PostMapping("/saveData")
 	public ResponseEntity<String> importExcel(@RequestParam("file") MultipartFile file) {
 		logger.info("Yêu cầu importExcel nhận được. Tên file: {}", file.getOriginalFilename());
