@@ -140,3 +140,10 @@ Caused by: org.hibernate.TransientObjectException: persistent instance reference
 	at org.hibernate.event.service.internal.EventListenerGroupImpl.fireEventOnEachListener(EventListenerGroupImpl.java:127)
 	at org.hibernate.internal.SessionImpl.doFlush(SessionImpl.java:1429)
 	... 44 common frames omitted
+2025-08-01 15:56:31.311 [restartedMain] DEBUG o.s.b.w.e.t.TomcatServletWebServerFactory - Code archive: C:\Users\Trung\.m2\repository\org\springframework\boot\spring-boot\3.5.3\spring-boot-3.5.3.jar
+2025-08-01 15:56:31.313 [restartedMain] DEBUG o.s.b.w.e.t.TomcatServletWebServerFactory - Code archive: C:\Users\Trung\.m2\repository\org\springframework\boot\spring-boot\3.5.3\spring-boot-3.5.3.jar
+2025-08-01 15:56:31.314 [restartedMain] DEBUG o.s.b.w.e.t.TomcatServletWebServerFactory - None of the document roots [src/main/webapp, public, static] point to a directory and will be ignored.
+2025-08-01 15:56:31.402 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-08-01 15:56:37.624 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2025-08-01 16:08:44.524 [RMI TCP Connection(20)-127.0.0.1] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-08-01 16:08:44.530 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
