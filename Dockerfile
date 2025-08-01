@@ -13,7 +13,7 @@ RUN mvn dependency:go-offline
 COPY . .
 
 # Build project, bỏ qua test
-RUN mvn clean package -DskipTests
+RUN mvn clean package
 
 # Stage 2: Chạy app với JDK 21 runtime
 FROM eclipse-temurin:21-jre

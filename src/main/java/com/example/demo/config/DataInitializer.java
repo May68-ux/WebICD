@@ -27,6 +27,15 @@ public class DataInitializer {
 		this.khachHangService = khachHangService;
 	}
 
+	@Bean
+	@Order(0)
+	CommandLineRunner testDatabaseConnection(DMLoginDAO dao) {
+		return args -> {
+			long count = dao.count();
+			System.out.println("✅ DB Connection OK. Number of users: " + count);
+		};
+	}
+
 	/**
 	 * Tạo danh sách các quyền (roles) hệ thống nếu chưa có.
 	 *
