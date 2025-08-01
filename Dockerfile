@@ -27,4 +27,4 @@ COPY --from=builder /app/target/*.jar app.jar
 RUN mkdir -p /tmp/uploads
 
 # ENTRYPOINT chạy app và bind port lấy từ biến môi trường PORT (mặc định 8080 nếu PORT không set)
-ENTRYPOINT ["sh", "-c", "java -jar app.jar --server.port=${PORT:-8080} --server.address=0.0.0.0"]
+ENTRYPOINT ["sh", "-c", "java -jar app.jar --server.port=$PORT --server.address=0.0.0.0"]
