@@ -12,6 +12,8 @@ import jakarta.annotation.PostConstruct;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -24,23 +26,47 @@ public class FileScannerService {
 		refreshMetadata();
 	}
 
-	@Value("${file.upload-folder:/app/upload}")
+//	@Value("${file.upload-folder:/app/upload}")
+//	private String folderPath;
+//
+//	@Value("${file.metadata-json-path}")
+//	private String metadataJsonPath;
+
+	@Value("${file.upload-folder:/tmp/uploads}")
 	private String folderPath;
 
-	@Value("${file.metadata-json-path}")
+	@Value("${file.metadata-json-path:/tmp/uploads/files.json}")
 	private String metadataJsonPath;
 
 	private final ObjectMapper objectMapper = new ObjectMapper();
 
 	private List<UploadedFile> cachedFiles = new ArrayList<>();
 
+//
+//	@PostConstruct
+//	public void init() throws IOException {
+//		
+//		// Khi khởi động: scan folder và ghi metadata vào json
+//		refreshMetadata();
+//		System.out.println("=== Upload folder being used: " + folderPath);
+//
+//	}
 	@PostConstruct
 	public void init() throws IOException {
-		
-		// Khi khởi động: scan folder và ghi metadata vào json
+		ensureMetadataFileExists();
 		refreshMetadata();
 		System.out.println("=== Upload folder being used: " + folderPath);
+	}
 
+	private void ensureMetadataFileExists() throws IOException {
+		Path metadataPath = Paths.get(metadataJsonPath);
+		if (!Files.exists(metadataPath.getParent())) {
+			Files.createDirectories(metadataPath.getParent());
+		}
+		if (!Files.exists(metadataPath)) {
+			Files.createFile(metadataPath);
+			Files.writeString(metadataPath, "[]"); // Mảng JSON rỗng
+		}
 	}
 
 	public synchronized List<UploadedFile> scanFiles() {

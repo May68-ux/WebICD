@@ -24,10 +24,7 @@ WORKDIR /app
 COPY --from=builder /app/target/*.jar app.jar
 
 # Tạo thư mục upload nếu app cần
-RUN mkdir -p /app/upload
-
-# Expose port mặc định, chỉ để document, Render sẽ dùng PORT env var
-EXPOSE 8080
+RUN mkdir -p /tmp/uploads
 
 # ENTRYPOINT chạy app và bind port lấy từ biến môi trường PORT (mặc định 8080 nếu PORT không set)
 ENTRYPOINT ["sh", "-c", "java -jar app.jar --server.port=${PORT:-8080} --server.address=0.0.0.0"]

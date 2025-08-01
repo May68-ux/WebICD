@@ -2,12 +2,14 @@ package com.example.demo.services.application;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.dto.NewsArticle;
@@ -20,9 +22,25 @@ public class NewsService {
 	private final ObjectMapper objectMapper;
 	private final Path newsJsonPath;
 
-	public NewsService(ObjectMapper objectMapper) {
+//	public NewsService(ObjectMapper objectMapper) {
+//		this.objectMapper = objectMapper;
+//		this.newsJsonPath = Paths.get(System.getProperty("user.dir"), "uploads", "news.json");
+//	}
+	public NewsService(ObjectMapper objectMapper,
+			@Value("${news.json-path:/tmp/uploads/news.json}") String newsJsonPathStr) throws IOException {
 		this.objectMapper = objectMapper;
-		this.newsJsonPath = Paths.get(System.getProperty("user.dir"), "uploads", "news.json");
+		this.newsJsonPath = Paths.get(newsJsonPathStr);
+		ensureFileExists(this.newsJsonPath);
+	}
+
+	private void ensureFileExists(Path path) throws IOException {
+		if (!Files.exists(path.getParent())) {
+			Files.createDirectories(path.getParent());
+		}
+		if (!Files.exists(path)) {
+			Files.createFile(path);
+			Files.writeString(path, "[]"); // JSON mảng rỗng
+		}
 	}
 
 	public List<NewsArticle> getAllNews() {
