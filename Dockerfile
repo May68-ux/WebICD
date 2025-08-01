@@ -1,4 +1,4 @@
-# Stage 1: Build với Maven chính thức có JDK 21
+# Stage 1: Build với Maven + JDK 21
 FROM maven:3.9.4-eclipse-temurin-21-alpine AS builder
 
 WORKDIR /app
@@ -20,13 +20,14 @@ FROM eclipse-temurin:21-jre
 
 WORKDIR /app
 
-# Tạo thư mục upload trước khi chạy app
-RUN mkdir -p /app/upload && chmod 755 /app/upload
-
 # Copy file jar từ stage build
 COPY --from=builder /app/target/*.jar app.jar
 
+# Tạo thư mục upload nếu app cần
+RUN mkdir -p /app/upload
+
+# Expose port mặc định, chỉ để document, Render sẽ dùng PORT env var
 EXPOSE 8080
 
-ENV PORT=10000
-ENTRYPOINT ["java", "-jar", "app.jar", "--server.port=${PORT}"]
+# ENTRYPOINT chạy app và bind port lấy từ biến môi trường PORT (mặc định 8080 nếu PORT không set)
+ENTRYPOINT ["sh", "-c", "java -jar app.jar --server.port=${PORT:-8080} --server.address=0.0.0.0"]
