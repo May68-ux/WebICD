@@ -3,11 +3,12 @@ package com.example.demo.services.application;
 import com.example.demo.dto.RecruitmentInfo;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -16,19 +17,20 @@ import java.util.stream.Collectors;
 public class RecruitmentService {
 
     private final ObjectMapper objectMapper;
-    private final File recruitmentFile;
+    private final Path recruitmentJsonPath;
 
-    public RecruitmentService(ObjectMapper objectMapper, @Value("${recruitment.json-path}") String recruitmentJsonPath) {
+    public RecruitmentService(ObjectMapper objectMapper) {
         this.objectMapper = objectMapper;
-        this.recruitmentFile = new File(recruitmentJsonPath);
+        this.recruitmentJsonPath = Paths.get(System.getProperty("user.dir"), "uploads", "recruitment.json");
     }
 
     public List<RecruitmentInfo> getRecruitments() {
         try {
-            if (!recruitmentFile.exists()) {
+            File file = recruitmentJsonPath.toFile();
+            if (!file.exists()) {
                 return new ArrayList<>();
             }
-            return objectMapper.readValue(recruitmentFile, new TypeReference<List<RecruitmentInfo>>() {});
+            return objectMapper.readValue(file, new TypeReference<List<RecruitmentInfo>>() {});
         } catch (IOException e) {
             e.printStackTrace();
             return new ArrayList<>();
@@ -44,9 +46,11 @@ public class RecruitmentService {
 
     public void saveOrUpdateRecruitment(RecruitmentInfo recruitment) {
         List<RecruitmentInfo> recruitments = getRecruitments();
+
         if (recruitment.getId() == null || recruitment.getId() == 0) {
-            int newId = recruitments.stream()
-                    .mapToInt(r -> r.getId() != null ? r.getId() : 0)
+            Integer newId = recruitments.stream()
+                    .filter(r -> r.getId() != null)
+                    .mapToInt(RecruitmentInfo::getId)
                     .max()
                     .orElse(0) + 1;
             recruitment.setId(newId);
@@ -58,20 +62,25 @@ public class RecruitmentService {
         }
 
         try {
-            objectMapper.writerWithDefaultPrettyPrinter().writeValue(recruitmentFile, recruitments);
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(recruitmentJsonPath.toFile(), recruitments);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    public void deleteRecruitmentById(Integer id) {
+        List<RecruitmentInfo> recruitments = getRecruitments()
+            .stream()
+            .filter(r -> !r.getId().equals(id))
+            .collect(Collectors.toList());
+
+        try {
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(recruitmentJsonPath.toFile(), recruitments);
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
-    public void deleteRecruitmentById(Integer id) {
-        List<RecruitmentInfo> updatedList = getRecruitments().stream()
-                .filter(r -> !r.getId().equals(id))
-                .collect(Collectors.toList());
-        try {
-            objectMapper.writerWithDefaultPrettyPrinter().writeValue(recruitmentFile, updatedList);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
 }
+
+

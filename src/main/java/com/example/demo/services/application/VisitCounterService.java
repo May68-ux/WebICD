@@ -1,23 +1,24 @@
 package com.example.demo.services.application;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import org.springframework.beans.factory.annotation.Value;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
+
 import org.springframework.stereotype.Service;
 
-import java.io.File;
-import java.io.IOException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
-@Service
+@Service("visitCounterService")
 public class VisitCounterService {
 
 	private final ObjectMapper objectMapper = new ObjectMapper();
-	private final File visitCountFile;
-
+	private final Path storagePath = Paths.get("uploads/visit-count.json");
 	private long visitCount = 0L;
 
-	public VisitCounterService(@Value("${visit-count-path}") String visitCountPath) {
-		this.visitCountFile = new File(visitCountPath);
-		loadFromFile();
+	public VisitCounterService() {
+		loadFromFile(); // Load dữ liệu khi khởi động
 	}
 
 	public synchronized long incrementAndGet() {
@@ -32,20 +33,20 @@ public class VisitCounterService {
 
 	private void loadFromFile() {
 		try {
-			if (visitCountFile.exists()) {
-				visitCount = objectMapper.readValue(visitCountFile, Long.class);
+			if (Files.exists(storagePath)) {
+				visitCount = objectMapper.readValue(storagePath.toFile(), Long.class);
 			}
 		} catch (IOException e) {
-			System.err.println("⚠️ Error loading visit count: " + e.getMessage());
+			System.err.println("⚠️ Không thể load file lượt truy cập: " + e.getMessage());
 		}
 	}
 
 	private void saveToFile() {
 		try {
-			visitCountFile.getParentFile().mkdirs();
-			objectMapper.writeValue(visitCountFile, visitCount);
+			Files.createDirectories(storagePath.getParent()); // Tạo thư mục nếu chưa có
+			objectMapper.writeValue(storagePath.toFile(), visitCount);
 		} catch (IOException e) {
-			System.err.println("⚠️ Error saving visit count: " + e.getMessage());
+			System.err.println("⚠️ Không thể ghi file lượt truy cập: " + e.getMessage());
 		}
 	}
 }
