@@ -35,12 +35,13 @@ public class FileScannerService {
 	private List<UploadedFile> cachedFiles = new ArrayList<>();
 
 	@PostConstruct
-	public void init() throws IOException {
-		
-		// Khi khởi động: scan folder và ghi metadata vào json
-		refreshMetadata();
-		System.out.println("=== Upload folder being used: " + folderPath);
-
+	public void init() {
+		try {
+			refreshMetadata();
+			System.out.println("✅ FileScannerService khởi tạo thành công với folder: " + folderPath);
+		} catch (Exception e) {
+			System.err.println("❌ Lỗi khi khởi tạo FileScannerService: " + e.getMessage());
+		}
 	}
 
 	public synchronized List<UploadedFile> scanFiles() {
@@ -49,40 +50,58 @@ public class FileScannerService {
 	}
 
 	// Scan thư mục và cập nhật metadata file json
-	public synchronized void refreshMetadata() throws IOException {
+	public synchronized void refreshMetadata() {
 		File folder = new File(folderPath);
 
-		if (!folder.exists() || !folder.isDirectory()) {
-			throw new IOException("Upload folder không tồn tại hoặc không phải thư mục: " + folderPath);
-		}
-
-		File[] files = folder.listFiles();
-		List<UploadedFile> fileList = new ArrayList<>();
-
-		if (files != null) {
-			long id = 1;
-			for (File file : files) {
-				if (file.isFile()) {
-					UploadedFile uploadedFile = new UploadedFile();
-					uploadedFile.setId(id++);
-					uploadedFile.setFileName(file.getName());
-					uploadedFile.setFileType(getMimeType(file));
-					uploadedFile.setUploadPath(file.getAbsolutePath());
-					uploadedFile.setUploadDate(new Date(file.lastModified()));
-					uploadedFile.setFileCategory(getFileCategory(file));
-
-					fileList.add(uploadedFile);
+		try {
+			if (!folder.exists()) {
+				boolean created = folder.mkdirs();
+				if (created) {
+					System.out.println("📁 Đã tạo thư mục upload mới: " + folderPath);
+				} else {
+					System.err.println("❌ Không thể tạo thư mục upload: " + folderPath);
+					cachedFiles = new ArrayList<>(); // fallback an toàn
+					return;
 				}
 			}
+
+			if (!folder.isDirectory()) {
+				System.err.println("❌ Đường dẫn upload không phải là thư mục: " + folderPath);
+				cachedFiles = new ArrayList<>();
+				return;
+			}
+
+			File[] files = folder.listFiles();
+			List<UploadedFile> fileList = new ArrayList<>();
+
+			if (files != null) {
+				long id = 1;
+				for (File file : files) {
+					if (file.isFile()) {
+						UploadedFile uploadedFile = new UploadedFile();
+						uploadedFile.setId(id++);
+						uploadedFile.setFileName(file.getName());
+						uploadedFile.setFileType(getMimeType(file));
+						uploadedFile.setUploadPath(file.getAbsolutePath());
+						uploadedFile.setUploadDate(new Date(file.lastModified()));
+						uploadedFile.setFileCategory(getFileCategory(file));
+
+						fileList.add(uploadedFile);
+					}
+				}
+			}
+
+			// Ghi vào JSON
+			File metadataFile = new File(metadataJsonPath);
+			metadataFile.getParentFile().mkdirs();
+			objectMapper.writerWithDefaultPrettyPrinter().writeValue(metadataFile, fileList);
+
+			cachedFiles = fileList;
+
+		} catch (IOException e) {
+			System.err.println("⚠️ Lỗi khi refresh metadata: " + e.getMessage());
+			cachedFiles = new ArrayList<>();
 		}
-
-		// Lưu vào files.json
-		File metadataFile = new File(metadataJsonPath);
-		metadataFile.getParentFile().mkdirs(); // tạo thư mục cha nếu chưa có
-		objectMapper.writerWithDefaultPrettyPrinter().writeValue(metadataFile, fileList);
-
-		// Cập nhật cache
-		cachedFiles = fileList;
 	}
 
 	// Đọc metadata từ file JSON (nếu cần)
