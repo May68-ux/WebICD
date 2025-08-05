@@ -160,7 +160,7 @@
 		<table id="table-chua-habai">
 			<thead>
 				<tr>
-					<th>ID</th>
+					<!--<th>ID</th> -->
 					<th>Số Cont</th>
 					<th>Thông tin tải trọng</th>
 					<th>Booking, loại hàng & loại cont</th>
@@ -172,7 +172,7 @@
 			</thead>
 			<tbody>
 				<tr th:each="item : ${chuaHaBaiList}" class="highlight">
-					<td th:text="${item.id}">1</td>
+					<!--<td th:text="${item.id}">1</td> -->
 					<td th:text="${item.soCont}">Số Cont</td>
 					<td>
 						<div><strong>MGW:</strong> <span th:text="${item.MGW}">0</span></div>
@@ -210,7 +210,7 @@
 		<table id="table-da-habai">
 			<thead>
 				<tr>
-					<th>ID</th>
+					<!-- <th>ID</th> -->
 					<th>Số Cont</th>
 					<th>Thông tin cân</th>
 					<th>Thông tin lô hàng</th>
@@ -222,7 +222,7 @@
 			</thead>
 			<tbody>
 				<tr th:each="item : ${daHaBaiList}" class="highlight">
-					<td th:text="${item.id}">1</td>
+					<!--<td th:text="${item.id}">1</td> -->
 					<td th:text="${item.soCont}">Số Cont</td>
 					<td>
 						<div><strong>MGW:</strong> <span th:text="${item.MGW}">0</span></div>
