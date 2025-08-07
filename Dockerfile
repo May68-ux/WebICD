@@ -1,30 +1,9 @@
-# Stage 1: Build với Maven + JDK 21
-FROM maven:3.9.4-eclipse-temurin-21-alpine AS builder
+FROM openjdk:21-jdk
 
 WORKDIR /app
 
-# Copy pom.xml và tải dependencies (cache build nhanh hơn)
-COPY pom.xml .
-RUN mkdir src && echo " " > src/placeholder.txt
+COPY target/WebCangICD-0.0.1-SNAPSHOT.jar app.jar
 
-RUN mvn dependency:go-offline
+EXPOSE 8080
 
-# Copy toàn bộ source code
-COPY . .
-
-# Build project, bỏ qua test
-RUN mvn clean package -DskipTests
-
-# Stage 2: Chạy app với JDK 21 runtime
-FROM eclipse-temurin:21-jre
-
-WORKDIR /app
-
-# Copy file jar từ stage build
-COPY --from=builder /app/target/*.jar app.jar
-
-# Tạo thư mục upload nếu app cần
-RUN mkdir -p /tmp/uploads
-
-# ENTRYPOINT chạy app và bind port lấy từ biến môi trường PORT trên render mặc định sẽ khác(mặc định 8080 nếu PORT không set)
-ENTRYPOINT ["sh", "-c", "java -jar app.jar --server.port=$PORT --server.address=0.0.0.0"]
+ENTRYPOINT ["java", "-jar", "app.jar"]

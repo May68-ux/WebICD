@@ -30,14 +30,23 @@ public class ExcelImportController {
 	@Autowired
 	private ExcelImportService excelImportService;
 
+	@PreAuthorize("hasRole('ADMIN')")
 	@PostMapping("/saveData")
 	public ResponseEntity<String> importExcel(@RequestParam("file") MultipartFile file) {
 		logger.info("Yêu cầu importExcel nhận được. Tên file: {}", file.getOriginalFilename());
+		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+
+		if (!(auth.getPrincipal() instanceof CustomUserDetails cud)) {
+			logger.warn("Người dùng chưa đăng nhập hoặc thông tin không hợp lệ.");
+			return ResponseEntity.status(401).body("Chưa đăng nhập");
+		}
 
 		if (file.isEmpty()) {
 			logger.warn("Người dùng gửi file rỗng");
 			return ResponseEntity.badRequest().body("Vui lòng chọn file Excel");
 		}
+
+		logger.info("User {} đang thực hiện import Danh mục. File: {}", cud.getUsername(), file.getOriginalFilename());
 
 		try {
 			excelImportService.importDMLoaiContFromExcel(file);
@@ -61,10 +70,8 @@ public class ExcelImportController {
 			return ResponseEntity.status(401).body("Chưa đăng nhập");
 		}
 		String ip = request.getRemoteAddr();
-		logger.info("User {} (IP: {}) gửi yêu cầu import HaBaiCT. File: {}", cud.getUsername(), ip,
-				file.getOriginalFilename());
+		logger.info("User {} (IP: {}) bắt đầu import HaBaiCT. File: {}", cud.getUsername(), ip, file.getOriginalFilename());
 
-		logger.info("User {} đang thực hiện import HaBaiCT. File: {}", cud.getUsername(), file.getOriginalFilename());
 
 		try {
 			excelImportService.importHaBaiCTFromExcel(file, cud.getUser(), request);

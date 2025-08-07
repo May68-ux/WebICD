@@ -73,7 +73,6 @@ public class HaBaiCTServiceImpl implements HaBaiCTService {
 	@Override
 	public List<HaBaiCT> findByKhachHangMaKH(String maKH) {
 		List<HaBaiCT> ct = dao.findByKhachHangMaKH(maKH);
-		System.out.println(ct);
 		return dao.findByKhachHangMaKH(maKH);
 	}
 

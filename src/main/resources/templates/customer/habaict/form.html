@@ -258,6 +258,9 @@
 				<div class="collapse navbar-collapse" id=navbarNavDropdown>
 					<ul class="navbar-nav ms-auto">
 						<li class=nav-item>
+							<a class=nav-link th:href=@{/import-page}>🗂️ Import</a>
+						</li>
+						<li class=nav-item>
 							<a class=nav-link th:href=@{/customer/habaict}>📋 Danh sách</a>
 						</li>
 						<li class=nav-item th:if="${#authorization.expression('!isAuthenticated()')}">
@@ -411,54 +414,54 @@
 	<script src=https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js></script>
 	<script>$(document).ready((function () {$(".select2").select2({placeholder: "Chọn một giá trị", allowClear: !0, width: "100%"})}))
 		const tareInput = document.getElementById("tare");
-		 const vgmInput = document.getElementById("vgm");
-		 const mgwInput = document.getElementById("mgw");
+		const vgmInput = document.getElementById("vgm");
+		const mgwInput = document.getElementById("mgw");
 
-		 const tareError = document.getElementById("tareError");
-		 const vgmError = document.getElementById("vgmError");
-		 const mgwError = document.getElementById("mgwError");
+		const tareError = document.getElementById("tareError");
+		const vgmError = document.getElementById("vgmError");
+		const mgwError = document.getElementById("mgwError");
 
-		 function validateWeights() {
-		   const tare = parseInt(tareInput.value) || 0;
-		   const vgm = parseInt(vgmInput.value) || 0;
-		   const mgw = parseInt(mgwInput.value) || 0;
+		function validateWeights() {
+			const tare = parseInt(tareInput.value) || 0;
+			const vgm = parseInt(vgmInput.value) || 0;
+			const mgw = parseInt(mgwInput.value) || 0;
 
-		   let hasError = false;
+			let hasError = false;
 
-		   // TARE VALIDATION
-		   if (tare > 5000) {
-		     tareError.textContent = "Tare không được lớn hơn 5000 kg.";
-		     hasError = true;
-		   } else {
-		     tareError.textContent = "";
-		   }
+			// TARE VALIDATION
+			if (tare > 5000) {
+				tareError.textContent = "Tare không được lớn hơn 5000 kg.";
+				hasError = true;
+			} else {
+				tareError.textContent = "";
+			}
 
-		   // VGM VALIDATION
-		   if (vgm <= 0) {
-		     vgmError.textContent = "VGM phải lớn hơn 0.";
-		     hasError = true;
-		   } else {
-		     vgmError.textContent = "";
-		   }
+			// VGM VALIDATION
+			if (vgm <= 0) {
+				vgmError.textContent = "VGM phải lớn hơn 0.";
+				hasError = true;
+			} else {
+				vgmError.textContent = "";
+			}
 
-		   // MGW CALCULATION & VALIDATION
-		   const expectedMGW = tare + vgm;
-		   mgwInput.value = expectedMGW; // auto-fill MGW
+			// MGW CALCULATION & VALIDATION
+			const expectedMGW = tare + vgm;
+			mgwInput.value = expectedMGW; // auto-fill MGW
 
-		   if (mgw !== expectedMGW) {
-		     mgwError.textContent = "MGW phải bằng Tare + VGM = " + expectedMGW + " kg.";
-		     hasError = true;
-		   } else {
-		     mgwError.textContent = "";
-		   }
+			if (mgw !== expectedMGW) {
+				mgwError.textContent = "MGW phải bằng Tare + VGM = " + expectedMGW + " kg.";
+				hasError = true;
+			} else {
+				mgwError.textContent = "";
+			}
 
-		   return !hasError;
-		 }
+			return !hasError;
+		}
 
-		 tareInput.addEventListener("input", validateWeights);
-		 vgmInput.addEventListener("input", validateWeights);
+		tareInput.addEventListener("input", validateWeights);
+		vgmInput.addEventListener("input", validateWeights);
 
-		 window.addEventListener("load", validateWeights);
+		window.addEventListener("load", validateWeights);
 	</script>
 </body>
 

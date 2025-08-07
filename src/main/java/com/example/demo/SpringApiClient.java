@@ -7,7 +7,7 @@ import java.util.Map;
 
 public class SpringApiClient {
 
-	private static final String BASE_URL = "http://localhost:8080/api";
+	private static final String BASE_URL = "http://192.168.50.18:8080/api";
 
 	public static void main(String[] args) {
 		RestTemplate restTemplate = new RestTemplate();

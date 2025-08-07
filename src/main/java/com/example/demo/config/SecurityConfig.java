@@ -70,6 +70,33 @@ public class SecurityConfig {
 	 * @throws Exception nếu cấu hình sai
 	 */
 	@Bean
+	@Order(0)
+	SecurityFilterChain importApiSecurityFilterChain(HttpSecurity http) throws Exception {
+	    http
+	        .securityMatcher("/api/import/**") // chỉ áp dụng cho import
+	        .csrf(csrf -> csrf.disable())
+	        .authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+	        .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
+	        .formLogin(form -> form
+	            .loginPage("/login")
+	            .successHandler(successHandler)
+	            .failureHandler(denyFailureHandler)
+	            .permitAll()
+	        )
+	        .logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/login?logout"))
+	        .exceptionHandling(exception -> exception
+	            .authenticationEntryPoint((request, response, authException) -> {
+	                response.setContentType("application/json;charset=UTF-8");
+	                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+	                response.getWriter().write("{\"error\": \"Unauthorized\", \"message\": \"" + authException.getMessage() + "\"}");
+	            })
+	            .accessDeniedHandler(accessDeniedHandler)
+	        );
+
+	    return http.build();
+	}
+
+	@Bean
 	@Order(1)
 	SecurityFilterChain apiSecurityFilterChain(HttpSecurity http) throws Exception {
 		JwtAuthenticationFilter jwtFilter = new JwtAuthenticationFilter(tokenProvider, customUserDetailsService);
@@ -114,11 +141,14 @@ public class SecurityConfig {
 						"/admin/assets/**",
 						"/user/assets/**", 
 						"/admin/api/**", 
-						"/admin/api/login.html")
-				.permitAll()
+						"/admin/api/login.html",
+						"/user/api/**").permitAll()
 				.requestMatchers("/admin/recruitment/**", "/admin/news/**", "/admin/home").hasAnyRole("ADMIN", "ADMIN_LIMITED")
 				.requestMatchers("/admin/**").hasRole("ADMIN")
-				.requestMatchers("/customer/**").authenticated()
+				.requestMatchers(
+						"/customer/**",
+						"/import-page",
+						"/api/import/**").authenticated()
 				.anyRequest().permitAll())
 				.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
