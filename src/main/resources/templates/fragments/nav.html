@@ -58,7 +58,7 @@
 
 					<!-- Đăng nhập -->
 					<li th:if="${#authorization.expression('!isAuthenticated()')}">
-						<a th:href="@{/login}" th:classappend="${currentPage == 'login'} ? 'active'">Đăng nhập</a>
+						<a th:href="@{/login}" th:classappend="${currentPage == 'login'} ? 'active'" th:text="#{menu.login}">Đăng nhập</a>
 					</li>
 
 					<!-- Khi đã đăng nhập -->
