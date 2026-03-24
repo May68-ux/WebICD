@@ -48,10 +48,9 @@ public class SecurityConfig {
 
 	@Autowired
 	private CustomAccessDeniedHandler accessDeniedHandler;
-	
+
 	@Autowired
 	private CustomAuthenticationFailureHandler denyFailureHandler;
-
 
 	public SecurityConfig(CustomUserDetailsService customUserDetailsService,
 			CustomAuthenticationSuccessHandler successHandler, JwtTokenProvider tokenProvider,
@@ -72,28 +71,27 @@ public class SecurityConfig {
 	@Bean
 	@Order(0)
 	SecurityFilterChain importApiSecurityFilterChain(HttpSecurity http) throws Exception {
-	    http
-	        .securityMatcher("/api/import/**") // chỉ áp dụng cho import
-	        .csrf(csrf -> csrf.disable())
-	        .authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
-	        .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
-	        .formLogin(form -> form
-	            .loginPage("/login")
-	            .successHandler(successHandler)
-	            .failureHandler(denyFailureHandler)
-	            .permitAll()
-	        )
-	        .logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/login?logout"))
-	        .exceptionHandling(exception -> exception
-	            .authenticationEntryPoint((request, response, authException) -> {
-	                response.setContentType("application/json;charset=UTF-8");
-	                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-	                response.getWriter().write("{\"error\": \"Unauthorized\", \"message\": \"" + authException.getMessage() + "\"}");
-	            })
-	            .accessDeniedHandler(accessDeniedHandler)
-	        );
+		http
+				.securityMatcher("/api/import/**") // chỉ áp dụng cho import
+				.csrf(csrf -> csrf.disable())
+				.authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+				.sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
+				.formLogin(form -> form
+						.loginPage("/login")
+						.successHandler(successHandler)
+						.failureHandler(denyFailureHandler)
+						.permitAll())
+				.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/login?logout"))
+				.exceptionHandling(exception -> exception
+						.authenticationEntryPoint((request, response, authException) -> {
+							response.setContentType("application/json;charset=UTF-8");
+							response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+							response.getWriter().write("{\"error\": \"Unauthorized\", \"message\": \""
+									+ authException.getMessage() + "\"}");
+						})
+						.accessDeniedHandler(accessDeniedHandler));
 
-	    return http.build();
+		return http.build();
 	}
 
 	@Bean
@@ -114,7 +112,7 @@ public class SecurityConfig {
 								"/api/hangtau/**",
 								"/api/habai",
 								"/api/habai/**").permitAll()
-						.anyRequest().authenticated())
+								.anyRequest().authenticated())
 				.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class).exceptionHandling(
 						exception -> exception.authenticationEntryPoint((request, response, authException) -> {
 							response.setContentType("application/json;charset=UTF-8");
@@ -132,29 +130,56 @@ public class SecurityConfig {
 		http.cors(cors -> cors.disable()).csrf(csrf -> csrf.disable());
 
 		http.authorizeHttpRequests(auth -> auth
+				// ── Static assets ────────────────────────────────────────────
 				.requestMatchers(
-						"/css/**", 
-						"/js/**", 
-						"/images/**", 
-						"/webjars/**", 
-						"/favicon.ico", 
+						"/css/**",
+						"/js/**",
+						"/images/**",
+						"/webjars/**",
+						"/favicon.ico",
 						"/admin/assets/**",
-						"/user/assets/**", 
-						"/admin/api/**", 
+						"/user/assets/**",
+						"/admin/api/**",
 						"/admin/api/login.html",
-						"/user/api/**").permitAll()
-				.requestMatchers("/admin/recruitment/**", "/admin/news/**", "/admin/home").hasAnyRole("ADMIN", "ADMIN_LIMITED")
+						"/user/api/**")
+				.permitAll()
+				// ── Public frontend pages ────────────────────────────────────
+				.requestMatchers(
+						"/",
+						"/index",
+						"/Home",
+						"/news/**",
+						"/recruitment",
+						"/contact",
+						"/service",
+						"/legal-documents",
+						"/download/**",
+						"/view-image/**",
+						"/login",
+						"/chat")
+				.permitAll()
+				// ── Public API endpoints (search widgets, no auth needed) ────
+				.requestMatchers(
+						"/api/cang/search",
+						"/api/tau/search")
+				.permitAll()
+				// ── Role-restricted admin pages ──────────────────────────────
+				.requestMatchers("/admin/recruitment/**", "/admin/news/**", "/admin/home")
+				.hasAnyRole("ADMIN", "ADMIN_LIMITED")
 				.requestMatchers("/admin/**").hasRole("ADMIN")
+				// ── Authenticated customer / import area ─────────────────────
 				.requestMatchers(
 						"/customer/**",
 						"/import-page",
-						"/api/import/**").authenticated()
-				.anyRequest().permitAll())
+						"/api/import/**")
+				.authenticated()
+				// ── DEFAULT DENY: every other endpoint requires login ─────────
+				.anyRequest().authenticated())
 				.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
 		http.formLogin(form -> form
 				.loginPage("/login")
-				.successHandler(successHandler) 
+				.successHandler(successHandler)
 				.failureHandler(denyFailureHandler).permitAll());
 
 		http.logout(logout -> logout

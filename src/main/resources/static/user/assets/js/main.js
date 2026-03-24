@@ -6,7 +6,7 @@
 * License: https://bootstrapmade.com/license/
 */
 
-(function() {
+(function () {
 	"use strict";
 
 	/**
@@ -52,7 +52,7 @@
 	 * Toggle mobile nav dropdowns
 	 */
 	document.querySelectorAll('.navmenu .toggle-dropdown').forEach(navmenu => {
-		navmenu.addEventListener('click', function(e) {
+		navmenu.addEventListener('click', function (e) {
 			e.preventDefault();
 			this.parentNode.classList.toggle('active');
 			this.parentNode.nextElementSibling.classList.toggle('dropdown-active');
@@ -113,7 +113,7 @@
 	 * Init swiper sliders
 	 */
 	function initSwiper() {
-		document.querySelectorAll(".init-swiper").forEach(function(swiperElement) {
+		document.querySelectorAll(".init-swiper").forEach(function (swiperElement) {
 			let config = JSON.parse(
 				swiperElement.querySelector(".swiper-config").innerHTML.trim()
 			);
@@ -138,13 +138,13 @@
 	/**
 	 * Init isotope layout and filters
 	 */
-	document.querySelectorAll('.isotope-layout').forEach(function(isotopeItem) {
+	document.querySelectorAll('.isotope-layout').forEach(function (isotopeItem) {
 		let layout = isotopeItem.getAttribute('data-layout') ?? 'masonry';
 		let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
 		let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
 
 		let initIsotope;
-		imagesLoaded(isotopeItem.querySelector('.isotope-container'), function() {
+		imagesLoaded(isotopeItem.querySelector('.isotope-container'), function () {
 			initIsotope = new Isotope(isotopeItem.querySelector('.isotope-container'), {
 				itemSelector: '.isotope-item',
 				layoutMode: layout,
@@ -153,8 +153,8 @@
 			});
 		});
 
-		isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filters) {
-			filters.addEventListener('click', function() {
+		isotopeItem.querySelectorAll('.isotope-filters li').forEach(function (filters) {
+			filters.addEventListener('click', function () {
 				isotopeItem.querySelector('.isotope-filters .filter-active').classList.remove('filter-active');
 				this.classList.add('filter-active');
 				initIsotope.arrange({
@@ -193,7 +193,7 @@
 	/**
 	 * Correct scrolling position upon page load for URLs containing hash links.
 	 */
-	window.addEventListener('load', function(e) {
+	window.addEventListener('load', function (e) {
 		if (window.location.hash) {
 			if (document.querySelector(window.location.hash)) {
 				setTimeout(() => {
@@ -232,7 +232,7 @@
 
 	/*chatbot*/
 
-	$(document).ready(function() {
+	$(document).ready(function () {
 
 
 
@@ -263,17 +263,17 @@
 		}
 
 		function appendAIMessage(message) {
-		  const htmlSafe = message.replace(/\n/g, '<br>');
-		  $messages.append(`<div class="chat-message bot">AI: ${htmlSafe}</div>`);
-		  $messages.scrollTop($messages[0].scrollHeight);
-		  saveChatToSession();
+			const htmlSafe = message.replace(/\n/g, '<br>');
+			$messages.append(`<div class="chat-message bot">AI: ${htmlSafe}</div>`);
+			$messages.scrollTop($messages[0].scrollHeight);
+			saveChatToSession();
 		}
 
 		function appendUserMessage(message) {
-		  const htmlSafe = message.replace(/\n/g, '<br>');
-		  $messages.append(`<div class="chat-message user">Bạn: ${htmlSafe}</div>`);
-		  $messages.scrollTop($messages[0].scrollHeight);
-		  saveChatToSession();
+			const htmlSafe = message.replace(/\n/g, '<br>');
+			$messages.append(`<div class="chat-message user">Bạn: ${htmlSafe}</div>`);
+			$messages.scrollTop($messages[0].scrollHeight);
+			saveChatToSession();
 		}
 
 		$icon.click(() => {
@@ -310,16 +310,6 @@
 		});
 	});
 
-
-	// sau 15 phút (15*60*1000 ms) gọi logout
-	setTimeout(() => {
-		fetch('/logout', {
-			method: 'POST',
-			credentials: 'include'
-		}).then(() => {
-			window.location.href = '/Home'; // chuyển về Home sau logout
-		});
-	}, 15 * 60 * 1000);
 
 	let timeout;
 
