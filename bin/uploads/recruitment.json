@@ -1,0 +1,15 @@
+[ {
+  "active" : true,
+  "titleKey" : "Developer",
+  "description" : null,
+  "noteKey" : "Note for Developer",
+  "id" : 1,
+  "position" : "Backend Developer"
+}, {
+  "active" : true,
+  "titleKey" : "Tester",
+  "description" : "Kiểm thử phần mềm frontend/backend",
+  "noteKey" : "Lưu ý về kỳ hạn ứng tuyển",
+  "id" : 2,
+  "position" : "QA Engineer"
+} ]

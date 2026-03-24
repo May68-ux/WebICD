@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration scan="true">
+
+    <property name="LOG_PATTERN" value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"/>
+    <property name="LOG_PATH" value="logs"/>
+
+    <!-- Console appender -->
+   <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+        <pattern>
+            %d{HH:mm:ss.SSS} [%thread] %highlight(%-5level) %logger{36} - %msg%n
+        </pattern>
+    </encoder>
+</appender>
+
+
+	<!-- File appender -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/application.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/application-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+	<!-- Giảm log Hibernate ORM deprecation xuống ERROR -->
+    <logger name="org.hibernate.orm.deprecation" level="ERROR"/>
+
+	<!-- Giảm log Spring Security cảnh báo xuống ERROR -->
+    <logger name="org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer" level="ERROR"/>
+
+
+	<!-- Giảm tất cả các thư viện bên thứ 3 xuống WARN -->
+    <logger name="org" level="WARN" />
+    <logger name="javax" level="WARN" />
+    <logger name="com.zaxxer" level="WARN" />
+    <logger name="com.zaxxer.hikari" level="WARN" />
+    <logger name="org.apache" level="WARN" />
+    <logger name="org.hibernate" level="WARN" />
+    <logger name="org.springframework" level="WARN" />
+    <logger name="org.springframework.security" level="WARN" />
+
+	<!-- Riêng package project, giữ DEBUG -->
+    <logger name="com.nguyenle" level="DEBUG" />
+
+	<!-- Root log level chỉ WARN trở lên -->
+    <root level="WARN">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="FILE" />
+    </root>
+
+	<!-- Spring profile dev: nâng log project lên DEBUG -->
+    <springProfile name="dev">
+        <logger name="com.nguyenle" level="DEBUG" />
+        <root level="WARN" />
+    </springProfile>
+
+	<!-- Spring profile prod: nghiêm ngặt, WARN trở lên -->
+    <springProfile name="prod">
+        <root level="WARN" />
+    </springProfile>
+
+</configuration>

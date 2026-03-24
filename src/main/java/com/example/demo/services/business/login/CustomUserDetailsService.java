@@ -15,13 +15,13 @@ public class CustomUserDetailsService implements UserDetailsService {
 
 	public CustomUserDetailsService(DMLoginDAO dao) {
 		this.dao = dao;
-		System.out.println("✅ CustomUserDetailsService initialized");
+		System.out.println("CustomUserDetailsService initialized");
 	}
 
 	@Override
 	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 		DMLogin user = dao.findById(username)
-				.orElseThrow(() -> new UsernameNotFoundException("❌ Không tìm thấy người dùng"));
+				.orElseThrow(() -> new UsernameNotFoundException("Không tìm thấy người dùng"));
 		return new CustomUserDetails(user);
 	}
 

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Danh sách Hạ Bãi Chi Tiết</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			padding: 20px;
+			background-color: #f7f7f7;
+		}
+
+		h1 {
+			color: #2c3e50;
+			margin-bottom: 20px;
+		}
+
+		.actions {
+			margin-bottom: 20px;
+		}
+
+		.actions a {
+			background-color: #28a745;
+			color: #fff;
+			padding: 8px 14px;
+			text-decoration: none;
+			border-radius: 4px;
+			font-weight: bold;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			font-size: 14px;
+			background-color: white;
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+			margin-bottom: 40px;
+		}
+
+		th,
+		td {
+			border: 1px solid #ccc;
+			padding: 8px 10px;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		th {
+			background-color: #f0f0f0;
+			color: #333;
+		}
+
+		.highlight {
+			background-color: #fcfcfc;
+		}
+
+		.boolean-check {
+			font-size: 18px;
+			text-align: center;
+		}
+
+		.action-links a {
+			margin-right: 8px;
+			color: #007bff;
+			text-decoration: none;
+		}
+
+		.action-links a:hover {
+			text-decoration: underline;
+		}
+
+		.nowrap {
+			white-space: nowrap;
+		}
+
+		tbody tr:nth-child(odd) {
+			background-color: #f9f9f9;
+			/* màu nền cho hàng lẻ */
+		}
+
+		tbody tr:nth-child(even) {
+			background-color: #ffffff;
+			/* màu nền cho hàng chẵn */
+		}
+
+		:root {
+			--odd-color-: #ffffff;
+			--even-color-: rgb(167, 167, 167);
+
+		}
+
+		#table-chua-habai tbody tr:nth-child(even) {
+			background-color: var(--even-color-);
+		}
+
+		#table-chua-habai tbody tr:nth-child(odd) {
+			background-color: var(--odd-color-);
+		}
+
+		#table-da-habai tbody tr:nth-child(even) {
+			background-color: var(--even-color-);
+		}
+
+		#table-da-habai tbody tr:nth-child(odd) {
+			background-color: var(--odd-color-);
+		}
+
+
+		#hangTauTable tbody tr:nth-child(even) {
+			background-color: var(--even-color-);
+		}
+
+		#hangTauTable tbody tr:nth-child(odd) {
+			background-color: var(--odd-color-);
+		}
+
+
+		#loaiContTable tbody tr:nth-child(even) {
+			background-color: var(--even-color-);
+		}
+
+		#loaiContTable tbody tr:nth-child(odd) {
+			background-color: var(--odd-color-);
+		}
+
+		#tauTable tbody tr:nth-child(even) {
+			background-color: var(--even-color-);
+		}
+
+		#cangTable tbody tr:nth-child(odd) {
+			background-color: var(--odd-color-);
+		}
+
+		#cangTable tbody tr:nth-child(even) {
+			background-color: var(--even-color-);
+		}
+
+		#tauTable tbody tr:nth-child(odd) {
+			background-color: var(--odd-color-);
+		}
+
+		a {
+			text-decoration: none;
+		}
+
+		ul {
+			list-style: none;
+		}
+
+		.user-menu {
+			position: absolute;
+			top: 20px;
+			right: 30px;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+			z-index: 10000;
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		}
+
+		.user-menu .nav-item {
+			position: relative;
+		}
+
+		.nav-link {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			background: #fff;
+			padding: 6px 12px;
+			border-radius: 30px;
+			border: 1px solid #ccc;
+			color: #333;
+			cursor: pointer;
+			font-weight: 600;
+			transition: background-color 0.25s ease, box-shadow 0.25s ease;
+			user-select: none;
+		}
+
+		.nav-link:hover,
+		.nav-link:focus {
+			background-color: #f0f4f8;
+			box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+			outline: none;
+		}
+
+		.user-avatar {
+			width: 30px;
+			height: 30px;
+			background-color: #28a745;
+			color: white;
+			font-size: 18px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			border-radius: 50%;
+			user-select: none;
+		}
+
+		.username {
+			font-size: 14px;
+		}
+
+		.dropdown-icon {
+			transition: transform 0.3s ease;
+			user-select: none;
+		}
+
+		.nav-item.dropdown:hover .dropdown-icon,
+		.nav-item.dropdown:focus-within .dropdown-icon {
+			transform: rotate(180deg);
+		}
+
+		.dropdown-menu {
+			position: absolute;
+			top: calc(100% + 8px);
+			right: 0;
+			background: white;
+			border-radius: 8px;
+			box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+			padding: 8px 0;
+			min-width: 140px;
+			opacity: 0;
+			visibility: hidden;
+			transform: translateY(-10px);
+			transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+			z-index: 1000;
+		}
+
+		.nav-item.dropdown:hover .dropdown-menu,
+		.nav-item.dropdown:focus-within .dropdown-menu {
+			opacity: 1;
+			visibility: visible;
+			transform: translateY(0);
+		}
+
+		.dropdown-menu li {
+			padding: 0;
+			margin: 0;
+		}
+
+		.dropdown-item {
+			display: block;
+			width: 100%;
+			padding: 10px 20px;
+			color: #dc3545;
+			background: none;
+			border: none;
+			text-align: left;
+			font-weight: 700;
+			cursor: pointer;
+			transition: background-color 0.25s ease;
+			user-select: none;
+		}
+
+		.dropdown-item:hover,
+		.dropdown-item:focus {
+			background-color: #28a745;
+			color: white;
+			outline: none;
+		}
+
+		/* Responsive - thu gọn trên mobile */
+		@media (max-width: 480px) {
+			.user-menu {
+				position: static;
+				justify-content: flex-end;
+				margin-bottom: 20px;
+			}
+
+			.nav-link {
+				padding: 6px 8px;
+				font-size: 13px;
+			}
+
+			.username {
+				display: none;
+				/* ẩn tên user để tiết kiệm không gian */
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<h1>📦 Danh sách Hạ Bãi Chi Tiết</h1>
+
+	<ul class="user-menu">
+		<li class="nav-item dropdown" th:if="${#authorization.expression('isAuthenticated()')}">
+			<a class="nav-link dropdown-toggle" th:href="@{/customer/list-fragment}" id="userDropdown" role="button" aria-expanded="false"
+				aria-haspopup="true">
+				<div class="user-avatar">👤</div>
+				<span class="username" th:text="${#authentication.name}">User</span>
+				<svg class="dropdown-icon" width="12" height="8" viewBox="0 0 12 8" fill="none"
+					xmlns="http://www.w3.org/2000/svg">
+					<path d="M1 1L6 6L11 1" stroke="#555" stroke-width="2" stroke-linecap="round"
+						stroke-linejoin="round" />
+				</svg>
+			</a>
+			<ul class="dropdown-menu" aria-labelledby="userDropdown">
+				<li>
+					<form th:action="@{/logout}" method="post" class="logout-form">
+						<button type="submit" class="dropdown-item">🚪 Đăng xuất</button>
+					</form>
+				</li>
+			</ul>
+		</li>
+	</ul>
+
+
+	<div class="actions">
+		<a th:href="@{/customer/habaict/create}">➕ Thêm mới</a>
+		<!--<a th:href="@{/Home}">🏠 Trở về trang chủ</a>-->
+	</div>
+
+	<th:block th:replace="~{customer/fragment-catagories/nav :: navCata}"></th:block>
+
+	<div id="contentArea">
+		<!-- Nội dung bảng mặc định được hiển thị ở đây -->
+
+		<!-- BẢNG: CHƯA HẠ BÃI -->
+		<h2>📂 Chưa hạ bãi</h2>
+		<table id="table-chua-habai">
+			<thead>
+				<tr>
+					<!--<th>ID</th> -->
+					<th>Số Cont</th>
+					<th>Thông tin tải trọng</th>
+					<th>Booking, loại hàng & loại cont</th>
+					<th>Thông tin tàu & chuyến</th>
+					<th>Cảng</th>
+					<th>Seal</th>
+					<th>Thao tác</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="item : ${chuaHaBaiList}" class="highlight">
+					<!--<td th:text="${item.id}">1</td> -->
+					<td th:text="${item.soCont}">Số Cont</td>
+					<td>
+						<div><strong>MGW:</strong> <span th:text="${item.MGW}">0</span></div>
+						<div><strong>Tare:</strong> <span th:text="${item.tare}">0</span></div>
+						<div><strong>VGM:</strong> <span th:text="${item.VGM}">0</span></div>
+					</td>
+					<td>
+						<div><strong>Booking:</strong> <span th:text="${item.booking}"></span></div>
+						<div><strong>Loại Hàng:</strong> <span th:text="${item.loaiHang}"></span></div>
+						<div><strong>Loại Cont:</strong> <span th:text="${item.loaiCont?.ISO}">--</span></div>
+					</td>
+					<td>
+						<div><strong>Hãng Tàu:</strong> <span th:text="${item.hangTau?.tenHT}">--</span></div>
+						<div><strong>Tàu:</strong> <span th:text="${item.tau?.tenTau}">--</span></div>
+						<div><strong>Chuyến:</strong> <span th:text="${item.chuyen}"></span></div>
+					</td>
+					<td>
+						<div><strong>Đích:</strong> <span th:text="${item.cangDich?.tenCang}">--</span></div>
+						<div><strong>CT:</strong> <span th:text="${item.cangCT}">--</span></div>
+					</td>
+					<td th:text="${item.seal}">Seal</td>
+					<td class="action-links">
+						<a th:href="@{'/customer/habaict/edit/' + ${item.id} + '/' + ${item.soCont}}">✏️ Sửa</a>
+						<a th:href="@{'/customer/habaict/delete/' + ${item.id} + '/' + ${item.soCont}}"
+							onclick="return confirm('Bạn có chắc chắn muốn xóa bản ghi này?')">🗑️ Xóa</a>
+						<a th:href="@{'/customer/habaict/print/' + ${item.id} + '/' + ${item.soCont}}">🖨️ In</a>
+
+					</td>
+				</tr>
+			</tbody>
+		</table>
+
+		<!-- BẢNG: ĐÃ HẠ BÃI -->
+		<h2>✅ Đã hạ bãi</h2>
+		<table id="table-da-habai">
+			<thead>
+				<tr>
+					<!-- <th>ID</th> -->
+					<th>Số Cont</th>
+					<th>Thông tin cân</th>
+					<th>Thông tin lô hàng</th>
+					<th>Thông tin tàu</th>
+					<th>Cảng</th>
+					<th>Seal</th>
+					<th>Thao tác</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="item : ${daHaBaiList}" class="highlight">
+					<!--<td th:text="${item.id}">1</td> -->
+					<td th:text="${item.soCont}">Số Cont</td>
+					<td>
+						<div><strong>MGW:</strong> <span th:text="${item.MGW}">0</span></div>
+						<div><strong>Tare:</strong> <span th:text="${item.tare}">0</span></div>
+						<div><strong>VGM:</strong> <span th:text="${item.VGM}">0</span></div>
+					</td>
+					<td>
+						<div><strong>Booking:</strong> <span th:text="${item.booking}"></span></div>
+						<div><strong>Loại Hàng:</strong> <span th:text="${item.loaiHang}"></span></div>
+						<div><strong>Loại Cont:</strong> <span th:text="${item.loaiCont?.MaSo}">--</span></div>
+					</td>
+					<td>
+						<div><strong>Hãng:</strong> <span th:text="${item.hangTau?.tenHT}">--</span></div>
+						<div><strong>Tàu:</strong> <span th:text="${item.tau?.tenTau}">--</span></div>
+						<div><strong>Chuyến:</strong> <span th:text="${item.chuyen}"></span></div>
+					</td>
+					<td>
+						<div><strong>Đích:</strong> <span th:text="${item.cangDich?.tenCang}">--</span></div>
+						<div><strong>CT:</strong> <span th:text="${item.cangCT}">--</span></div>
+					</td>
+					<td th:text="${item.seal}">Seal</td>
+					<td class="action-links">
+						<a th:href="@{'/customer/habaict/print/' + ${item.id} + '/' + ${item.soCont}}">🖨️ In</a>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<script th:src="@{/user/assets/js/search-tau.js}"></script>
+	<script th:src="@{/user/assets/js/search-cang.js}"></script>
+	<script>
+		function filterTable(inputId, tableId) {
+			let input = document.getElementById(inputId);
+			if (!input) return;
+			let filter = input.value.toLowerCase();
+			let table = document.getElementById(tableId);
+			if (!table) return;
+			let trs = table.getElementsByTagName("tr");
+
+			for (let i = 1; i < trs.length; i++) {
+				let tds = trs[i].getElementsByTagName("td");
+				let match = false;
+				for (let j = 0; j < tds.length; j++) {
+					if (tds[j].innerText.toLowerCase().includes(filter)) {
+						match = true;
+						break;
+					}
+				}
+				trs[i].style.display = match ? "" : "none";
+			}
+		}
+	</script>
+
+	<script>
+		document.querySelectorAll('.nav-link').forEach(link => {
+			link.addEventListener('click', function (event) {
+				event.preventDefault();  // chặn reload trang
+
+				const url = this.getAttribute('href');
+
+				fetch(url, {
+					headers: {
+						'X-Requested-With': 'XMLHttpRequest' // Đánh dấu request AJAX
+					}
+				})
+					.then(response => {
+						if (!response.ok) throw new Error('Network response was not ok');
+						return response.text();
+					})
+					.then(html => {
+						// Giả sử server trả về **chỉ** phần bảng (fragment)
+						document.getElementById('contentArea').innerHTML = html;
+						bindSearchCang();
+						bindSearchTau();
+						// Nếu cần, cập nhật URL trên trình duyệt (không reload trang)
+						history.pushState(null, '', url);
+					})
+					.catch(err => console.error('Error loading page:', err));
+			});
+		});
+
+	</script>
+</body>
+
+</html>

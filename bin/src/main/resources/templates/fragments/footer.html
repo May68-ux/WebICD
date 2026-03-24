@@ -1,0 +1,63 @@
+<th:block th:fragment="footer">
+	<footer id="footer" class="footer py-5">
+		<div class="container footer-top">
+			<div class="row justify-content-center gy-4">
+
+				<!-- Cột About (căn giữa theo thị giác) -->
+				<div class="col-lg-9 col-md-12 mx-auto">
+					<div class="d-flex flex-column flex-md-row align-items-start gap-4 justify-content-center">
+
+						<!-- Logo -->
+						<a th:href="@{/Home}" class="d-block" style="min-width: 180px;">
+							<img th:src="@{/user/assets/img/ICD_logo-removebg-preview.png}" alt="Logo"
+								style="height: 140px;">
+						</a>
+
+						<!-- Thông tin công ty -->
+						<div class="footer-contact">
+							<p th:text="#{footer.about.company1}" class="mb-1 fw-bold"></p>
+							<p th:text="#{footer.about.address1}" class="mb-2"></p>
+							<p class="mb-1" style="font-size: 0.9rem;">
+								<strong>Điện thoại:</strong> <span th:text="#{footer.about.phone1}"></span>
+							</p>
+							<p class="mb-3" style="font-size: 0.9rem;">
+								<strong>Email:</strong> <span th:text="#{footer.about.email1}"></span>
+							</p>
+
+							<p th:text="#{footer.about.company2}" class="mb-1 fw-bold"></p>
+							<p th:text="#{footer.about.address2}" class="mb-2"></p>
+							<p class="mb-1" style="font-size: 0.9rem;">
+								<strong>Điện thoại:</strong> <span th:text="#{footer.about.phone2}"></span>
+							</p>
+							<p style="font-size: 0.9rem;">
+								<strong>Email:</strong> <span th:text="#{footer.about.email2}"></span>
+							</p>
+						</div>
+
+					</div>
+				</div>
+
+				<!-- Cột Follow Us -->
+				<div class="col-lg-3 col-md-12 text-lg-start text-center">
+					<h4>Follow Us</h4>
+					<div class="social-links d-flex justify-content-lg-start justify-content-center mt-2">
+						<a href="#" class="me-3"><i class="bi bi-twitter-x"></i></a>
+						<a href="#" class="me-3"><i class="bi bi-facebook"></i></a>
+						<a href="#" class="me-3"><i class="bi bi-instagram"></i></a>
+						<a href="#"><i class="bi bi-linkedin"></i></a>
+					</div>
+				</div>
+
+			</div>
+		</div>
+
+		<!-- Copyright -->
+		<div class="container text-center mt-4 pt-4 border-top" style="border-color: rgba(255,255,255,0.2) !important;">
+			<p class="mb-1">© <span>Copyright</span> <strong class="px-1 sitename">ICD Tanamexco</strong> <span>All
+					Rights Reserved</span></p>
+			<div class="credits">
+				Designed by <a href="https://bootstrapmade.com/" class="text-warning">BootstrapMade</a>
+			</div>
+		</div>
+	</footer>
+</th:block>

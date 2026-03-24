@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title th:text="#{contact.title}">Trang mặc định</title>
+	<th:block th:replace="~{fragments/head :: head}"></th:block>
+</head>
+
+<body>
+
+	<div th:replace="~{fragments/header :: header}"></div>
+	<div th:replace="~{fragments/nav :: nav(currentPage='contact')}"></div>
+	<!-- Toast Notification -->
+	<div id="toast" class="toast">
+		<div class="toast-body">
+			<span id="toast-message"></span>
+		</div>
+	</div>
+
+
+	<div th:replace="~{chatbot/chatbot :: chatbot}"></div>
+
+	<main class="main">
+		<section id="contact" class="contact section light-background">
+			<div class="container section-title" data-aos="fade-up">
+				<h2 th:text="#{contact.title}">Contact</h2>
+				<p th:text="#{contact.subtitle}">Subtitle here</p>
+			</div>
+
+			<div class="container-fluid px-5" data-aos="fade-up" data-aos-delay="100">
+				<div class="row gx-4 gy-4">
+
+					<!-- Thẻ 1: Contact Info -->
+					<div class="col-lg-4 d-flex">
+						<div class="info-box flex-fill p-4">
+							<h3 th:text="#{contact.info.title}">Contact Info</h3>
+							<p th:text="#{contact.info.description}">Description here</p>
+
+							<div class="info-item" data-aos="fade-up" data-aos-delay="300">
+								<div class="icon-box"><i class="bi bi-geo-alt"></i></div>
+								<div class="content">
+									<h4 th:text="#{contact.location.title}">Our Location</h4>
+									<p th:text="#{contact.location.line1}">Company name</p>
+									<p th:text="#{contact.location.line2}">Address</p>
+								</div>
+							</div>
+
+							<div class="info-item" data-aos="fade-up" data-aos-delay="400">
+								<div class="icon-box"><i class="bi bi-telephone"></i></div>
+								<div class="content">
+									<h4 th:text="#{contact.phone.title}">Phone Number</h4>
+									<p th:text="#{contact.phone.line1}">Phone 1</p>
+									<p th:text="#{contact.phone.line2}">Phone 2</p>
+								</div>
+							</div>
+
+							<div class="info-item" data-aos="fade-up" data-aos-delay="500">
+								<div class="icon-box"><i class="bi bi-envelope"></i></div>
+								<div class="content">
+									<h4 th:text="#{contact.email.title}">Email Address</h4>
+									<p th:text="#{contact.email.line1}">Email 1</p>
+									<p th:text="#{contact.email.line2}">Email 2</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Thẻ 2: Contact Form -->
+					<div class="col-lg-4 d-flex">
+						<div class="contact-form flex-fill p-4">
+							<h3 th:text="#{contact.getintouch.title}">Get In Touch</h3>
+							<p th:text="#{contact.getintouch.description}">Description</p>
+
+							<form id="contactForm" th:action="@{/contact}" method="post" th:object="${contactForm}"
+								class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+								<div class="row gy-3">
+									<div class="col-12">
+										<input type="text" th:field="*{name}" class="form-control"
+											th:placeholder="#{contact.form.name}" />
+										<div class="text-danger" th:if="${#fields.hasErrors('name')}"
+											th:errors="*{name}"></div>
+									</div>
+									<div class="col-12">
+										<input type="email" th:field="*{email}" class="form-control"
+											th:placeholder="#{contact.form.email}" />
+										<div class="text-danger" th:if="${#fields.hasErrors('email')}"
+											th:errors="*{email}"></div>
+									</div>
+									<div class="col-12">
+										<input type="text" th:field="*{subject}" class="form-control"
+											th:placeholder="#{contact.form.subject}" />
+										<div class="text-danger" th:if="${#fields.hasErrors('subject')}"
+											th:errors="*{subject}"></div>
+									</div>
+									<div class="col-12">
+										<textarea rows="4" th:field="*{message}" class="form-control"
+											th:placeholder="#{contact.form.message}"></textarea>
+										<div class="text-danger" th:if="${#fields.hasErrors('message')}"
+											th:errors="*{message}"></div>
+									</div>
+
+									<!-- Thêm reCAPTCHA -->
+									<div class="g-recaptcha" data-sitekey="6LdJzIQrAAAAABuzYZ3VkjbwZGLA0xqoQ--_ZlxA">
+									</div>
+									<div class="loading" style="display:none;">Loading...</div>
+									<div class="error-message alert alert-danger" style="display:none;"></div>
+									<div class="sent-message alert alert-success" style="display:none;">Your message has
+										been sent. Thank you!</div>
+
+									<div class="col-12 text-center">
+										<div th:if="${successMessage}" class="alert alert-success"
+											th:text="${successMessage}"></div>
+										<div th:if="${errorMessage}" class="alert alert-danger"
+											th:text="${errorMessage}"></div>
+										<button type="submit" class="btn" th:text="#{contact.form.send}">Send
+											Message</button>
+									</div>
+								</div>
+							</form>
+
+						</div>
+					</div>
+
+					<!-- Thẻ 3: Google Map -->
+					<div class="col-lg-4 d-flex">
+						<div class="info-box flex-fill p-0" style="border: none; overflow: hidden;">
+
+							<iframe
+								src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2771.0604514838915!2d106.75230547302252!3d10.821161916790562!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752645f5346775%3A0x4f2c711d73d06f68!2zQ-G6o25nIElDRCBUw6J5IE5hbQ!5e0!3m2!1sen!2s!4v1751335247064!5m2!1sen!2s"
+								width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</section>
+
+
+		<th:block th:replace="~{fragments/client-section :: client-section}"></th:block>
+
+	</main>
+	<div th:replace="~{fragments/footer :: footer}"></div>
+
+	<div th:replace="~{fragments/script :: script}"></div>
+	
+</body>
+
+</html>

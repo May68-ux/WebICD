@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Danh sách Hạ Bãi Chi Tiết</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			padding: 20px;
+			background-color: #f7f7f7;
+		}
+
+		h1 {
+			color: #2c3e50;
+			margin-bottom: 20px;
+		}
+
+		.actions {
+			margin-bottom: 20px;
+		}
+
+		.actions a {
+			background-color: #28a745;
+			color: #fff;
+			padding: 8px 14px;
+			text-decoration: none;
+			border-radius: 4px;
+			font-weight: bold;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			font-size: 14px;
+			background-color: white;
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+		}
+
+		th,
+		td {
+			border: 1px solid #ccc;
+			padding: 8px 10px;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		th {
+			background-color: #f0f0f0;
+			color: #333;
+		}
+
+		.highlight {
+			background-color: #fcfcfc;
+		}
+
+		.boolean-check {
+			font-size: 18px;
+			text-align: center;
+		}
+
+		.action-links a {
+			margin-right: 8px;
+			color: #007bff;
+			text-decoration: none;
+		}
+
+		.action-links a:hover {
+			text-decoration: underline;
+		}
+
+		.nowrap {
+			white-space: nowrap;
+		}
+	</style>
+</head>
+
+<body>
+	<h1>📦 Danh sách Hạ Bãi Chi Tiết</h1>
+
+	<div class="actions">
+		<a th:href="@{/customer/habaict/create}">➕ Thêm mới</a>
+		<a th:href="@{/Home}">Trở về trang chủ</a>
+	</div>
+
+	<table>
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>Số Cont</th>
+				<th>Thông tin cân</th>
+				<th>Thông tin lô hàng</th>
+				<th>Thông tin tàu</th>
+				<th>Cảng</th>
+				<th>Seal</th>
+				<!--<th>Người Nhập</th>
+				<th class="nowrap">Ngày Hạ</th>
+				<th class="nowrap">Get In?</th>
+				<th>Thao tác</th>-->
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="item : ${haBaiCTList}" class="highlight">
+				<td th:text="${item.id}">1</td>
+				<td th:text="${item.soCont}">Số Cont</td>
+
+				<!-- MGW / Tare / VGM -->
+				<td>
+					<div><strong>MGW:</strong> <span th:text="${item.MGW}"></span></div>
+					<div><strong>Tare:</strong> <span th:text="${item.tare}"></span></div>
+					<div><strong>VGM:</strong> <span th:text="${item.VGM}"></span></div>
+				</td>
+
+				<!-- Loại hàng / Booking / Loại Cont -->
+				<td>
+					<div><strong>Booking:</strong> <span th:text="${item.booking}"></span></div>
+					<div><strong>Loại Hàng:</strong> <span th:text="${item.loaiHang}"></span></div>
+					<div><strong>Loại Cont:</strong> <span th:text="${item.loaiCont?.MaSo}">--</span></div>
+				</td>
+
+				<!-- Hãng Tàu / Tên Tàu / Chuyến -->
+				<td>
+					<div><strong>Hãng:</strong> <span th:text="${item.hangTau?.tenHT}">--</span></div>
+					<div><strong>Tàu:</strong> <span th:text="${item.tau?.tenTau}">--</span></div>
+					<div><strong>Chuyến:</strong> <span th:text="${item.chuyen}"></span></div>
+				</td>
+
+				<!-- Cảng -->
+				<td>
+					<div><strong>Đích:</strong> <span th:text="${item.cangDich?.tenCang}">--</span></div>
+					<div><strong>CT:</strong> <span th:text="${item.cangCT}">--</span></div>
+				</td>
+
+				<td th:text="${item.seal}">Seal</td>
+				<!--<td th:text="${item.idNhap}">Người Nhập</td>
+				<td th:text="${#temporals.format(item.ngayHa, 'dd/MM/yyyy HH:mm')}">Ngày Hạ</td>
+				<td class="boolean-check" th:text="${item.daGetin ? '✔️' : '❌'}">✔️</td>-->
+
+			</tr>
+		</tbody>
+	</table>
+</body>
+
+</html>

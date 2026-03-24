@@ -1,0 +1,212 @@
+.account-list-wrapper h1 {
+	color: #333;
+}
+
+
+.account-list-wrapper {
+	padding: 1rem;
+}
+
+.account-list-wrapper .actions a {
+	text-decoration: none;
+	background-color: #28a745;
+	color: white;
+	padding: 8px 12px;
+	border-radius: 4px;
+}
+
+.account-list-wrapper table {
+	border-collapse: collapse;
+	width: 100%;
+	font-size: 14px;
+}
+
+.account-list-wrapper th,
+.account-list-wrapper td {
+	border: 1px solid #ccc;
+	padding: 8px;
+	text-align: left;
+}
+
+.account-list-wrapper th {
+	background-color: #f5f5f5;
+}
+
+.account-list-wrapper .action-links a {
+	margin-right: 8px;
+	color: #007bff;
+	text-decoration: none;
+}
+
+.account-list-wrapper .action-links a:hover {
+	text-decoration: underline;
+}
+
+.account-list-wrapper .highlight {
+	background-color: #f9f9f9;
+}
+
+
+.account-form-wrapper h1 {
+	text-align: center;
+	color: #333;
+	margin-bottom: 30px;
+}
+
+.account-form-wrapper form {
+	background: white;
+	padding: 20px;
+	border-radius: 6px;
+	box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+	display: grid;
+	grid-template-columns: 150px 1fr;
+	grid-gap: 15px 20px;
+	align-items: center;
+}
+
+.account-form-wrapper label {
+	font-weight: bold;
+	color: #555;
+}
+
+.account-form-wrapper input[type="text"],
+.account-form-wrapper input[type="email"],
+.account-form-wrapper input[type="password"],
+.account-form-wrapper input[type="number"],
+.account-form-wrapper select {
+	width: 100%;
+	padding: 6px 8px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	font-size: 14px;
+}
+
+.account-form-wrapper input[type="checkbox"] {
+	width: auto;
+	margin-left: 0;
+	transform: scale(1.2);
+	cursor: pointer;
+}
+
+.account-form-wrapper input[type="checkbox"]+label {
+	display: inline-block;
+}
+
+.account-form-wrapper button[type="submit"] {
+	grid-column: 1 / span 2;
+	padding: 10px 0;
+	background-color: #28a745;
+	border: none;
+	color: white;
+	font-size: 16px;
+	font-weight: bold;
+	border-radius: 4px;
+	cursor: pointer;
+	transition: background-color 0.25s;
+}
+
+.account-form-wrapper button[type="submit"]:hover {
+	background-color: #218838;
+}
+
+.account-form-wrapper .back-link {
+	display: block;
+	text-align: center;
+	margin-top: 20px;
+	text-decoration: none;
+	color: #007bff;
+}
+
+.account-form-wrapper .back-link:hover {
+	text-decoration: underline;
+}
+
+.table-responsive {
+	overflow-x: auto;
+	width: 100%;
+}
+
+@media (max-width: 576px) {
+
+	.account-list-wrapper td:nth-child(1),
+	.account-list-wrapper th:nth-child(1) {
+		display: none;
+	}
+}
+
+@media (max-width: 576px) {
+
+	.account-list-wrapper td:nth-child(7),
+	.account-list-wrapper th:nth-child(7),
+	.account-list-wrapper td:nth-child(6),
+	.account-list-wrapper th:nth-child(6) {
+		display: none;
+	}
+}
+
+
+
+.account-list-wrapper .actions {
+	margin-bottom: 20px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	justify-content: center;
+}
+
+.service-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+}
+
+.service-card {
+	flex: 1 1 calc(33.333% - 20px);
+}
+
+@media (max-width: 992px) {
+	.service-card {
+		flex: 1 1 calc(50% - 20px);
+	}
+}
+
+@media (max-width: 576px) {
+	.service-card {
+		flex: 1 1 100%;
+	}
+}
+
+/* Điểm gãy tiêu chuẩn */
+@media (max-width: 1200px) {
+	/* Laptop nhỏ */
+}
+
+@media (max-width: 992px) {
+	/* Tablet ngang */
+}
+
+@media (max-width: 768px) {
+
+	/* Tablet dọc */
+	.account-list-wrapper {
+		padding: 0.5rem;
+	}
+}
+
+@media (max-width: 576px) {
+	/* Điện thoại */
+}
+
+@media (max-width: 768px) {
+	.account-form-wrapper form {
+		grid-template-columns: 1fr !important;
+	}
+
+	.account-form-wrapper label {
+		justify-self: start;
+	}
+
+	.account-form-wrapper button[type="submit"] {
+		grid-column: 1 / -1;
+	}
+}

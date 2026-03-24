@@ -38,9 +38,9 @@ public class FileScannerService {
 	public void init() {
 		try {
 			refreshMetadata();
-			System.out.println("✅ FileScannerService khởi tạo thành công với folder: " + folderPath);
+			System.out.println("FileScannerService khởi tạo thành công với folder: " + folderPath);
 		} catch (Exception e) {
-			System.err.println("❌ Lỗi khi khởi tạo FileScannerService: " + e.getMessage());
+			System.err.println("Lỗi khi khởi tạo FileScannerService: " + e.getMessage());
 		}
 	}
 
@@ -57,16 +57,16 @@ public class FileScannerService {
 			if (!folder.exists()) {
 				boolean created = folder.mkdirs();
 				if (created) {
-					System.out.println("📁 Đã tạo thư mục upload mới: " + folderPath);
+					System.out.println("Đã tạo thư mục upload mới: " + folderPath);
 				} else {
-					System.err.println("❌ Không thể tạo thư mục upload: " + folderPath);
+					System.err.println("Không thể tạo thư mục upload: " + folderPath);
 					cachedFiles = new ArrayList<>(); // fallback an toàn
 					return;
 				}
 			}
 
 			if (!folder.isDirectory()) {
-				System.err.println("❌ Đường dẫn upload không phải là thư mục: " + folderPath);
+				System.err.println("Đường dẫn upload không phải là thư mục: " + folderPath);
 				cachedFiles = new ArrayList<>();
 				return;
 			}
@@ -99,7 +99,7 @@ public class FileScannerService {
 			cachedFiles = fileList;
 
 		} catch (IOException e) {
-			System.err.println("⚠️ Lỗi khi refresh metadata: " + e.getMessage());
+			System.err.println("Lỗi khi refresh metadata: " + e.getMessage());
 			cachedFiles = new ArrayList<>();
 		}
 	}

@@ -73,12 +73,12 @@ public class DMHaBaiDTOServiceImpl implements DMHaBaiDTOService {
 			dto.setNgayHT(entity.getNgayHT());
 			dto.setTrangThai(entity.getTrangThai());
 
-			// ✅ Lấy danh sách HaBaiCT theo ID (có thể đổi sang findAllActive để xem các
+			// Lấy danh sách HaBaiCT theo ID (có thể đổi sang findAllActive để xem các
 			// habaiCT đang active hay đang deleted)
 			List<HaBaiCT> ctList = haBaiCTService.findAll().stream().filter(ct -> ct.getId().equals(entity.getId()))
 					.toList();
 
-			// ✅ Map sang DTO đầy đủ
+			// Map sang DTO đầy đủ
 			List<HaBaiCTDTO> ctDTOs = ctList.stream().map(ct -> {
 				HaBaiCTDTO ctDto = new HaBaiCTDTO();
 
@@ -126,7 +126,7 @@ public class DMHaBaiDTOServiceImpl implements DMHaBaiDTOService {
 		dto.setNgayHT(entity.getNgayHT());
 		dto.setTrangThai(entity.getTrangThai());
 
-		// ✅ Lấy danh sách HaBaiCT theo ID
+		// Lấy danh sách HaBaiCT theo ID
 		List<HaBaiCT> ctList = haBaiCTService.findAllActive().stream().filter(ct -> ct.getId().equals(entity.getId()))
 				.toList();
 

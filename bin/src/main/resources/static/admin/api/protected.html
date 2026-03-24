@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<title>Protected Page</title>
+</head>
+
+<body>
+	<h2>Trang Protected</h2>
+	<button id="loadDataBtn">Load User Data</button>
+	<pre id="output"></pre>
+	<button id="logoutBtn">Logout</button>
+
+	<script>
+		// Lấy token từ localStorage
+		const token = localStorage.getItem('jwtToken');
+		const output = document.getElementById('output');
+
+		// Nếu không có token -> redirect về login
+		if (!token) {
+			alert("Bạn chưa đăng nhập. Chuyển về trang login.");
+			window.location.href = "/admin/api/login.html";
+		}
+
+		// Gọi API lấy danh sách tài khoản
+		document.getElementById('loadDataBtn').onclick = () => {
+			fetch('/api/admin/acc', {
+				headers: {
+					'Authorization': 'Bearer ' + token
+				}
+			})
+				.then(res => {
+					if (res.status === 401) {
+						alert("Token hết hạn hoặc không hợp lệ. Vui lòng đăng nhập lại.");
+						localStorage.removeItem('jwtToken');
+						window.location.href = "/admin/api/login.html";
+					}
+					return res.json();
+				})
+				.then(data => {
+					output.textContent = JSON.stringify(data, null, 2);
+				})
+				.catch(err => {
+					output.textContent = "Lỗi khi gọi API: " + err.message;
+				});
+		};
+
+		// Logout: xóa token và chuyển về login
+		document.getElementById('logoutBtn').onclick = () => {
+			localStorage.removeItem('jwtToken');
+			window.location.href = "/admin/api/login.html";
+		};
+	</script>
+</body>
+
+</html>

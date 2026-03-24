@@ -46,14 +46,14 @@ public class AuthenJWTController {
 			return ResponseEntity.ok(response);
 
 		} catch (LockedException e) {
-			System.out.println("🚫 Tài khoản bị khóa: " + e.getMessage());
-			return ResponseEntity.status(403).body("🚫 Tài khoản đã bị khóa.");
+			System.out.println("Tài khoản bị khóa: " + e.getMessage());
+			return ResponseEntity.status(403).body("Tài khoản đã bị khóa.");
 		} catch (BadCredentialsException e) {
-			System.out.println("❌ Sai tài khoản hoặc mật khẩu.");
-			return ResponseEntity.status(401).body("❌ Sai tài khoản hoặc mật khẩu.");
+			System.out.println("Sai tài khoản hoặc mật khẩu.");
+			return ResponseEntity.status(401).body("Sai tài khoản hoặc mật khẩu.");
 		} catch (AuthenticationException e) {
-			System.out.println("🚫 Lỗi xác thực: " + e.getMessage());
-			return ResponseEntity.status(401).body("❌ Lỗi xác thực.");
+			System.out.println("Lỗi xác thực: " + e.getMessage());
+			return ResponseEntity.status(401).body("Lỗi xác thực.");
 		}
 
 	}

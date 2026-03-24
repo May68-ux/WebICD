@@ -1,0 +1,23 @@
+<h2>📋 Danh sách Cảng</h2>
+<form th:action="@{/customer/cang}" method="get" style="margin-bottom: 10px;">
+    <input type="text" name="keyword" th:value="${keyword}" placeholder="🔍 Tìm theo mã cảng hoặc tên...">
+    <button type="submit">Tìm</button>
+</form>
+<table>
+	<thead>
+		<tr>
+			<th>Mã Cảng</th>
+			<th>Tên Cảng</th>
+			<th>UNLocode</th>
+
+		</tr>
+	</thead>
+	<tbody>
+		<tr th:each="item : ${items}">
+			<td th:text="${item.maCang}"></td>
+			<td th:text="${item.tenCang}"></td>
+			<td th:text="${item.UNLocode}"></td>
+
+		</tr>
+	</tbody>
+</table>

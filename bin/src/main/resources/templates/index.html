@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8">
+	<meta content="width=device-width, initial-scale=1.0" name="viewport">
+	<title th:text="#{page.title.home}">Home</title>
+	<meta name="description" content="">
+	<meta name="keywords" content="">
+
+	<div th:replace="~{fragments/head :: head}"></div>
+
+
+</head>
+<th:block th:replace="~{fragments/header :: header}"></th:block>
+<th:block th:replace="~{fragments/nav :: nav(currentPage='home')}"></th:block>
+
+<body class="index-page">
+
+
+	<!-- Toast Notification -->
+	<div id="toast" class="toast">
+		<div class="toast-body">
+			<span id="toast-message"></span>
+		</div>
+	</div>
+
+	<main class="main">
+
+		<div th:replace="~{chatbot/chatbot :: chatbot}"></div>
+
+		<!-- Hero Section -->
+		<section id="hero" class="hero section">
+			<div class="hero-bg"></div>
+
+			<div class="container" data-aos="fade-up" data-aos-delay="100">
+				<div class="row gx5 align-items-start">
+
+					<!-- Nội dung bên trái -->
+					<div class="col-lg-6">
+						<div class="hero-content" data-aos="fade-up" data-aos-delay="200">
+							<h2 th:text="#{hero.title}">Hệ thống bãi container hiện đại</h2>
+							<p th:text="#{hero.description}">
+								Chúng tôi cung cấp các dịch vụ quản lý container, kho bãi và vận tải tối ưu tại ICD Tây
+								Nam.
+								Cam kết chất lượng – hiệu quả – đúng tiến độ.
+							</p>
+							<div class="hero-btns mt-3">
+								<a th:href="@{#contact}" class="btn btn-primary me-2" th:text="#{hero.contact}">Liên hệ
+									tư
+									vấn</a>
+								<a th:href="@{#services}" class="btn btn-outline-primary"
+									th:text="#{hero.services}">Dịch vụ
+									của chúng tôi</a>
+							</div>
+
+							<div class="hero-stats d-flex flex-wrap mt-4">
+								<div class="stat-item me-4 mb-3">
+									<h3><span data-purecounter-start="0" data-purecounter-end="20"
+											data-purecounter-duration="1" class="purecounter"></span>+</h3>
+									<p th:text="#{hero.stats.years}">Năm kinh nghiệm</p>
+								</div>
+								<div class="stat-item me-4 mb-3">
+									<h3><span data-purecounter-start="0" data-purecounter-end="1"
+											data-purecounter-duration="1" class="purecounter"></span>M+</h3>
+									<p th:text="#{hero.stats.clients}">Khách hàng</p>
+								</div>
+								<div class="stat-item mb-3">
+									<h3><span data-purecounter-start="0" data-purecounter-end="99"
+											data-purecounter-duration="1" class="purecounter"></span>%</h3>
+									<p th:text="#{hero.stats.satisfaction}">Hài lòng</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Video bên phải -->
+
+					<!-- Chỉ hiện khi có role ADMIN -->
+					<!-- 
+			  				<div th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
+			  					              class="mb-4 w-100 d-flex justify-content-center">
+			  					              <form th:action="@{/upload-video}" method="post" enctype="multipart/form-data"
+			  					                class="d-flex align-items-center gap-2 flex-wrap">
+			  					                <input type="file" name="videoFile" accept="video/*" required class="form-control"
+			  					                  style="max-width: 250px;">
+			  					                <button type="submit" class="btn btn-primary btn-sm">Tải lên video</button>
+			  					              </form>
+			  					            </div>
+			  								-->
+
+					<!-- Video hiển thị ở giữa cột -->
+					<!--   <video controls autoplay style="width: 800px; max-width: 800px; height: auto; border-radius: 12px;
+			  					              box-shadow: 0 0 10px rgba(0,0,0,0.3); margin-left: 250px; margin-bottom: 50px;">
+			  					              <source th:src="@{${videoUrl}}" src="/user/assets/video/SampleVideo_1280x720_1mb.mp4" type="video/mp4">
+			  					              Trình duyệt không hỗ trợ video.
+			  					            </video>
+			  								-->
+					<div class="col-lg-6 d-flex flex-column align-items-center">
+						<video style="width: 700px; max-width: 700px; height: auto; border-radius: 12px;
+		                      box-shadow: 0 0 10px rgba(0,0,0,0.3); margin-left: 250px; margin-bottom: 50px;" controls
+							autoplay>
+							<source th:src="@{/user/assets/video/home.mp4}" type="video/mp4">
+							Trình duyệt không hỗ trợ video.
+						</video>
+					</div>
+
+				</div>
+			</div>
+		</section>
+
+		<!-- /Hero Section -->
+
+		<th:block th:replace="~{fragments/client-section :: client-section}"></th:block>
+
+		<!-- About Section -->
+
+
+		<section id="about" class="about section light-background">
+			<div class="container section-title" data-aos="fade-up">
+				<h2 th:text="#{about.section.title}">Về Chúng Tôi</h2>
+				<p th:text="#{about.section.subtitle}">Đơn vị khai thác và vận hành Cảng ICD hiện đại tại TP.HCM & Bình
+					Dương</p>
+			</div>
+
+			<div class="container" data-aos="fade-up" data-aos-delay="100">
+				<div class="row gx5 align-items-start justify-content-between">
+					<div class="col-xl-5" data-aos="fade-up" data-aos-delay="200">
+						<span class="about-meta" th:text="#{about.meta}">TỔNG QUAN</span>
+						<h2 class="about-title" th:text="#{about.title}">ICD Tanamexco - Giải pháp logistics toàn diện
+						</h2>
+						<p class="about-description" th:text="#{about.description}">ICD Tanamexco có 2 cơ sở...</p>
+
+						<div class="row feature-list-wrapper">
+							<div class="col-md-6">
+								<ul class="feature-list">
+									<li><i class="bi bi-check-circle-fill"></i> <span th:text="#{about.feature.1}">13,2
+											ha...</span></li>
+									<li><i class="bi bi-check-circle-fill"></i> <span th:text="#{about.feature.2}">Kết
+											nối...</span></li>
+									<li><i class="bi bi-check-circle-fill"></i> <span th:text="#{about.feature.3}">Tiếp
+											nhận...</span></li>
+								</ul>
+							</div>
+							<div class="col-md-6">
+								<ul class="feature-list">
+									<li><i class="bi bi-check-circle-fill"></i> <span
+											th:text="#{about.feature.4}">11.000 TEU...</span></li>
+									<li><i class="bi bi-check-circle-fill"></i> <span th:text="#{about.feature.5}">PTI
+											container...</span></li>
+									<li><i class="bi bi-check-circle-fill"></i> <span th:text="#{about.feature.6}">Đội
+											ngũ...</span></li>
+								</ul>
+							</div>
+						</div>
+
+						<div class="info-wrapper">
+							<div class="row gy-4">
+								<div class="col-lg-6">
+									<div class="contact-info d-flex align-items-center gap-2">
+										<i class="bi bi-telephone-fill"></i>
+										<div>
+											<p class="contact-label" th:text="#{about.contact.label}">Liên hệ tư vấn</p>
+											<p class="contact-number">028-3728-1781</p>
+										</div>
+										<!--<img th:src="@{/user/assets/img/person/person-m-2.webp}" alt="CEO Profile"
+											class="profile-image">
+										<div>
+											<h4 class="profile-name" th:text="#{about.contact.ceo}">Nguyễn Văn A</h4>
+											<p class="profile-position" th:text="#{about.contact.position}">Tổng Giám
+												đốc</p>
+										</div>-->
+									</div>
+								</div>
+								<div class="col-lg-6">
+									<div class="contact-info d-flex align-items-center gap-2">
+										<i class="bi bi-telephone-fill"></i>
+										<div>
+											<p class="contact-label" th:text="#{about.contact.label}">Liên hệ tư vấn</p>
+											<p class="contact-number">028-3728-1277</p>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+					</div>
+
+					<div class="col-xl-6" data-aos="fade-up" data-aos-delay="300">
+						<div class="image-wrapper position-relative" style="max-width: 100%; overflow: visible;">
+							<div class="main-video mb-4">
+								<video style="width: 816px; height: auto; max-height: 360px;" class="rounded-4 shadow"
+									controls autoplay>
+									<source th:src="@{/user/assets/video/home.mp4}" type="video/mp4">
+									<p th:text="#{video.unsupported}">Trình duyệt không hỗ trợ video.</p>
+								</video>
+							</div>
+
+							<div class="d-flex align-items-start mt-3 gap-3">
+								<img id="about-image-1" th:src="@{/user/assets/img/about_depot.png}"
+									alt="Depot Bình Dương" class="rounded-4 shadow"
+									style="width: 400px; height: 240px; object-fit: cover;" />
+								<img id="about-image-2" th:src="@{/user/assets/img/about_depot2.png}"
+									alt="Depot Bình Dương" class="rounded-4 shadow"
+									style="width: 400px; height: 240px; object-fit: cover;" />
+							</div>
+
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</section>
+
+		<!-- /About Section -->
+
+
+
+
+		<!-- Services Section -->
+		<section id="services" class="services section">
+
+			<!-- Section Title -->
+			<div class="container section-title" data-aos="fade-up">
+				<h2 th:text="#{services.title}">Dịch vụ của chúng tôi</h2>
+				<p th:text="#{services.subtitle}">Cảng ICD Tây Nam cung cấp giải pháp logistics toàn diện...</p>
+			</div>
+			</div><!-- End Section Title -->
+
+			<div class="container" data-aos="fade-up" data-aos-delay="100">
+				<div class="row gy-4 justify-content-center">
+
+					<!-- 1. Địa điểm thông quan nội địa -->
+					<div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+						<article class="service-item">
+							<span class="service-icon rounded-circle"><i class="fa-solid fa-ship"></i></span>
+							<h3 th:text="#{services.item1.title}">Địa điểm thông quan nội địa</h3>
+							<p th:text="#{services.item1.desc}">Thực hiện thông quan hàng hóa xuất nhập khẩu...</p>
+						</article>
+					</div>
+
+					<!-- 2. Đóng rút hàng tại bãi -->
+					<div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="120">
+						<article class="service-item">
+							<span class="service-icon rounded-circle"><i class="bi bi-box-seam"></i></span>
+							<h3 th:text="#{services.item2.title}">Đóng rút hàng tại bãi</h3>
+							<p th:text="#{services.item2.desc}">Dịch vụ đóng và rút hàng chuyên nghiệp...</p>
+						</article>
+					</div>
+
+					<!-- 3. Bãi chứa container hàng và rỗng -->
+					<div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="140">
+						<article class="service-item">
+							<span class="service-icon rounded-circle"><i class="bi bi-stack"></i></span>
+							<h3 th:text="#{services.item3.title}">Bãi chứa container</h3>
+							<p th:text="#{services.item3.desc}">Bãi chứa container hàng và rỗng...</p>
+						</article>
+					</div>
+
+
+					<!-- 4. Thủ tục Hải quan -->
+					<div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="160">
+						<article class="service-item">
+							<span class="service-icon rounded-circle"><i class="bi bi-file-earmark-check"></i></span>
+							<h3 th:text="#{services.item4.title}">Thủ tục Hải quan</h3>
+							<p th:text="#{services.item4.desc}">Hỗ trợ khai báo và xử lý thủ tục...</p>
+						</article>
+					</div>
+
+					<!-- 5. Kho đóng hàng lẻ (CFS) -->
+					<div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="180">
+						<article class="service-item">
+							<span class="service-icon rounded-circle"><i class="bi bi-boxes"></i></span>
+							<h3 th:text="#{services.item5.title}">Kho đóng hàng lẻ (CFS)</h3>
+							<p th:text="#{services.item5.desc}">Lưu trữ và xử lý hàng lẻ chuyên nghiệp...</p>
+						</article>
+					</div>
+
+					<!-- 6. Kho ngoại quan -->
+					<div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+						<article class="service-item">
+							<span class="service-icon rounded-circle"><i class="bi bi-house-door"></i></span>
+							<h3 th:text="#{services.item6.title}">Kho ngoại quan</h3>
+							<p th:text="#{services.item6.desc}">Lưu trữ hàng hóa chưa làm thủ tục...</p>
+						</article>
+					</div>
+
+					<!-- 7. Xếp dỡ container -->
+					<div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="220">
+						<article class="service-item">
+							<span class="service-icon rounded-circle"><i class="bi bi-truck-flatbed"></i></span>
+							<h3 th:text="#{services.item7.title}">Xếp dỡ container</h3>
+							<p th:text="#{services.item7.desc}">Dịch vụ nâng, hạ và sắp xếp container...</p>
+						</article>
+					</div>
+
+
+					<!-- 8. Dịch vụ container lạnh -->
+					<div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="240">
+						<article class="service-item">
+							<span class="service-icon rounded-circle"><i class="bi bi-snow"></i></span>
+							<h3 th:text="#{services.item8.title}">Container lạnh</h3>
+							<p th:text="#{services.item8.desc}">Quản lý và cấp điện cho container lạnh...</p>
+						</article>
+					</div>
+
+
+					<!-- 9. Vệ sinh, sửa chữa và bảo dưỡng container -->
+					<div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="260">
+						<article class="service-item">
+							<span class="service-icon rounded-circle"><i class="bi bi-tools"></i></span>
+							<h3 th:text="#{services.item9.title}">Bảo dưỡng container</h3>
+							<p th:text="#{services.item9.desc}">Dịch vụ vệ sinh, sửa chữa và bảo trì container...</p>
+						</article>
+					</div>
+
+					<!-- 10. Giao nhận hàng hóa XNK -->
+					<div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="280">
+						<article class="service-item">
+							<span class="service-icon rounded-circle"><i class="bi bi-send-check"></i></span>
+							<h3 th:text="#{services.item10.title}">Giao nhận hàng XNK</h3>
+							<p th:text="#{services.item10.desc}">Nhận và giao hàng tận nơi...</p>
+						</article>
+					</div>
+
+					<!-- 11. Vận chuyển hàng hóa nội địa -->
+					<div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+						<article class="service-item">
+							<span class="service-icon rounded-circle"><i class="bi bi-truck"></i></span>
+							<h3 th:text="#{services.item11.title}">Vận chuyển nội địa</h3>
+							<p th:text="#{services.item11.desc}">Cung cấp phương tiện vận tải container...</p>
+						</article>
+					</div>
+
+				</div>
+			</div>
+
+		</section>
+		<!-- /Services Section -->
+
+
+		<!-- News Section -->
+		<section id="news" class="news section">
+			<div class="container section-title text-center" data-aos="fade-up">
+				<h2 th:text="#{news.title}">Tin tức mới nhất</h2>
+				<p th:text="#{news.subtitle}">Cập nhật các bài báo chính thống...</p>
+			</div>
+
+			<div class="container" data-aos="fade-up" data-aos-delay="100">
+				<div class="row gy-4">
+					<div class="col-lg-4 col-md-6 d-flex align-items-stretch" th:each="news : ${newsList}">
+						<div class="icon-box shadow-sm p-4 text-center w-100">
+							<div class="icon mb-3">
+								<i class="bi bi-newspaper fs-1 text-primary"></i>
+							</div>
+							<h4 class="fw-bold" th:text="${news.title}">Tiêu đề</h4>
+							<small class="text-muted d-block mb-2" th:text="${news.date}">Ngày</small>
+							<p th:text="${news.summary}">Tóm tắt</p>
+							<a th:href="${news.url}" target="_blank" class="btn btn-primary">Đọc thêm</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- /News Section -->
+
+		<!-- Contact Section -->
+		<section id="contact" class="contact section light-background">
+			<div class="container section-title" data-aos="fade-up">
+				<h2 th:text="#{contact.title}">Contact</h2>
+				<p th:text="#{contact.subtitle}">Subtitle here</p>
+			</div>
+
+			<div class="container-fluid px-5" data-aos="fade-up" data-aos-delay="100">
+				<div class="row gx-4 gy-4">
+
+					<!-- Thẻ 1: Contact Info -->
+					<div class="col-lg-4 d-flex">
+						<div class="info-box flex-fill p-4">
+							<h3 th:text="#{contact.info.title}">Contact Info</h3>
+							<p th:text="#{contact.info.description}">Description here</p>
+
+							<div class="info-item" data-aos="fade-up" data-aos-delay="300">
+								<div class="icon-box"><i class="bi bi-geo-alt"></i></div>
+								<div class="content">
+									<h4 th:text="#{contact.location.title}">Our Location</h4>
+									<p th:text="#{contact.location.line1}">Company name</p>
+									<p th:text="#{contact.location.line2}">Address</p>
+								</div>
+							</div>
+
+							<div class="info-item" data-aos="fade-up" data-aos-delay="400">
+								<div class="icon-box"><i class="bi bi-telephone"></i></div>
+								<div class="content">
+									<h4 th:text="#{contact.phone.title}">Phone Number</h4>
+									<p th:text="#{contact.phone.line1}">Phone 1</p>
+									<p th:text="#{contact.phone.line2}">Phone 2</p>
+								</div>
+							</div>
+
+							<div class="info-item" data-aos="fade-up" data-aos-delay="500">
+								<div class="icon-box"><i class="bi bi-envelope"></i></div>
+								<div class="content">
+									<h4 th:text="#{contact.email.title}">Email Address</h4>
+									<p th:text="#{contact.email.line1}">Email 1</p>
+									<p th:text="#{contact.email.line2}">Email 2</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Thẻ 2: Contact Form -->
+					<div class="col-lg-4 d-flex">
+						<div class="contact-form flex-fill p-4">
+							<h3 th:text="#{contact.getintouch.title}">Get In Touch</h3>
+							<p th:text="#{contact.getintouch.description}">Description</p>
+
+							<form id="contactForm" th:action="@{/contact}" method="post" th:object="${contactForm}"
+								class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+								<div class="row gy-3">
+									<div class="col-12">
+										<input type="text" th:field="*{name}" class="form-control"
+											th:placeholder="#{contact.form.name}" />
+										<div class="text-danger" th:if="${#fields.hasErrors('name')}"
+											th:errors="*{name}"></div>
+									</div>
+									<div class="col-12">
+										<input type="email" th:field="*{email}" class="form-control"
+											th:placeholder="#{contact.form.email}" />
+										<div class="text-danger" th:if="${#fields.hasErrors('email')}"
+											th:errors="*{email}"></div>
+									</div>
+									<div class="col-12">
+										<input type="text" th:field="*{subject}" class="form-control"
+											th:placeholder="#{contact.form.subject}" />
+										<div class="text-danger" th:if="${#fields.hasErrors('subject')}"
+											th:errors="*{subject}"></div>
+									</div>
+									<div class="col-12">
+										<textarea rows="4" th:field="*{message}" class="form-control"
+											th:placeholder="#{contact.form.message}"></textarea>
+										<div class="text-danger" th:if="${#fields.hasErrors('message')}"
+											th:errors="*{message}"></div>
+									</div>
+
+									<!-- Thêm reCAPTCHA -->
+									<div class="g-recaptcha" data-sitekey="6LdJzIQrAAAAABuzYZ3VkjbwZGLA0xqoQ--_ZlxA">
+									</div>
+									<div class="loading" style="display:none;">Loading...</div>
+									<div class="error-message alert alert-danger" style="display:none;"></div>
+									<div class="sent-message alert alert-success" style="display:none;">Your message has
+										been sent. Thank you!</div>
+
+									<div class="col-12 text-center">
+										<div th:if="${successMessage}" class="alert alert-success"
+											th:text="${successMessage}"></div>
+										<div th:if="${errorMessage}" class="alert alert-danger"
+											th:text="${errorMessage}"></div>
+										<button type="submit" class="btn" th:text="#{contact.form.send}">Send
+											Message</button>
+									</div>
+								</div>
+							</form>
+
+						</div>
+					</div>
+
+					<!-- Thẻ 3: Google Map -->
+					<div class="col-lg-4 d-flex">
+						<div class="info-box flex-fill p-0" style="border: none; overflow: hidden;">
+
+							<iframe
+								src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2771.0604514838915!2d106.75230547302252!3d10.821161916790562!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752645f5346775%3A0x4f2c711d73d06f68!2zQ-G6o25nIElDRCBUw6J5IE5hbQ!5e0!3m2!1sen!2s!4v1751335247064!5m2!1sen!2s"
+								width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</section>
+		<!-- /Contact Section -->
+
+	</main>
+	<script>
+
+		const images = [
+			'/user/assets/img/about_depot.png',
+			'/user/assets/img/about_depot2.png',
+			'/user/assets/img/about_depot3.png',  // giả sử bạn có thêm ảnh
+			'/user/assets/img/about_depot4.png'
+		];
+
+
+		const imgElement1 = document.getElementById('about-image-1');
+		let currentImageIndex = 0;
+
+		setInterval(() => {
+			currentImageIndex = (currentImageIndex + 1) % images.length;  // quay vòng
+			imgElement1.src = images[currentImageIndex];
+		}, 2000);  // 2000ms = 2 giây
+
+		const imgElement2 = document.getElementById('about-image-2');
+		let currentImageIndex2 = 1; // bắt đầu từ ảnh thứ 2 ví dụ
+
+		setInterval(() => {
+			currentImageIndex2 = (currentImageIndex2 + 1) % images.length;
+			imgElement2.src = images[currentImageIndex2];
+		}, 2000);
+
+
+	</script>
+
+	<div th:replace="~{fragments/footer :: footer}"></div>
+
+
+	<div th:replace="~{fragments/script :: script}"></div>
+
+
+</body>
+
+</html>

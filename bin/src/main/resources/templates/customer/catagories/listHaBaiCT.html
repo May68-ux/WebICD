@@ -1,0 +1,98 @@
+<div th:fragment="content">
+	<!-- BẢNG: CHƯA HẠ BÃI -->
+	<h2>📂 Chưa hạ bãi</h2>
+	<table id="table-chua-habai">
+		<thead>
+			<tr>
+				<!--<th>ID</th> -->
+				<th>Số Cont</th>
+				<th>Thông tin tải trọng</th>
+				<th>Booking, loại hàng & loại cont</th>
+				<th>Thông tin tàu & chuyến</th>
+				<th>Cảng</th>
+				<th>Seal</th>
+				<th>Thao tác</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="item : ${chuaHaBaiList}" class="highlight">
+				<!--<td th:text="${item.id}">1</td>-->
+				<td th:text="${item.soCont}">Số Cont</td>
+				<td>
+					<div><strong>MGW:</strong> <span th:text="${item.MGW}">0</span></div>
+					<div><strong>Tare:</strong> <span th:text="${item.tare}">0</span></div>
+					<div><strong>VGM:</strong> <span th:text="${item.VGM}">0</span></div>
+				</td>
+				<td>
+					<div><strong>Booking:</strong> <span th:text="${item.booking}"></span></div>
+					<div><strong>Loại Hàng:</strong> <span th:text="${item.loaiHang}"></span></div>
+					<div><strong>Loại Cont:</strong> <span th:text="${item.loaiCont?.ISO}">--</span></div>
+				</td>
+				<td>
+					<div><strong>Hãng Tàu:</strong> <span th:text="${item.hangTau?.tenHT}">--</span></div>
+					<div><strong>Tàu:</strong> <span th:text="${item.tau?.tenTau}">--</span></div>
+					<div><strong>Chuyến:</strong> <span th:text="${item.chuyen}"></span></div>
+				</td>
+				<td>
+					<div><strong>Đích:</strong> <span th:text="${item.cangDich?.tenCang}">--</span></div>
+					<div><strong>CT:</strong> <span th:text="${item.cangCT}">--</span></div>
+				</td>
+				<td th:text="${item.seal}">Seal</td>
+				<td class="action-links">
+					<a th:href="@{'/customer/habaict/edit/' + ${item.id} + '/' + ${item.soCont}}">✏️ Sửa</a>
+					<a th:href="@{'/customer/habaict/delete/' + ${item.id} + '/' + ${item.soCont}}"
+						onclick="return confirm('Bạn có chắc chắn muốn xóa bản ghi này?')">🗑️ Xóa</a>
+					<a th:href="@{'/customer/habaict/print/' + ${item.id} + '/' + ${item.soCont}}">🖨️ In</a>
+
+				</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<!-- BẢNG: ĐÃ HẠ BÃI -->
+	<h2>✅ Đã hạ bãi</h2>
+	<table id="table-da-habai">
+		<thead>
+			<tr>
+				<!--<th>ID</th> -->
+				<th>Số Cont</th>
+				<th>Thông tin cân</th>
+				<th>Thông tin lô hàng</th>
+				<th>Thông tin tàu</th>
+				<th>Cảng</th>
+				<th>Seal</th>
+				<th>Thao tác</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="item : ${daHaBaiList}" class="highlight">
+				<!--<td th:text="${item.id}">1</td>-->
+				<td th:text="${item.soCont}">Số Cont</td>
+				<td>
+					<div><strong>MGW:</strong> <span th:text="${item.MGW}">0</span></div>
+					<div><strong>Tare:</strong> <span th:text="${item.tare}">0</span></div>
+					<div><strong>VGM:</strong> <span th:text="${item.VGM}">0</span></div>
+				</td>
+				<td>
+					<div><strong>Booking:</strong> <span th:text="${item.booking}"></span></div>
+					<div><strong>Loại Hàng:</strong> <span th:text="${item.loaiHang}"></span></div>
+					<div><strong>Loại Cont:</strong> <span th:text="${item.loaiCont?.MaSo}">--</span></div>
+				</td>
+				<td>
+					<div><strong>Hãng:</strong> <span th:text="${item.hangTau?.tenHT}">--</span></div>
+					<div><strong>Tàu:</strong> <span th:text="${item.tau?.tenTau}">--</span></div>
+					<div><strong>Chuyến:</strong> <span th:text="${item.chuyen}"></span></div>
+				</td>
+				<td>
+					<div><strong>Đích:</strong> <span th:text="${item.cangDich?.tenCang}">--</span></div>
+					<div><strong>CT:</strong> <span th:text="${item.cangCT}">--</span></div>
+				</td>
+				<td th:text="${item.seal}">Seal</td>
+				<td class="action-links">
+					<a th:href="@{'/customer/habaict/print/' + ${item.id} + '/' + ${item.soCont}}">🖨️ In</a>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+
+</div>

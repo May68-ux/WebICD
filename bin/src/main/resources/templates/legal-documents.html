@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title th:text="#{legal.title}">Văn bản pháp luật</title>
+	<div th:replace="~{fragments/head :: head}"></div>
+
+</head>
+
+<body>
+	<div th:replace="~{fragments/header :: header}"></div>
+	<div th:replace="~{fragments/nav :: nav(currentPage='legal-documents')}"></div>
+
+	<div th:replace="~{chatbot/chatbot :: chatbot}"></div>
+	<main class="main">
+
+		<section id="legal-documents" class="section">
+			<div class="container" data-aos="fade-up">
+				<div class="section-title text-center">
+					<h2 th:text="#{legal.title}">Văn bản pháp lý</h2>
+					<p th:text="#{legal.subtitle}">Các văn bản quy định pháp luật liên quan đến lĩnh vực hoạt động của
+						công ty</p>
+				</div>
+
+				<div class="table-responsive">
+					<table class="table table-bordered table-hover align-middle text-start">
+						<thead class="table-light">
+							<tr>
+								<th th:text="#{legal.code}">Số hiệu</th>
+								<th th:text="#{legal.date}">Ngày</th>
+								<th th:text="#{legal.issuer}">Nơi ban hành</th>
+								<th th:text="#{legal.summary}">Trích yếu</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr th:each="doc : ${legalDocs}">
+								<td th:text="${doc.code}">39/2018/TT-BTC</td>
+								<td th:text="${doc.date}">20-04-2018</td>
+								<td th:text="${#messages.msg(doc.issuerKey)}">Bộ Tài Chính</td>
+								<td th:text="${#messages.msg(doc.summaryKey)}">Nội dung trích yếu</td>
+							</tr>
+						</tbody>
+					</table>
+
+
+				</div>
+			</div>
+		</section>
+
+
+		<th:block th:replace="~{fragments/client-section :: client-section}"></th:block>
+	</main>
+	<div th:replace="~{fragments/footer :: footer}"></div>
+
+	<div th:replace="~{fragments/script :: script}"></div>
+
+
+</body>
+
+</html>

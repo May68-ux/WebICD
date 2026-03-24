@@ -37,7 +37,7 @@ public class VisitCounterService {
 				visitCount = objectMapper.readValue(storagePath.toFile(), Long.class);
 			}
 		} catch (IOException e) {
-			System.err.println("⚠️ Không thể load file lượt truy cập: " + e.getMessage());
+			System.err.println("Không thể load file lượt truy cập: " + e.getMessage());
 		}
 	}
 
@@ -46,7 +46,7 @@ public class VisitCounterService {
 			Files.createDirectories(storagePath.getParent()); // Tạo thư mục nếu chưa có
 			objectMapper.writeValue(storagePath.toFile(), visitCount);
 		} catch (IOException e) {
-			System.err.println("⚠️ Không thể ghi file lượt truy cập: " + e.getMessage());
+			System.err.println("Không thể ghi file lượt truy cập: " + e.getMessage());
 		}
 	}
 }
