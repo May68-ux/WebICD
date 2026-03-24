@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <title th:text="#{recruitment.title}">Thông tin tuyển dụng</title>
+  <div th:replace="~{fragments/head :: head}"></div>
+  <style>
+    main.container {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .recruitment-item {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      background-color: #fafafa;
+      box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .recruitment-item h4 {
+      color: #014f86;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .recruitment-item p {
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .recruitment-item .note {
+      font-style: italic;
+      color: #888;
+      background-color: #fff3cd;
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    .clients .swiper-slide {
+      height: 80px !important;
+      /* đảm bảo tất cả khung có cùng chiều cao */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+    }
+  </style>
+
+</head>
+
+<body>
+  <div th:replace="~{fragments/header :: header}"></div>
+  <div th:replace="~{fragments/nav :: nav(currentPage='recruitment')}"></div>
+  <div th:replace="~{chatbot/chatbot :: chatbot}"></div>
+  <main class="container py-4">
+    <h1 th:text="#{recruitment.title}">Thông tin tuyển dụng</h1>
+    <div th:each="rec : ${recruitments}" class="recruitment-item">
+      <h4 th:text="${rec.titleKey}">Title</h4>
+      <p><strong>Vị trí:</strong> <span th:text="${rec.position}">Position</span></p>
+
+      <p th:if="${rec.active}" th:text="${rec.description}">Description</p>
+
+      <p th:unless="${rec.active}" class="note" th:text="${rec.noteKey}">Note</p>
+    </div>
+
+    <th:block th:replace="~{fragments/client-section :: client-section}"></th:block>
+  </main>
+
+  <div th:replace="~{fragments/footer :: footer}"></div>
+  <div th:replace="~{fragments/script :: script}"></div>
+</body>
+
+</html>

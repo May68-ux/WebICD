@@ -18,7 +18,7 @@ public class SecretKeyGenerator {
         
         // ✅ Encode to base64url
         String base64urlKey = Base64.getUrlEncoder().withoutPadding().encodeToString(key);
-        System.out.println("✅ BASE64URL (use for jwt.io):");
+        System.out.println("BASE64URL (use for jwt.io):");
         System.out.println(base64urlKey);
         
         Instant now = Instant.now();

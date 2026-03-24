@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Author List</title>
+</head>
+<body>
+    <h1>Authorizations</h1>
+
+    <a href="/admin/author/create">Create New Author</a>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Description</th>
+				<th>Role</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="author : ${authors}">
+                <td th:text="${author.id}"></td>
+                <td th:text="${author.description}"></td>
+				<td th:text="${author.role.RoleName}"></td>
+                <td>
+                    <a th:href="@{/admin/author/edit/{id}(id=${author.id})}">Edit</a> |
+                    <a th:href="@{/admin/author/delete/{id}(id=${author.id})}"
+                       onclick="return confirm('Are you sure you want to delete this Author?');">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title th:text="#{${pageTitleKey}}">Trang mặc định</title>
+	<th:block th:replace="~{fragments/head :: head}"></th:block>
+
+</head>
+
+<body>
+	<div th:replace="~{fragments/header :: header}"></div>
+	<div th:replace="~{fragments/nav :: nav(currentPage='about')}"></div>
+	<div th:replace="~{chatbot/chatbot :: chatbot}"></div>
+
+	<main class="main">
+
+
+
+		<th:block th:replace="~{fragments/client-section :: client-section}"></th:block>
+
+	</main>
+	<div th:replace="~{fragments/footer :: footer}"></div>
+
+	<div th:replace="~{fragments/script :: script}"></div>
+
+
+</body>
+
+</html>

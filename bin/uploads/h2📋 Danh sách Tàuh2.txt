@@ -1,0 +1,23 @@
+<h2>📋 Danh sách Tàu</h2>
+<form th:action="@{/customer/tau}" method="get" style="margin-bottom: 10px;">
+    <input type="text" name="keyword" th:value="${keyword}" placeholder="🔍 Tìm theo mã tàu hoặc tên...">
+    <button type="submit">Tìm</button>
+</form>
+<table>
+	<thead>
+		<tr>
+			<th>Mã Tàu</th>
+			<th>Tên Tàu</th>
+			<th>CSign</th>
+
+		</tr>
+	</thead>
+	<tbody>
+		<tr th:each="item : ${items}">
+			<td th:text="${item.maTau}">ISO</td>
+			<td th:text="${item.tenTau}">ISO</td>
+			<td th:text="${item.CSign}">ISO</td>
+
+		</tr>
+	</tbody>
+</table>

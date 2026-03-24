@@ -1,0 +1,40 @@
+	<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>View Image</title>
+    <style>
+        .image-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+        img {
+            max-width: 90%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 5px;
+            background: #fff;
+        }
+        .btn-back {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #013a63;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .btn-back:hover {
+            background-color: #0262a3;
+        }
+    </style>
+</head>
+<body>
+    <div class="image-container">
+        <img th:src="@{${imagePath}}" alt="Image"/>
+        <br/>
+        <button class="btn-back" onclick="history.back()">Back</button>
+    </div>
+</body>
+</html>
+	

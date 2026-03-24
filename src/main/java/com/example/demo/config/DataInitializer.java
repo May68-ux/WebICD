@@ -32,7 +32,7 @@ public class DataInitializer {
 	CommandLineRunner testDatabaseConnection(DMLoginDAO dao) {
 		return args -> {
 			long count = dao.count();
-			System.out.println("✅ DB Connection OK. Number of users: " + count);
+			System.out.println("DB Connection OK. Number of users: " + count);
 		};
 	}
 
@@ -52,7 +52,7 @@ public class DataInitializer {
 					role.setId(roleEnum.getId());
 					role.setRoleName(roleEnum.getName());
 					roleDao.save(role);
-					System.out.printf("✅ Role '%s' created.\n", roleEnum.getName());
+					System.out.printf("Role '%s' created.\n", roleEnum.getName());
 				}
 			}
 		};
@@ -85,6 +85,16 @@ public class DataInitializer {
 				admin.setAccessFailedCount(0);
 
 				DMKhachHang newKH = khachHangService.findByID("3702670794");
+
+				if (newKH == null) {
+					newKH = new DMKhachHang();
+					newKH.setMaKH("3702670794");
+					newKH.setTenCT("CÔNG TY TNHH ĐIỆN TỬ THÔNG MINH TCL (VIỆT NAM)");
+					// Thiết lập các trường bắt buộc khác nếu có
+
+					// Lưu khách hàng vào DB
+					newKH = khachHangService.save(newKH); // hoặc repository.save()
+				}
 				admin.setKhachHang(newKH);
 
 				// Trường nullable / optional
@@ -94,9 +104,9 @@ public class DataInitializer {
 				admin.setPhoneNumberConfirmed("false");
 
 				dao.save(admin);
-				System.out.println("✅ Admin user created: admin123 / 123456");
+				System.out.println("Admin user created: admin123 / 123456");
 			} else {
-				System.out.println("ℹ️ Admin user already exists, skipping creation.");
+				System.out.println("Admin user already exists, skipping creation.");
 			}
 		};
 	}

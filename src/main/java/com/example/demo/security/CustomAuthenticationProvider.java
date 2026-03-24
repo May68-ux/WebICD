@@ -29,11 +29,11 @@ public class CustomAuthenticationProvider implements AuthenticationProvider {
 		DMLogin user = userDetails.getUser();
 
 		if (user.getStatus() != null && !user.getStatus()) {
-			throw new LockedException("🚫 Tài khoản đã bị khóa: " + username);
+			throw new LockedException("Tài khoản đã bị khóa: " + username);
 		}
 
 		if (!passwordEncoder.matches(password, userDetails.getPassword())) {
-			throw new BadCredentialsException("❌ Mật khẩu không đúng.");
+			throw new BadCredentialsException("Mật khẩu không đúng.");
 		}
 
 		return new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());

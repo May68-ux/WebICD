@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title th:text="#{${pageTitleKey}}">Tin tức</title>
+	<th:block th:replace="~{fragments/head :: head}"></th:block>
+</head>
+
+<body>
+	<div th:replace="~{fragments/header :: header}"></div>
+	<div th:replace="~{fragments/nav :: nav(currentPage='news')}"></div>
+	<main class="main">
+		<section id="news" class="news section">
+			<h1>Tin tức</h1>
+			<div th:each="news : ${newsList}">
+				<h2 th:text="${news.title}">Title</h2>
+				<p><i th:text="${news.date}">Date</i></p>
+				<p><strong>Tóm tắt:</strong> <span th:text="${news.summary}"></span></p>
+				<p><strong>Nội dung:</strong></p>
+				<p th:text="${news.content}"></p>
+				<p th:if="${news.url != null}">
+					<a th:href="${news.url}" target="_blank">Xem chi tiết</a>
+				</p>
+				<hr />
+			</div>
+		</section>
+		<th:block th:replace="~{fragments/client-section :: client-section}"></th:block>
+	</main>
+	<div th:replace="~{fragments/footer :: footer}"></div>
+	<div th:replace="~{fragments/script :: script}"></div>
+</body>
+
+</html>

@@ -32,8 +32,8 @@ public class DMHaBaiDTORestController {
 	public ResponseEntity<DMHaBaiDTO> getById(@PathVariable String id, Authentication authentication) {
 		DMHaBaiDTO dto = dtoService.findByID(id);
 
-		System.out.println("✔️ maKH: " + dto.getMaKH());
-		System.out.println("✔️ Authenticated: " + authentication.getName());
+		System.out.println("maKH: " + dto.getMaKH());
+		System.out.println("Authenticated: " + authentication.getName());
 
 		return ResponseEntity.ok(dto);
 	}

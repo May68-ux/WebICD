@@ -263,17 +263,17 @@
 		}
 
 		function appendAIMessage(message) {
-			const htmlSafe = message.replace(/\n/g, '<br>');
-			$messages.append(`<div class="ai-message"><strong>AI:</strong> ${htmlSafe}</div>`);
-			$messages.scrollTop($messages[0].scrollHeight);
-			saveChatToSession();
+		  const htmlSafe = message.replace(/\n/g, '<br>');
+		  $messages.append(`<div class="chat-message bot">AI: ${htmlSafe}</div>`);
+		  $messages.scrollTop($messages[0].scrollHeight);
+		  saveChatToSession();
 		}
 
-
 		function appendUserMessage(message) {
-			$messages.append(`<div class="user-message"><strong>Bạn:</strong> ${message}</div>`);
-			$messages.scrollTop($messages[0].scrollHeight);
-			saveChatToSession();
+		  const htmlSafe = message.replace(/\n/g, '<br>');
+		  $messages.append(`<div class="chat-message user">Bạn: ${htmlSafe}</div>`);
+		  $messages.scrollTop($messages[0].scrollHeight);
+		  saveChatToSession();
 		}
 
 		$icon.click(() => {

@@ -1,0 +1,468 @@
+<!doctype html>
+<html xmlns:th=http://www.thymeleaf.org>
+
+<head>
+	<meta charset=UTF-8>
+	<title>Nhập thông tin Hạ bãi chi tiết</title>
+	<link rel=stylesheet th:href=@{/css/bootstrap.min.css}>
+	<link href=https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css rel=stylesheet>
+	<style>
+		body {
+			background-color: #f4f6f8;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			color: #333;
+			margin: 0;
+			padding: 20px
+		}
+
+		.container {
+			width: 100%;
+			max-width: 1200px;
+			background: #fff;
+			padding: 40px;
+			border-radius: 12px;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+			margin: 40px auto
+		}
+
+		h2 {
+			margin-bottom: 40px;
+			color: #2c3e50;
+			font-weight: 700;
+			text-align: center
+		}
+
+		.section-title {
+			font-size: 1.3rem;
+			font-weight: 700;
+			margin-top: 40px;
+			margin-bottom: 20px;
+			color: #007bff;
+			border-left: 4px solid #007bff;
+			padding-left: 10px
+		}
+
+		label {
+			font-weight: 600;
+			color: #444;
+			margin-bottom: 6px;
+			display: inline-block
+		}
+
+		.form-control {
+			border-radius: 6px;
+			box-shadow: none;
+			border: 1.5px solid #ced4da;
+			transition: border-color .3s, box-shadow .3s
+		}
+
+		.form-control:focus {
+			border-color: #007bff;
+			box-shadow: 0 0 6px rgba(0, 123, 255, .25)
+		}
+
+		.btn-primary {
+			background-color: #007bff;
+			border: none;
+			padding: 10px 28px;
+			font-weight: 600;
+			font-size: 1.05rem;
+			border-radius: 6px;
+			transition: background-color .3s
+		}
+
+		.btn-primary:hover {
+			background-color: #0056b3
+		}
+
+		.btn-secondary {
+			background-color: #6c757d;
+			border: none;
+			padding: 10px 28px;
+			font-weight: 600;
+			font-size: 1.05rem;
+			border-radius: 6px;
+			color: #fff;
+			transition: background-color .3s
+		}
+
+		.btn-secondary:hover {
+			background-color: #5a6268
+		}
+
+		.form-actions {
+			margin-top: 40px;
+			display: flex;
+			gap: 20px;
+			justify-content: flex-start;
+			align-items: center
+		}
+
+		.select2-container--default .select2-selection--single {
+			height: 38px;
+			border-radius: 6px;
+			border: 1.5px solid #ced4da;
+			padding: 5px 12px
+		}
+
+		.select2-container--default .select2-selection--single .select2-selection__rendered {
+			line-height: 26px
+		}
+
+		.select2-container--default .select2-selection--single .select2-selection__arrow {
+			height: 38px;
+			right: 10px;
+			top: 3px
+		}
+
+		a {
+			color: #007bff;
+			text-decoration: none
+		}
+
+		.dropdown-item,
+		.nav-link,
+		a {
+			text-decoration: none !important
+		}
+
+		a:hover {
+			color: #0056b3;
+			text-decoration: underline
+		}
+
+		ul {
+			list-style: none;
+			padding: 0;
+			margin-bottom: 30px;
+			display: flex;
+			justify-content: flex-end;
+			gap: 20px
+		}
+
+		ul li {
+			position: relative
+		}
+
+		ul .dropdown-menu {
+			display: none;
+			position: absolute;
+			top: 100%;
+			left: 0;
+			background: #fff;
+			box-shadow: 0 4px 10px rgba(0, 0, 0, .1);
+			border-radius: 6px;
+			padding: 10px;
+			z-index: 999
+		}
+
+		ul .dropdown:hover .dropdown-menu {
+			display: block
+		}
+
+		.dropdown-menu button {
+			color: #dc3545;
+			font-weight: 700;
+			cursor: pointer;
+			background: 0 0;
+			border: none;
+			padding: 0;
+			text-align: left;
+			width: 100%;
+			white-space: nowrap
+		}
+
+		.dropdown-menu button:hover {
+			color: #28a745;
+		}
+
+		.select2-container .select2-dropdown {
+			display: block;
+			position: absolute;
+			z-index: 1051;
+			background-color: #fff;
+			border: 1px solid #aaa;
+			border-radius: 4px;
+			box-shadow: 0 4px 10px rgba(0, 0, 0, .1);
+			width: auto !important
+		}
+
+		.select2-results__options {
+			display: block !important;
+			flex-direction: column !important;
+			padding: 0
+		}
+
+		.select2-results__option {
+			display: block !important;
+			padding: 8px 12px;
+			white-space: nowrap
+		}
+
+		/* CSS hiển thị lỗi validate */
+		.text-danger.small.mt-1 {
+			color: #e74c3c !important;
+			font-size: 0.9rem;
+			margin-top: 4px;
+			font-weight: 500;
+			display: inline-block;
+			background-color: #fdecea;
+			border-left: 4px solid #e74c3c;
+			padding: 6px 12px;
+			border-radius: 4px;
+			box-shadow: 0 2px 4px rgba(231, 76, 60, 0.1);
+		}
+
+		/* Hiệu ứng cho thẻ input lỗi */
+		input.is-invalid,
+		select.is-invalid {
+			border-color: #e74c3c;
+			background-color: #fff6f5;
+			box-shadow: 0 0 0 0.15rem rgba(231, 76, 60, 0.25);
+		}
+
+		/* Smooth animation (optional) */
+		@keyframes shake {
+			0% {
+				transform: translateX(0);
+			}
+
+			25% {
+				transform: translateX(-2px);
+			}
+
+			50% {
+				transform: translateX(2px);
+			}
+
+			75% {
+				transform: translateX(-2px);
+			}
+
+			100% {
+				transform: translateX(0);
+			}
+		}
+
+		input.is-invalid,
+		select.is-invalid {
+			animation: shake 0.2s ease-in-out;
+		}
+	</style>
+</head>
+
+<body>
+	<div class=container>
+		<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm rounded mb-4 px-4 py-3">
+			<div class=container-fluid>
+				<div class="collapse navbar-collapse" id=navbarNavDropdown>
+					<ul class="navbar-nav ms-auto">
+						<li class=nav-item>
+							<a class=nav-link th:href=@{/import-page}>🗂️ Import</a>
+						</li>
+						<li class=nav-item>
+							<a class=nav-link th:href=@{/customer/habaict}>📋 Danh sách</a>
+						</li>
+						<li class=nav-item th:if="${#authorization.expression('!isAuthenticated()')}">
+							<a class=nav-link th:href=@{/login} th:classappend="${currentPage == 'login'} ? 'active'">🔐
+								Đăng nhập</a>
+						</li>
+						<li class="nav-item dropdown" th:if="${#authorization.expression('isAuthenticated()')}">
+							<a class="nav-link dropdown-toggle" href=# id=userDropdown role=button
+								data-bs-toggle=dropdown aria-expanded=false>
+								👤 <span th:text=${#authentication.name}>User</span>
+							</a>
+							<ul class="dropdown-menu dropdown-menu-end" aria-labelledby=userDropdown>
+								<li>
+									<form th:action=@{/logout} method=post class=d-inline>
+										<button type=submit class="dropdown-item text-danger">🚪 Đăng xuất</button>
+									</form>
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+		<h2>📄 Nhập thông tin Hạ bãi Chi tiết</h2>
+		<form th:action=@{/customer/habaict/save} th:object=${haBaiCT} method=post>
+			<input type=hidden th:field=*{id}>
+			<div class=section-title>I. Thông tin hãng tàu & container</div>
+			<div class="row gx-4 gy-3">
+				<div class=col-md-6>
+					<label>Hãng tàu</label>
+					<select th:field=*{hangTau} class=select2
+						th:classappend="${#fields.hasErrors('hangTau')} ? 'is-invalid'">
+						<option value="">-- Chọn hãng tàu --</option>
+						<option th:each="ht : ${hangTauList}" th:value=${ht.maHT} th:text=${ht.tenHT}></option>
+					</select>
+					<div th:if="${#fields.hasErrors('hangTau')}" th:errors="*{hangTau}" class="text-danger small mt-1">
+					</div>
+				</div>
+				<div class=col-md-6>
+					<label>Số Cont</label>
+					<input th:field="*{soCont}" class="form-control" pattern="[A-Z]{4}[0-9]{7}"
+						title="4 chữ cái và 7 số (VD: ABCD1234567)"
+						th:classappend="${#fields.hasErrors('soCont')} ? 'is-invalid'">
+					<div th:if="${#fields.hasErrors('soCont')}" th:errors="*{soCont}" class="text-danger small mt-1">
+					</div>
+
+				</div>
+				<div class=col-md-6>
+					<label>Loại Cont</label>
+					<select th:field=*{loaiCont} class=select2
+						th:classappend="${#fields.hasErrors('loaiCont')} ? 'is-invalid'">
+						<option value="">-- Chọn loại cont --</option>
+						<option th:each="lc : ${loaiContList}" th:value=${lc.maSo} th:text=${lc.ISO}></option>
+					</select>
+					<div th:if="${#fields.hasErrors('loaiCont')}" th:errors="*{loaiCont}"
+						class="text-danger small mt-1">
+					</div>
+				</div>
+				<div class=col-md-6>
+					<label>Seal</label>
+					<input th:field=*{seal} class=form-control>
+					<div th:if="${#fields.hasErrors('seal')}" th:errors="*{seal}" class="text-danger small mt-1"></div>
+				</div>
+			</div>
+			<div class=section-title>II. Thông tin tải trọng</div>
+			<div class="row gx-4 gy-3">
+				<div class="col-md-4">
+					<label>MGW (kg)</label>
+					<input type="number" id="mgw" th:field="*{MGW}" class="form-control">
+					<div id="mgwError" class="text-danger small mt-1" th:if="${#fields.hasErrors('MGW')}"
+						th:errors="*{MGW}"></div>
+				</div>
+				<div class="col-md-4">
+					<label>Tare (kg)</label>
+					<input type="number" id="tare" th:field="*{Tare}" class="form-control">
+					<div id="tareError" class="text-danger small mt-1" th:if="${#fields.hasErrors('Tare')}"
+						th:errors="*{Tare}"></div>
+				</div>
+				<div class="col-md-4">
+					<label>VGM (kg)</label>
+					<input type="number" id="vgm" th:field="*{VGM}" class="form-control">
+					<div id="vgmError" class="text-danger small mt-1" th:if="${#fields.hasErrors('VGM')}"
+						th:errors="*{VGM}"></div>
+				</div>
+			</div>
+
+			<div class=section-title>III. Tàu & Cảng</div>
+			<div class="row gx-4 gy-3">
+				<div class=col-md-6>
+					<label>Tàu</label>
+					<select th:field=*{tau} class=select2 th:classappend="${#fields.hasErrors('tau')} ? 'is-invalid'">
+						<option value="">-- Chọn tàu --</option>
+						<option th:each="t : ${tauList}" th:value=${t.maTau} th:text=${t.tenTau}></option>
+					</select>
+					<div th:if="${#fields.hasErrors('tau')}" th:errors="*{tau}" class="text-danger small mt-1"></div>
+
+				</div>
+				<div class=col-md-6>
+					<label>Chuyến</label>
+					<input th:field=*{chuyen} class=form-control>
+					<div th:if="${#fields.hasErrors('chuyen')}" th:errors="*{chuyen}" class="text-danger small mt-1">
+					</div>
+				</div>
+				<div class=col-md-6>
+					<label>Cảng đích</label>
+					<select th:field=*{cangDich} class=select2
+						th:classappend="${#fields.hasErrors('cangDich')} ? 'is-invalid'">
+						<option value="">-- Chọn cảng đích --</option>
+						<option th:each="c : ${cangList}" th:value=${c.maCang} th:text=${c.tenCang}></option>
+					</select>
+					<div th:if="${#fields.hasErrors('cangDich')}" th:errors="*{cangDich}"
+						class="text-danger small mt-1">
+					</div>
+				</div>
+				<div class=col-md-6>
+					<label>Cảng chuyển tải</label>
+					<select th:field=*{cangCT} class=select2
+						th:classappend="${#fields.hasErrors('cangCT')} ? 'is-invalid'">
+						<option value="">-- Chọn cảng chuyển tải --</option>
+						<option th:each="c : ${cangList}" th:value=${c.maCang} th:text=${c.tenCang}></option>
+					</select>
+					<div th:if="${#fields.hasErrors('cangCT')}" th:errors="*{cangCT}" class="text-danger small mt-1">
+					</div>
+
+				</div>
+			</div>
+			<div class=section-title>IV. Booking và loại hàng</div>
+			<div class="row gx-4 gy-3">
+				<div class=col-md-6>
+					<label>Booking</label>
+					<input th:field=*{booking} class=form-control>
+					<div th:if="${#fields.hasErrors('booking')}" th:errors="*{booking}" class="text-danger small mt-1">
+					</div>
+				</div>
+				<div class=col-md-6>
+					<label>Loại hàng</label>
+					<input th:field=*{loaiHang} class=form-control>
+					<div th:if="${#fields.hasErrors('loaiHang')}" th:errors="*{loaiHang}"
+						class="text-danger small mt-1">
+					</div>
+				</div>
+			</div>
+			<div class=form-actions>
+				<button type=submit class="btn btn-primary">💾 Lưu thông tin</button>
+				<!-- <a th:href=@{/customer/habaict} class="btn btn-secondary">↩️ Quay lại</a> -->
+			</div>
+		</form>
+
+	</div>
+	<script src=https://code.jquery.com/jquery-3.6.0.min.js></script>
+	<script src=https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js></script>
+	<script>$(document).ready((function () {$(".select2").select2({placeholder: "Chọn một giá trị", allowClear: !0, width: "100%"})}))
+		const tareInput = document.getElementById("tare");
+		const vgmInput = document.getElementById("vgm");
+		const mgwInput = document.getElementById("mgw");
+
+		const tareError = document.getElementById("tareError");
+		const vgmError = document.getElementById("vgmError");
+		const mgwError = document.getElementById("mgwError");
+
+		function validateWeights() {
+			const tare = parseInt(tareInput.value) || 0;
+			const vgm = parseInt(vgmInput.value) || 0;
+			const mgw = parseInt(mgwInput.value) || 0;
+
+			let hasError = false;
+
+			// TARE VALIDATION
+			if (tare > 5000) {
+				tareError.textContent = "Tare không được lớn hơn 5000 kg.";
+				hasError = true;
+			} else {
+				tareError.textContent = "";
+			}
+
+			// VGM VALIDATION
+			if (vgm <= 0) {
+				vgmError.textContent = "VGM phải lớn hơn 0.";
+				hasError = true;
+			} else {
+				vgmError.textContent = "";
+			}
+
+			// MGW CALCULATION & VALIDATION
+			const expectedMGW = tare + vgm;
+			mgwInput.value = expectedMGW; // auto-fill MGW
+
+			if (mgw !== expectedMGW) {
+				mgwError.textContent = "MGW phải bằng Tare + VGM = " + expectedMGW + " kg.";
+				hasError = true;
+			} else {
+				mgwError.textContent = "";
+			}
+
+			return !hasError;
+		}
+
+		tareInput.addEventListener("input", validateWeights);
+		vgmInput.addEventListener("input", validateWeights);
+
+		window.addEventListener("load", validateWeights);
+	</script>
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+<th:block th:fragment="chatbot">
+
+  <!-- Chatbot icon -->
+  <div id="chatbot-icon" style="
+    position: fixed;
+    bottom: 94px;
+    right: 24px;
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #4A90E2, #357ABD);
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(53, 122, 189, 0.5);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 28px;
+    user-select: none;
+    transition: background 0.3s ease;
+    z-index: 1000;
+  ">
+    💬
+  </div>
+
+  <!-- Chat popup -->
+  <div id="chatbot-popup" style="
+    position: fixed;
+    bottom: 90px;
+    right: 24px;
+    width: 360px;
+    max-height: 520px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    z-index: 1000;
+  ">
+    <div id="chatbot-header" style="
+      background: linear-gradient(135deg, #4A90E2, #357ABD);
+      color: white;
+      padding: 14px 20px;
+      font-weight: 600;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    ">
+      Chat với AI
+      <span id="chatbot-close" style="
+        cursor: pointer;
+        font-size: 20px;
+        line-height: 1;
+        transition: color 0.2s ease;
+      " title="Đóng chat">✖️</span>
+    </div>
+    <div id="chatbot-messages" style="
+      flex: 1;
+      padding: 16px 20px;
+      overflow-y: auto;
+      background: #F9FAFB;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    ">
+      <!-- Tin nhắn sẽ hiển thị ở đây -->
+    </div>
+    <div style="padding: 12px 16px; border-top: 1px solid #E0E0E0; background: white; display: flex; flex-direction: column;">
+      <textarea id="chatbot-input" rows="2" placeholder="Nhập tin nhắn..." style="
+        width: 100%;
+        border: 1px solid #ccc;
+        border-radius: 20px;
+        padding: 10px 16px;
+        font-size: 14px;
+        resize: none;
+        outline: none;
+        transition: border-color 0.2s ease;
+        font-family: inherit;
+      " onfocus="this.style.borderColor='#357ABD'" onblur="this.style.borderColor='#ccc'"></textarea>
+      <button id="chatbot-send" style="
+        margin-top: 8px;
+        width: 100%;
+        background: #357ABD;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        padding: 10px 0;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        user-select: none;
+      " onmouseover="this.style.background='#285a8e'" onmouseout="this.style.background='#357ABD'">Gửi</button>
+    </div>
+  </div>
+
+</th:block>

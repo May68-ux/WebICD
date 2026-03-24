@@ -1,0 +1,46 @@
+<!-- Role List Fragment -->
+<div th:fragment="roleList">
+	<div class="role-list-wrapper">
+		<h1>Roles</h1>
+		<div class="actions">
+			<a th:href="@{/admin/roles/create}">➕ Create New Role</a>
+		</div>
+		<table>
+			<thead>
+				<tr>
+					<th>ID</th>
+					<th>Role Name</th>
+					<th>Actions</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="role : ${roles}">
+					<td th:text="${role.id}"></td>
+					<td th:text="${role.roleName}"></td>
+					<td>
+						<a th:href="@{/admin/roles/edit/{id}(id=${role.id})}">✏️ Edit</a>
+						<a th:href="@{/admin/roles/delete/{id}(id=${role.id})}"
+							onclick="return confirm('Are you sure you want to delete this role?');">🗑️ Delete</a>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<!-- Role Form Fragment -->
+<div th:fragment="roleForm(role)">
+	<div class="role-form-wrapper">
+		<h1 th:text="${role.id == null ? 'Create New Role' : 'Edit Role'}"></h1>
+
+		<form th:action="@{/admin/roles/save}" th:object="${role}" method="post">
+			<label for="id">Role ID:</label>
+			<input type="number" id="id" th:field="*{id}" required />
+
+			<label for="roleName">Role Name:</label>
+			<input type="text" id="roleName" th:field="*{roleName}" required />
+
+			<button type="submit">Save</button>
+		</form>
+	</div>
+</div>

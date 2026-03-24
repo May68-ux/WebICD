@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Author Form</title>
+</head>
+
+<body>
+	<h1 th:text="${author.id == null ? 'Create New Author' : 'Edit Author'}"></h1>
+
+	<form th:action="@{/admin/author/save}" th:object="${author}" method="post">
+		<label for="id">Author ID:</label>
+		<input type="text" id="id" th:field="*{id}" required />
+
+
+		<label for="description">Author Description:</label>
+		<input type="text" id="description" th:field="*{description}" required />
+
+		<label for="role">Role:</label>
+		    <select id="role" th:field="*{role.id}" required>
+		        <option value="" disabled selected>Select a Role</option>
+		        <option th:each="role : ${roles}" 
+		                th:value="${role.id}" 
+		                th:text="${role.roleName}" 
+		                th:selected="${author.role != null and author.role.id == role.id}">
+		        </option>
+		    </select>
+		
+		
+		<button type="submit">Save</button>
+	</form>
+
+	<a href="/admin/author">Back to list</a>
+</body>
+
+</html>

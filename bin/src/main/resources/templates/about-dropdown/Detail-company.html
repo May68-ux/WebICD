@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title th:text="#{${pageTitleKey}}">Trang mặc định</title>
+	<th:block th:replace="~{fragments/head :: head}"></th:block>
+
+</head>
+
+<body>
+	<div th:replace="~{fragments/header :: header}"></div>
+	<div th:replace="~{fragments/nav :: nav(currentPage='about')}"></div>
+	<div th:replace="~{chatbot/chatbot :: chatbot}"></div>
+
+	<main class="main">
+
+		<section class="py-5">
+			<div class="container bg-white bg-opacity-90 rounded-3 shadow-lg p-5">
+				<div class="row align-items-center gy-5">
+
+					<!-- Nội dung text -->
+					<div class="col-lg-7">
+						<h2 class="fw-bold mb-4" th:text="#{section.overview.title}">Tổng Quan</h2>
+
+						<div class="mb-4">
+							<h5 class="text-primary mb-3"><i class="bi bi-building"></i>
+								<span th:text="#{overview.facilities.title}">Cơ sở khai thác</span>
+							</h5>
+							<p th:text="#{overview.facilities.content}">
+								ICD Tanamexco có 2 cơ sở khai thác...
+							</p>
+						</div>
+
+						<div class="mb-4">
+							<h5 class="text-primary mb-3"><i class="bi bi-geo-alt"></i>
+								<span th:text="#{overview.location.title}">Vị trí địa lý</span>
+							</h5>
+							<p th:text="#{overview.location.content}">...</p>
+						</div>
+
+						<div class="mb-4">
+							<h5 class="text-primary mb-3"><i class="bi bi-gear"></i>
+								<span th:text="#{overview.infrastructure.title}">Cơ sở hạ tầng và trang thiết bị</span>
+							</h5>
+							<ul>
+								<li th:text="#{overview.infrastructure.item1}">Phương tiện xếp dỡ...</li>
+								<li th:text="#{overview.infrastructure.item2}">Diện tích bãi chứa...</li>
+								<li th:text="#{overview.infrastructure.item3}">PTI cùng lúc...</li>
+								<li th:text="#{overview.infrastructure.item4}">Bảo trì sửa chữa...</li>
+								<li th:text="#{overview.infrastructure.item5}">Dịch vụ...</li>
+
+							</ul>
+						</div>
+
+						<div class="mb-4">
+							<h5 class="text-primary mb-3"><i class="bi bi-box-seam"></i>
+								<span th:text="#{overview.warehouse.title}">Hệ thống kho bãi</span>
+							</h5>
+							<p th:text="#{overview.warehouse.content}">...</p>
+						</div>
+
+						<div>
+							<h5 class="text-primary mb-3"><i class="fa-solid fa-handshake"></i>
+								<span th:text="#{overview.commitment.title}">Cam kết dịch vụ</span>
+							</h5>
+							<p th:text="#{overview.commitment.content}">...</p>
+						</div>
+					</div>
+
+					<!-- Hình ảnh -->
+					<div class="col-lg-5 text-center">
+						<a href="/XemHinh?filename=sodobai.png" title="Click để xem hình lớn hơn">
+							<img th:src="@{/user/assets/img/about/sodobai.png}" alt="Sơ đồ bãi ICD Tanamexco"
+								class="img-fluid rounded border shadow-sm">
+						</a>
+					</div>
+
+				</div>
+			</div>
+		</section>
+
+		<th:block th:replace="~{fragments/client-section :: client-section}"></th:block>
+
+	</main>
+	<div th:replace="~{fragments/footer :: footer}"></div>
+
+	<div th:replace="~{fragments/script :: script}"></div>
+
+
+</body>
+
+</html>

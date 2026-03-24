@@ -60,7 +60,7 @@ public class AboutDropdownController {
 	@GetMapping("/XemHinh")
 	public String xemHinh(@RequestParam("filename") String filename, Model model) {
 		// Đường dẫn tới file ảnh trong thư mục static
-		String imagePath = "/assets/img/about/" + filename;
+		String imagePath = "/user/assets/img/about/" + filename;
 
 		model.addAttribute("imagePath", imagePath);
 		return "view-image"; // tên file html (view-image.html)

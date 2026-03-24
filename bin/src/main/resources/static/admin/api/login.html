@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<title>Login API Page</title>
+</head>
+
+<body>
+	<h2>🔐 Login Form (REST API)</h2>
+	<form id="loginForm">
+		<label>Username: <input type="text" id="username" required /></label><br />
+		<label>Password: <input type="password" id="password" required />
+			<button type="button" id="togglePassword" style="margin-left: 5px;">Hiện</button></label><br />
+		<button type="submit">Login</button>
+	</form>
+
+	<div id="result" style="margin-top: 15px; font-weight: bold;"></div>
+
+	<script>
+		// Bật / tắt hiện mật khẩu
+		document.getElementById('togglePassword').addEventListener('click', function () {
+			const passwordInput = document.getElementById('password');
+			const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+			passwordInput.setAttribute('type', type);
+
+			// Đổi text nút
+			this.textContent = type === 'password' ? 'Hiện' : 'Ẩn';
+		});
+		document.getElementById("loginForm").addEventListener("submit", async function (e) {
+			e.preventDefault();
+
+			const username = document.getElementById("username").value;
+			const password = document.getElementById("password").value;
+			const resultDiv = document.getElementById("result");
+
+			try {
+				const res = await fetch("/api/auth/login", {
+					method: "POST",
+					headers: {
+						"Content-Type": "application/json"
+					},
+					body: JSON.stringify({username, password}),
+				});
+
+				// Đọc body dưới dạng text 1 lần duy nhất
+				const text = await res.text();
+
+				if (!res.ok) {
+					// Thử parse json từ text để lấy message lỗi
+					let errorMessage = "Đăng nhập thất bại";
+					try {
+						const errorData = JSON.parse(text);
+						if (errorData.message) {
+							errorMessage = errorData.message;
+						} else if (errorData.error) {
+							errorMessage = errorData.error;
+						}
+					} catch {
+						// Nếu không parse được json thì lấy nguyên text làm lỗi
+						if (text) errorMessage = text;
+					}
+					throw new Error(errorMessage);
+				}
+
+				// Nếu ok, parse text thành json chứa token
+				const data = JSON.parse(text);
+
+				// Lưu token vào localStorage
+				localStorage.setItem("jwtToken", data.token);
+
+				// Hiển thị thành công
+				resultDiv.textContent = "✅ Đăng nhập thành công!";
+
+				// Redirect sang trang protected (ví dụ)
+				window.location.href = "/admin/api/protected.html";
+
+			} catch (err) {
+				// Hiển thị lỗi
+				resultDiv.textContent = err.message;
+			}
+		});
+	</script>
+</body>
+
+</html>

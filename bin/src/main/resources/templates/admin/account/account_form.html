@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8" />
+	<title th:text="|${account.id == null ? 'Create New Account' : 'Edit Account'}|"></title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			padding: 20px;
+			max-width: 600px;
+			margin: auto;
+			background: #f9f9f9;
+		}
+
+		h1 {
+			text-align: center;
+			color: #333;
+			margin-bottom: 30px;
+		}
+
+		form {
+			background: white;
+			padding: 20px;
+			border-radius: 6px;
+			box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+			display: grid;
+			grid-template-columns: 150px 1fr;
+			grid-gap: 15px 20px;
+			align-items: center;
+		}
+
+		label {
+			font-weight: bold;
+			color: #555;
+		}
+
+		input[type="text"],
+		input[type="email"],
+		input[type="password"],
+		input[type="number"],
+		select {
+			width: 100%;
+			padding: 6px 8px;
+			border: 1px solid #ccc;
+			border-radius: 4px;
+			font-size: 14px;
+		}
+
+		input[type="checkbox"] {
+			width: auto;
+			margin-left: 0;
+			transform: scale(1.2);
+			cursor: pointer;
+		}
+
+		/* Checkboxes align center vertically */
+		input[type="checkbox"]+label {
+			display: inline-block;
+		}
+
+		/* Submit button spans full width */
+		button[type="submit"] {
+			grid-column: 1 / span 2;
+			padding: 10px 0;
+			background-color: #28a745;
+			border: none;
+			color: white;
+			font-size: 16px;
+			font-weight: bold;
+			border-radius: 4px;
+			cursor: pointer;
+			transition: background-color 0.25s;
+		}
+
+		button[type="submit"]:hover {
+			background-color: #218838;
+		}
+
+		.back-link {
+			display: block;
+			text-align: center;
+			margin-top: 20px;
+			text-decoration: none;
+			color: #007bff;
+		}
+
+		.back-link:hover {
+			text-decoration: underline;
+		}
+	</style>
+</head>
+
+<body>
+	<h1 th:text="${account.id == null ? 'Create New Account' : 'Edit Account'}"></h1>
+
+	<form th:action="@{/admin/acc/save}" th:object="${account}" method="post">
+		<label for="id">ID (Login ID):</label>
+		<input type="text" id="id" th:field="*{id}" th:readonly="${account.id != null}" required />
+		<div th:if="${#fields.hasErrors('id')}" th:errors="*{id}" style="color:red"></div>
+
+
+		<label for="userName">User Name:</label>
+		<input type="text" id="userName" th:field="*{userName}" required />
+		<div th:if="${#fields.hasErrors('userName')}" th:errors="*{userName}" style="color:red"></div>
+
+
+		<label for="pass">Password:</label>
+		<input type="password" id="pass" th:field="*{pass}" required />
+		<div th:if="${#fields.hasErrors('pass')}" th:errors="*{pass}" style="color:red"></div>
+
+
+		<label for="email">Email:</label>
+		<input type="email" id="email" th:field="*{email}" />
+		<div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color:red"></div>
+
+
+		<label for="status">Status:</label>
+		<input type="checkbox" id="status" th:field="*{status}" />
+
+		<label for="nhom">Group / Role:</label>
+		<select id="nhom" th:field="*{nhom}">
+			<option th:each="role : ${roles}" th:value="${role.id}" th:text="${role.roleName}"></option>
+		</select>
+
+		<label for="twoFactorEnabled">Two Factor Enabled:</label>
+		<input type="checkbox" id="twoFactorEnabled" th:field="*{twoFactorEnabled}" />
+
+		<label for="lockoutEnabled">Lockout Enabled:</label>
+		<input type="checkbox" id="lockoutEnabled" th:field="*{lockoutEnabled}" />
+
+		<label for="accessFailedCount">Access Failed Count:</label>
+		<input type="number" id="accessFailedCount" th:field="*{accessFailedCount}" min="0" />
+
+		<label for="phoneNumber">Phone Number:</label>
+		<input type="text" id="phoneNumber" th:field="*{phoneNumber}" />
+
+		<label for="emailConfirmed">Email Confirmed:</label>
+		<input type="text" id="emailConfirmed" th:field="*{emailConfirmed}" />
+
+		<label for="phoneNumberConfirmed">Phone Number Confirmed:</label>
+		<input type="text" id="phoneNumberConfirmed" th:field="*{phoneNumberConfirmed}" />
+
+		<label for="phoneNumberConfirmed">Security Stamp:</label>
+		<input type="text" id="securityStamp" th:field="*{securityStamp}" />
+
+		<label for="khachHang">Khách Hàng:</label>
+		<select id="khachHang" th:field="*{KhachHang}">
+			<option th:each="kh : ${khachHangs}" th:value="${kh.MaKH}" th:text="${kh.TenCT}">
+			</option>
+		</select>
+
+
+		<button type="submit">Save</button>
+	</form>
+
+	<a href="/admin/acc" class="back-link">← Back to list</a>
+</body>
+
+</html>
